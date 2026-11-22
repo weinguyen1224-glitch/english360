@@ -1,0 +1,38 @@
+# ============================================================
+# Architecture Rules (Controller -> Service -> Repository)
+# ============================================================
+# Controller: chỉ gọi Service. Service: không viết SQL, gọi Repository.
+# SQL / QueryBuilder chỉ nằm trong *.repository.ts.
+# ============================================================
+
+rules:
+  - id: no-raw-sql-interpolation
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      KHÔNG nối chuỗi / template literal vào `.query()` (SQL injection).
+      Dùng tham số hoá.
+      SAI:  repo.query(`SELECT * FROM u WHERE id = ${id}`)
+      ĐÚNG: repo.query('SELECT * FROM u WHERE id = $1', [id])
+    patterns:
+      - pattern-either:
+          - pattern: $X.query(`...${$V}...`, ...)
+          - pattern: $X.query($A + $B, ...)
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"
+
+  - id: no-synchronize-true
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      KHÔNG bật `synchronize: true` (mất dữ liệu ở production). Dùng migration.
+      SAI:  { synchronize: true }
+      ĐÚNG: { synchronize: config.get<boolean>('database.synchronize') }
+            và chạy migration:run
+    pattern: "{..., synchronize: true, ...}"
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"

@@ -1,0 +1,115 @@
+# ============================================================
+# Code Quality Rules
+# ============================================================
+# Nguyên tắc:
+#   1. Logger: KHÔNG dùng string interpolation `${}`. Dùng template string
+#      qua tham số: logger.log('msg', value) — KHÔNG logger.log(`msg ${value}`)
+#   2. process.env: KHÔNG dùng trực tiếp. Dùng ConfigService.get()
+#      SAI:  process.env.PORT
+#      ĐÚNG: configService.get<number>('PORT')
+#   3. Secrets: KHÔNG hardcode. Luôn qua env var + ConfigService.
+# ============================================================
+
+rules:
+  - id: no-string-interpolation-in-log
+    languages: [typescript]
+    severity: INFO
+    message: >
+      Tránh string interpolation trong Logger. Dùng parameterized logging.
+    pattern: Logger.$M(`...${...}...`)
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"
+
+  - id: no-process-env
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      KHÔNG dùng process.env trực tiếp. Dùng ConfigService.get().
+      SAI:  process.env.PORT
+      ĐÚNG: configService.get<number>('PORT')
+    pattern: process.env.$KEY
+    paths:
+      exclude:
+        - "**/src/config/configuration.ts"
+        - "**/src/config/data-source.ts"
+        - "**/src/modules/auth/common/constant.ts"
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"
+
+  - id: no-hardcoded-secrets
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      KHÔNG hardcode secrets. Dùng ConfigService + env vars.
+    patterns:
+      - pattern-regex: >-
+          (api[_-]?key|secret|password|token)\s*[=:]\s*["\x27][^"\x27]{8,}
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"
+        - "**/src/config/**"
+  - id: no-console-log
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      KHÔNG dùng console.*. Dùng NestJS `Logger`.
+      SAI:  console.log('x', value)
+      ĐÚNG: this.logger.log('x')
+            (private readonly logger = new Logger(Foo.name))
+    pattern-either:
+      - pattern: console.log(...)
+      - pattern: console.error(...)
+      - pattern: console.warn(...)
+      - pattern: console.info(...)
+      - pattern: console.debug(...)
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"
+
+  - id: no-then-chain
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      KHÔNG dùng `.then()` chain. Dùng async/await.
+      SAI:  this.repo.find().then((rows) => rows.length)
+      ĐÚNG: const rows = await this.repo.find(); return rows.length;
+    pattern: $P.then(...)
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"
+
+  - id: no-todo-comment
+    languages: [generic]
+    severity: WARNING
+    message: >
+      Comment TODO/FIXME/HACK: xử lý ngay hoặc tạo issue, không để trong code.
+      SAI:  // TODO: fix later
+      ĐÚNG: tạo issue và bỏ comment
+    pattern-regex: '//.*\b(TODO|FIXME|HACK|XXX)\b'
+    paths:
+      include:
+        - "*.ts"
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"
+
+  - id: no-floating-promise-persist
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      Thiếu `await` cho thao tác DB (save/insert/softDelete/upsert/remove).
+      Lỗi bị nuốt, dữ liệu có thể không được ghi.
+      SAI:  this.repo.save(entity);
+      ĐÚNG: await this.repo.save(entity);
+    # ponytail: regex theo dòng, AST không tách được statement khỏi await.
+    # Bỏ sót chuỗi gọi nhiều dòng; nâng cấp: eslint no-floating-promises.
+    pattern-regex: '^\s*[\w.()]+\.(save|insert|softDelete|upsert|remove)\('
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"

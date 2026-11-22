@@ -1,0 +1,28 @@
+# i18n Rules
+# Message trả về client phải qua t("errors.<nhóm>.<tên>") (src/common/i18n/t.ts).
+#   SAI:  throw new BadRequestException("Unsafe SQL")
+#   ĐÚNG: throw new BadRequestException(t("errors.ai.unsafeSql"))
+# Lỗi lúc khởi động (main.ts, config/) không trả về client => bỏ qua.
+
+rules:
+  - id: no-hardcoded-exception-message
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      Message exception phải qua i18n, không dùng string cứng.
+      SAI:  throw new BadRequestException("Unsafe SQL")
+      ĐÚNG: throw new BadRequestException(t("errors.ai.unsafeSql"))
+      Thêm key vào src/i18n/en/errors.json và src/i18n/vi/errors.json.
+    patterns:
+      - pattern-either:
+          - pattern: new $EXC("...", ...)
+          - pattern: new $EXC(`...`, ...)
+      - metavariable-regex:
+          metavariable: $EXC
+          regex: ^(BadRequest|Unauthorized|Forbidden|NotFound|Conflict|UnprocessableEntity|InternalServerError|ServiceUnavailable|BadGateway)Exception$
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"
+        - "src/main.ts"
+        - "src/config/**"

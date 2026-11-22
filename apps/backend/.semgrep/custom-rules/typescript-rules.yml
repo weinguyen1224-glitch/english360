@@ -1,0 +1,21 @@
+# ============================================================
+# TypeScript Rules
+# ============================================================
+# Nguyên tắc: Dùng path aliases (@common, @config, @modules).
+#   SAI:  from '../../../common/repositories/base-repository'
+#   ĐÚNG: from '@common/repositories/base-repository'
+# ============================================================
+
+rules:
+  - id: use-path-aliases
+    languages: [typescript]
+    severity: WARNING
+    message: >
+      Dùng path aliases (@common, @config, @modules) thay vì relative imports sâu.
+      SAI:  from '../../../common/...'
+      ĐÚNG: from '@common/...'
+    pattern-regex: 'from\s+["\x27]\.\./\.\./\.\./'
+    paths:
+      exclude:
+      - "*.spec.ts"
+      - "*.e2e-spec.ts"

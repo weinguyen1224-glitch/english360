@@ -1,0 +1,52 @@
+{
+  "name": "promt-training",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MonoBase — monorepo (NestJS backend + Flutter mobile)",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "bun run --filter '*' dev",
+    "dev:backend": "bun run --filter 'backend' dev",
+    "build": "bun run --filter '*' build",
+    "build:backend": "bun run --filter 'backend' build",
+    "lint": "bun run --filter '*' lint",
+    "lint:backend": "bun run --filter 'backend' lint",
+    "test": "bun run --filter '*' test",
+    "test:backend": "bun run --filter 'backend' test",
+    "format": "bun run format:backend && bun run format:mobile",
+    "gen:module:backend": "bun run --filter 'backend' generate:module",
+    "rename:module:backend": "bun run --filter 'backend' rename:module",
+    "del:module:backend": "bun run --filter 'backend' delete:module",
+    "del:all-modules:backend": "bun run --filter 'backend' delete:all-modules",
+    "refactor:module:backend": "bun run --filter 'backend' refactor:create-module",
+    "semgrep:backend": "bun run --filter 'backend' semgrep:scan",
+    "semgrep": "bun run semgrep:backend",
+    "prepare": "husky",
+    "dev:mobile": "bun run --filter mobile dev",
+    "build:mobile": "bun run --filter mobile build",
+    "lint:mobile": "bun run --filter mobile lint",
+    "test:mobile": "bun run --filter mobile test",
+    "format:backend": "bun run --filter backend format",
+    "format:mobile": "bun run --filter mobile format",
+    "setup:mobile": "bun run --filter mobile setup",
+    "generate:mobile": "bun run --filter mobile generate"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^20.1.0",
+    "@commitlint/config-conventional": "^20.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.2"
+  },
+  "packageManager": "bun@1.2.0",
+  "engines": {
+    "bun": ">=1.2.0",
+    "node": ">=20.0.0"
+  },
+  "overrides": {
+    "body-parser": "^2.4.0",
+    "proxy-addr": "^2.0.8",
+    "multer": "2.5.0"
+  }
+}

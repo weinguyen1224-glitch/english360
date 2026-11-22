@@ -1,0 +1,21 @@
+# ============================================================
+# Naming Convention Rules
+# ============================================================
+# Nguyên tắc: Interface KHÔNG dùng prefix "I" (NestJS convention).
+#   SAI:  interface IUserService
+#   ĐÚNG: interface UserService
+# ============================================================
+
+rules:
+  - id: interface-prefix
+    languages: [typescript]
+    severity: INFO
+    message: >
+      Interface KHÔNG dùng prefix "I" (NestJS convention). Dùng PascalCase.
+      SAI:  interface IUserService
+      ĐÚNG: interface UserService
+    pattern-regex: '\binterface\s+I[A-Z]'
+    paths:
+      exclude:
+      - "*.spec.ts"
+      - "*.e2e-spec.ts"

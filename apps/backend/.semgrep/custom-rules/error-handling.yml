@@ -1,0 +1,42 @@
+# ============================================================
+# Error Handling Rules
+# ============================================================
+# Nguyên tắc: Dùng NestJS exception cụ thể, KHÔNG dùng `throw new Error()`.
+#   SAI:  throw new Error('msg')
+#   ĐÚNG: throw new BadRequestException('msg')
+#         throw new NotFoundException('msg')
+#         throw new InternalServerErrorException('msg')
+#
+# Catch block: KHÔNG được swallow error (catch rỗng).
+#   SAI:  catch (e) { }
+#   ĐÚNG: catch (e) { logger.error(e); throw new ...Exception(e.message); }
+# ============================================================
+
+rules:
+  - id: no-throw-generic-error
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      Không throw `new Error()`. Dùng NestJS exception cụ thể:
+      BadRequestException, NotFoundException, InternalServerErrorException, v.v.
+      SAI:  throw new Error('msg')
+      ĐÚNG: throw new BadRequestException('msg')
+    pattern: throw new Error(...)
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"
+
+  - id: no-error-swallowing
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      Không swallow error trong catch rỗng. Phải log, handle, hoặc rethrow.
+      SAI:  try { ... } catch (e) {}
+      ĐÚNG: try { ... } catch (e) { this.logger.error(e); throw new InternalServerErrorException(); }
+    pattern: |
+      try { ... } catch ($E) {}
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"

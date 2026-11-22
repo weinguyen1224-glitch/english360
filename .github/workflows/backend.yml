@@ -1,0 +1,195 @@
+name: Backend
+
+on:
+  push:
+    branches: [main]
+    tags: ['backend-v*']
+    paths: ['apps/backend/**', 'bun.lock', 'package.json', 'tsconfig.base.json', '.github/workflows/backend.yml']
+  pull_request:
+    paths: ['apps/backend/**', 'bun.lock', 'package.json', 'tsconfig.base.json', '.github/workflows/backend.yml']
+  workflow_dispatch:
+
+# PR mới huỷ run cũ; main/tag không bao giờ bị huỷ giữa chừng
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  BUN_VERSION: '1.3.14' # giữ đồng bộ với ARG BUN_VERSION trong Dockerfile
+
+jobs:
+  quality:
+    name: Lint / Typecheck / Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/backend
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile --ignore-scripts --filter backend
+        working-directory: .
+      # ponytail: lint đang có 50 lỗi cũ => non-blocking. Dọn xong thì bỏ continue-on-error.
+      - name: Lint
+        run: bunx eslint "{src,test}/**/*.ts"
+        continue-on-error: true
+      - name: Typecheck
+        run: bunx tsc --noEmit -p tsconfig.build.json
+      - name: Test
+        run: bun run test:cov -- --ci --coverageReporters=text-summary --coverageReporters=lcov
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: backend-coverage
+          path: apps/backend/coverage/lcov.info
+          if-no-files-found: ignore
+          retention-days: 7
+
+  semgrep:
+    name: Semgrep (SAST)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container: semgrep/semgrep:latest
+    defaults:
+      run:
+        working-directory: apps/backend
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: semgrep scan --config ./.semgrep/custom-rules/ src/ --exclude="*.spec.ts" --exclude="*.e2e-spec.ts" --error --disable-version-check
+        env:
+          SEMGREP_SEND_METRICS: 'off'
+      - run: semgrep --test --config ./.semgrep/custom-rules/ ./.semgrep/tests --metrics=off
+
+  image:
+    name: Build / Scan / Push image
+    needs: [quality]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+      id-token: write # cosign keyless
+      attestations: write
+    outputs:
+      image: ${{ steps.name.outputs.image }}
+      digest: ${{ steps.push.outputs.digest }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - id: name
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}/backend" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
+        if: startsWith(github.ref, 'refs/tags/')
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+
+      - id: meta
+        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5
+        with:
+          images: ${{ steps.name.outputs.image }}
+          tags: |
+            type=sha,format=long
+            type=ref,event=pr
+            type=match,pattern=backend-v(.*),group=1
+            type=match,pattern=backend-v(\d+\.\d+),group=1
+            type=raw,value=latest,enable={{is_default_branch}}
+          labels: |
+            org.opencontainers.image.title=backend
+            org.opencontainers.image.description=MonoBase NestJS backend
+
+      # 1) build amd64 -> load local -> scan TRƯỚC khi push. Layer cache gha dùng lại ở bước 3.
+      - name: Build (scan target)
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          file: apps/backend/Dockerfile
+          load: true
+          tags: backend:scan
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,scope=backend,mode=max
+
+      # 2) CRITICAL/HIGH có bản vá => fail pipeline
+      - name: Trivy scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: backend:scan
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          scanners: vuln
+          exit-code: '1'
+          format: table
+        env:
+          TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db:2,public.ecr.aws/aquasecurity/trivy-db:2
+
+      # 3) push (chỉ main + tag; PR dừng ở bước scan). Tag release build thêm arm64.
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        if: github.event_name != 'pull_request'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: push
+        name: Push
+        if: github.event_name != 'pull_request'
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          file: apps/backend/Dockerfile
+          push: true
+          platforms: ${{ startsWith(github.ref, 'refs/tags/') && 'linux/amd64,linux/arm64' || 'linux/amd64' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          provenance: mode=max
+          sbom: true
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,scope=backend,mode=max
+
+      # 4) ký image keyless (OIDC) -> verify: cosign verify --certificate-identity-regexp ... 
+      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
+        if: github.event_name != 'pull_request'
+      - name: Cosign sign
+        if: github.event_name != 'pull_request'
+        env:
+          REF: ${{ steps.name.outputs.image }}@${{ steps.push.outputs.digest }}
+        run: cosign sign --yes "$REF"
+
+  deploy:
+    name: Deploy (production)
+    # Bật bằng cách đặt repo variable DEPLOY_HOST. Environment "production" => cấu hình Required reviewers = manual approval.
+    if: startsWith(github.ref, 'refs/tags/backend-v') && vars.DEPLOY_HOST != ''
+    needs: [image]
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ vars.PRODUCTION_URL }}
+    concurrency: deploy-backend-production
+    steps:
+      - uses: webfactory/ssh-agent@dc588b651fe13675774614f8e6a936a468676387 # v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.DEPLOY_SSH_KEY }}
+      - name: Roll out
+        env:
+          HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          IMAGE: ${{ needs.image.outputs.image }}@${{ needs.image.outputs.digest }}
+        run: |
+          mkdir -p ~/.ssh && ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts
+          # Deploy theo digest (bất biến). Compose trên server: migrate chạy trước, backend chờ migrate xong.
+          ssh "$DEPLOY_USER@$HOST" "cd '$DEPLOY_PATH' && export IMAGE='$IMAGE' && docker compose pull && docker compose up -d --no-build --remove-orphans && docker image prune -f"

@@ -1,0 +1,55 @@
+{
+  "auth": {
+    "unauthorized": "Unauthorized",
+    "sessionExpired": "Session is no longer valid",
+    "invalidRefresh": "Invalid refresh token",
+    "invalidCredentials": "Invalid username or password",
+    "usernameTaken": "Username already exists",
+    "emailTaken": "Email already exists"
+  },
+  "base": {
+    "notFoundId": "Entity with ID {id} not found",
+    "notFoundMa": "Entity with ma \"{ma}\" not found",
+    "filterEmpty": "Filter cannot be empty",
+    "updateEmpty": "Update data cannot be empty",
+    "selectRequired": "Select field is required",
+    "enumSingle": "Only one field can be selected for enum stats",
+    "fieldMissing": "Field \"{field}\" does not exist",
+    "fieldNotEnum": "Field \"{field}\" is not an enum",
+    "invalidNames": "Invalid {kind} name(s): {names}",
+    "dataSourceRequired": "DataSource is required for transaction support",
+    "emptyLogical": "Logical operator ($or) must not be empty",
+    "filterTooComplex": "Filter too complex"
+  },
+  "query": {
+    "filterObject": "Filter must be a JSON object",
+    "arrayRequired": "{kind} must be a JSON array",
+    "invalidJson": "Invalid {kind} JSON: {error}",
+    "sortObject": "Sort must be a JSON object"
+  },
+  "file": {
+    "required": "File is required",
+    "invalidMime": "Invalid file type",
+    "uploadFailed": "Upload failed: {error}",
+    "deleteFailed": "Delete failed: {error}",
+    "goFileUpload": "Failed to upload to GoFile",
+    "goFileDelete": "Failed to delete GoFile item {fileId}",
+    "imgbbKey": "IMGBB_API_KEY is not configured",
+    "imgbbUpload": "Failed to upload to ImgBB",
+    "imgbbDelete": "Failed to delete file with id {fileId} from ImgBB"
+  },
+  "ai": {
+    "questionRequired": "question must not be empty",
+    "unsafeSql": "Unsafe SQL, blocked",
+    "sqlFailed": "Failed to execute SQL query",
+    "keyMissing": "{provider} API key is not configured",
+    "invalidJson": "{provider} returned invalid JSON",
+    "providerFailed": "{provider} failed to process the request"
+  },
+  "user": {
+    "forbiddenCreate": "You are not allowed to create users",
+    "credentialsRequired": "Username and password are required for User",
+    "wrongOldPassword": "Old password is incorrect",
+    "adminExists": "Admin already exists"
+  }
+}

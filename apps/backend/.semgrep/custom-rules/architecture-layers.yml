@@ -1,0 +1,43 @@
+# Rule gắn theo đường dẫn (*.service.ts / *.controller.ts), không có fixture test.
+
+rules:
+  - id: no-sql-in-service
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      KHÔNG viết SQL / QueryBuilder trong Service. Chuyển vào Repository.
+      SAI:  this.dataSource.query('SELECT ...') trong *.service.ts
+      ĐÚNG: gọi this.repository.findXxx() (SQL nằm trong *.repository.ts)
+    patterns:
+      - pattern-either:
+          - pattern: $X.query(...)
+          - pattern: $X.createQueryBuilder(...)
+      - pattern-not: $X.query({...})
+    paths:
+      include:
+        - "*.service.ts"
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"
+
+  - id: no-repository-in-controller
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      Controller KHÔNG inject Repository / DataSource / EntityManager.
+      Gọi qua Service.
+      SAI:  constructor(private readonly userRepo: UserRepository) {}
+      ĐÚNG: constructor(private readonly userService: UserService) {}
+    pattern-either:
+      - pattern: "import { ..., DataSource, ... } from 'typeorm'"
+      - pattern: "import { ..., EntityManager, ... } from 'typeorm'"
+      - pattern: "import { ..., Repository, ... } from 'typeorm'"
+      - pattern: "import { ..., $R, ... } from '$P/repositories/$F'"
+      - pattern: "import { ..., $R, ... } from '$P/repository/$F'"
+    paths:
+      include:
+        - "*.controller.ts"
+        - "*Controller.ts"
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"

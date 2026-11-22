@@ -1,0 +1,55 @@
+{
+  "auth": {
+    "unauthorized": "Chưa xác thực",
+    "sessionExpired": "Phiên đăng nhập không còn hiệu lực",
+    "invalidRefresh": "Refresh token không hợp lệ",
+    "invalidCredentials": "Sai tài khoản hoặc mật khẩu",
+    "usernameTaken": "Username đã tồn tại",
+    "emailTaken": "Email đã tồn tại"
+  },
+  "base": {
+    "notFoundId": "Không tìm thấy bản ghi có ID {id}",
+    "notFoundMa": "Không tìm thấy bản ghi có mã \"{ma}\"",
+    "filterEmpty": "Bộ lọc không được để trống",
+    "updateEmpty": "Dữ liệu cập nhật không được để trống",
+    "selectRequired": "Bắt buộc chọn trường",
+    "enumSingle": "Chỉ được chọn một trường khi thống kê enum",
+    "fieldMissing": "Trường \"{field}\" không tồn tại",
+    "fieldNotEnum": "Trường \"{field}\" không phải enum",
+    "invalidNames": "Tên {kind} không hợp lệ: {names}",
+    "dataSourceRequired": "Cần DataSource để hỗ trợ transaction",
+    "emptyLogical": "Toán tử logic ($or) không được rỗng",
+    "filterTooComplex": "Bộ lọc quá phức tạp"
+  },
+  "query": {
+    "filterObject": "Filter phải là JSON object",
+    "arrayRequired": "{kind} phải là JSON array",
+    "invalidJson": "JSON {kind} không hợp lệ: {error}",
+    "sortObject": "Sort phải là JSON object"
+  },
+  "file": {
+    "required": "Bắt buộc có file",
+    "invalidMime": "Loại file không hợp lệ",
+    "uploadFailed": "Tải lên thất bại: {error}",
+    "deleteFailed": "Xóa thất bại: {error}",
+    "goFileUpload": "Tải lên GoFile thất bại",
+    "goFileDelete": "Xóa mục GoFile {fileId} thất bại",
+    "imgbbKey": "IMGBB_API_KEY chưa được cấu hình",
+    "imgbbUpload": "Tải lên ImgBB thất bại",
+    "imgbbDelete": "Xóa file có id {fileId} khỏi ImgBB thất bại"
+  },
+  "ai": {
+    "questionRequired": "question không được để trống",
+    "unsafeSql": "SQL không an toàn, đã bị chặn",
+    "sqlFailed": "Lỗi khi thực thi câu truy vấn SQL",
+    "keyMissing": "{provider} API key chưa được cấu hình",
+    "invalidJson": "{provider} trả về JSON không hợp lệ",
+    "providerFailed": "{provider} đã gặp lỗi khi xử lý yêu cầu"
+  },
+  "user": {
+    "forbiddenCreate": "Bạn không có quyền tạo người dùng",
+    "credentialsRequired": "Bắt buộc có username và password",
+    "wrongOldPassword": "Mật khẩu cũ không đúng",
+    "adminExists": "Admin đã tồn tại"
+  }
+}

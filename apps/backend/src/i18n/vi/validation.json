@@ -1,0 +1,16 @@
+{
+  "isString": "{property} phải là chuỗi",
+  "isInt": "{property} phải là số nguyên",
+  "isNumber": "{property} phải là số",
+  "isBoolean": "{property} phải là boolean",
+  "isDate": "{property} phải là ngày hợp lệ",
+  "isEmail": "{property} phải là email hợp lệ",
+  "isUUID": "{property} phải là UUID",
+  "isObject": "{property} phải là object",
+  "isEnum": "{property} phải thuộc: {values}",
+  "min": "{property} không được nhỏ hơn {min}",
+  "max": "{property} không được lớn hơn {max}",
+  "minLength": "{property} phải có ít nhất {min} ký tự",
+  "whitelistValidation": "{property} không được phép"
+}
+

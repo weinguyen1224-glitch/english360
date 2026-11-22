@@ -1,0 +1,100 @@
+# dependencies
+node_modules/
+
+# compiled output
+dist/
+build/
+
+# dotenv environment variable files
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# OS
+.DS_Store
+
+# Tests
+coverage/
+.nyc_output/
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# temp directory
+.temp
+.tmp
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+.gitnexus
+
+# lockfiles (use bun.lock at root only)
+package-lock.json
+yarn.lock
+
+# MCP
+.firecrawl/
+.playwright-mcp/
+
+# umi
+.umi*
+.turbopack
+
+# generated typescript outputs beside source files
+**/*.d.ts
+!**/types/**/*.d.ts
+!**/src/**/*.d.ts
+!**/tests/**/*.d.ts
+
+# screenshot
+screenshot
+.firebase
+
+# worktrees
+.worktrees
+
+# cloudflare wrangler
+.wrangler
+
+# roadhog-api-doc
+src/utils/request-temp.js
+_roadhog-api-doc
+
+# claude code local settings
+.claude/settings.local.json
+# pi 
+.pi/
+./apps/backend/.pi/
+./apps/frontend/.pi/
+# history
+.history
+*bak
+# Flutter local environment files
+apps/mobile/.env.*
+!apps/mobile/.env.example

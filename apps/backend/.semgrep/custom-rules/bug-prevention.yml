@@ -1,0 +1,23 @@
+# ============================================================
+# Bug Prevention Rules
+# ============================================================
+# Nguyên tắc:
+#   1. KHÔNG dùng `await` trong `.forEach()`. Dùng `for...of` hoặc `Promise.all`.
+#      SAI:  items.forEach(async (item) => { await ... })
+#      ĐÚNG: for (const item of items) { await ... }
+#            await Promise.all(items.map(async (item) => { ... }))
+# ============================================================
+
+rules:
+  - id: no-unsafe-await-in-foreach
+    languages: [typescript]
+    severity: WARNING
+    message: >
+      KHÔNG dùng `await` trong `.forEach()`. Dùng `for...of` hoặc `Promise.all`.
+      SAI:  items.forEach(async (item) => { await ... })
+      ĐÚNG: for (const item of items) { await ... }
+    pattern-regex: '\.forEach\s*\(\s*async\s*\('
+    paths:
+      exclude:
+      - "*.spec.ts"
+      - "*.e2e-spec.ts"

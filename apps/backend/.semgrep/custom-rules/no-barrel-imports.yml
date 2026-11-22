@@ -1,0 +1,59 @@
+# ============================================================
+# No Barrel Imports Rules
+# ============================================================
+# Nguyên tắc: Import trực tiếp đến file cụ thể, KHÔNG import qua
+# file index.ts trung gian (barrel file).
+#
+#   SAI:  from "@config/index"
+#         from "src/config"
+#         from "@common/index"
+#         from "../common"
+#
+#   ĐÚNG: from "@config/entity/base-entity"
+#         from "@config/service/base-service"
+#         from "@common/dto/common-query.dto"
+#         from "@common/repositories/base-repository"
+# ============================================================
+
+rules:
+  # Rule tổng quát: flag mọi import kết thúc bằng /index
+  - id: no-explicit-barrel-import
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      Không import qua file index.ts trung gian. Import trực tiếp đến file cụ thể.
+      SAI:  from "@config/index"
+      ĐÚNG: from "@config/entity/base-entity"
+    pattern-regex: 'from\s+["\x27][^"\x27]*/index["\x27]'
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"
+
+  # Rule cho src/config barrel
+  - id: no-barrel-import-src-config
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      Không import qua src/config/index.ts. Import trực tiếp đến file cụ thể.
+      SAI:  from "src/config"  /  from "../config"  /  from "../../config"
+      ĐÚNG: from "@config/entity/base-entity"  /  from "@config/service/base-service"
+    pattern-regex: 'from\s+["\x27](src/config|\.\./+config)["\x27]'
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"
+
+  # Rule cho src/common barrel
+  - id: no-barrel-import-src-common
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      Không import qua src/common/index.ts. Import trực tiếp đến file cụ thể.
+      SAI:  from "src/common"  /  from "../common"  /  from "../../common"
+      ĐÚNG: from "@common/dto/common-query.dto"  /  from "@common/repositories/base-repository"
+    pattern-regex: 'from\s+["\x27](src/common|\.\./+common)["\x27]'
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"

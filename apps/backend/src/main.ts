@@ -1,0 +1,89 @@
+import { NestFactory, Reflector } from "@nestjs/core";
+import { AppModule } from "./app.module";
+import {
+  INestApplication,
+  ClassSerializerInterceptor,
+  ValidationPipe,
+  InternalServerErrorException,
+} from "@nestjs/common";
+import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
+import { HttpExceptionsFilter } from "./config/exception/http-exception.filter";
+import { ConfigService } from "@nestjs/config";
+import helmet from "helmet";
+import { i18nExceptionFactory } from "@common/i18n/validation-exception.factory";
+import { ResponseTransformInterceptor } from "@common/interceptors/response-transform.intercetor";
+
+function setupSwagger(app: INestApplication) {
+  const config = new DocumentBuilder()
+    .setTitle("My API")
+    .setDescription("API description")
+    .setVersion("1.0")
+    .addTag("users")
+    .addBearerAuth()
+    .addApiKey({
+      type: "apiKey",
+      name: "X-API-KEY",
+      in: "header",
+    })
+    .build();
+
+  const document = SwaggerModule.createDocument(app, config);
+
+  // 👇 ép tất cả endpoint dùng bearer auth (như code của bạn)
+  document.paths = Object.entries(document.paths).reduce(
+    (prev, [pathKey, methods]) => {
+      Object.keys(methods).forEach((method) => {
+        if (!methods[method].security) {
+          methods[method].security = [{ bearer: [] }];
+        }
+      });
+      return { ...prev, [pathKey]: methods };
+    },
+    {},
+  );
+
+  SwaggerModule.setup("api", app, document, {
+    jsonDocumentUrl: "api/json",
+  });
+}
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  const configService = app.get(ConfigService);
+  const env = configService.get<string>("server.env");
+  const isProd = env !== "development" && env !== "test";
+  const corsOrigins = configService.get<string[]>("server.corsOrigins") ?? [];
+  if (isProd && corsOrigins.length === 0) {
+    throw new InternalServerErrorException("CORS_ORIGIN must be set in production (comma-separated)");
+  }
+  // ponytail: giả định 1 proxy (Cloudflare/nginx) phía trước; đổi số hop nếu khác.
+  if (isProd) app.getHttpAdapter().getInstance().set("trust proxy", 1);
+  app.use(helmet());
+  // dev: reflect origin; prod: chỉ origin trong danh sách
+  app.enableCors({
+    origin: isProd ? corsOrigins : true,
+    credentials: true,
+  });
+  app.enableShutdownHooks();
+
+  if (!isProd) setupSwagger(app);
+
+  app.useGlobalFilters(new HttpExceptionsFilter());
+  app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
+  app.useGlobalInterceptors(new ResponseTransformInterceptor());
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+      transformOptions: {
+        enableImplicitConversion: true,
+      },
+      exceptionFactory: i18nExceptionFactory,
+    }),
+  );
+
+  await app.listen(configService.get<number>("server.port") ?? 3000, "0.0.0.0");
+}
+
+bootstrap();

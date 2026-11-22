@@ -1,0 +1,104 @@
+# ============================================================
+# Clean Code Rules
+# ============================================================
+# Nguyên tắc: Code clean nhất, ít nhất, dễ đọc nhất.
+#
+# Khi gặp `any`:
+#   1. Dùng kiểu cụ thể (Entity, DTO, interface) — KHÔNG dùng `as any`
+#   2. Nếu không biết kiểu → dùng `unknown` + type guard, KHÔNG dùng `any`
+#   3. Nếu cần cast → dùng `as unknown as Type`, KHÔNG dùng `as any`
+#   4. Nếu entity đã có field → truy cập trực tiếp, KHÔNG cast
+#      SAI:  (attempt as any).exercise
+#      ĐÚNG: attempt.exercise
+#   5. Nếu object truyền vào hàm đã có type inference → KHÔNG cần cast
+#      SAI:  this.repo.getMany({ trangThai: X } as any)
+#      ĐÚNG: this.repo.getMany({ trangThai: X })
+# ============================================================
+
+rules:
+  - id: no-as-any-cast
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      Không dùng `as any`. Dùng kiểu cụ thể, hoặc `as unknown as Type`.
+      Nếu entity đã có field -> truy cập trực tiếp, không cast.
+      SAI:  (attempt as any).exercise
+      ĐÚNG: attempt.exercise
+    pattern-either:
+      - pattern: $X as any
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"
+
+  - id: no-explicit-any
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      Không dùng `any` (param, biến, return, generic). Dùng kiểu cụ thể hoặc `unknown`.
+      Cần type động -> `Record<string, unknown>`.
+      SAI:  function f(a: any): any
+      ĐÚNG: function f(a: unknown): Result
+    pattern-either:
+      - pattern: "function $F(..., $X: any, ...) {...}"
+      - pattern: "($X: any) => $B"
+      - pattern: "function $F(...): any {...}"
+      - pattern: "const $X: any = $V"
+      - pattern: "let $X: any"
+      - pattern: "let $X: any = $V"
+      - pattern: "class $C { $M(..., $X: any, ...) {...} }"
+      - pattern: "class $C { $M(...): any {...} }"
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"
+
+  - id: no-explicit-any-array
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      Không dùng `any[]` / `Array<any>`. Dùng `unknown[]` hoặc kiểu cụ thể.
+      SAI:  const items: any[] = []
+      ĐÚNG: const items: Item[] = []
+    pattern-either:
+      - pattern: "function $F(..., $X: any[], ...) {...}"
+      - pattern: "($X: any[]) => $B"
+      - pattern: "function $F(...): any[] {...}"
+      - pattern: "const $X: any[] = $V"
+      - pattern: "let $X: any[] = $V"
+      - pattern: "const $X: Array<any> = $V"
+      - pattern: "class $C { $M(..., $X: any[], ...) {...} }"
+      - pattern: "class $C { $M(...): any[] {...} }"
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"
+
+  - id: no-any-generic-arg
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      Không dùng `any` làm generic argument (Promise<any>, Record<K, any>,
+      Type<any>, X<T = any>). Dùng `unknown` hoặc kiểu cụ thể.
+      SAI:  Promise<any>  /  Record<string, any>  /  Type<any>
+      ĐÚNG: Promise<FileDto>  /  Record<string, unknown>  /  Type<unknown>
+    # ponytail: regex vì AST coi `any` trong generic là wildcard (false positive).
+    pattern-regex: '(<|,\s*|=\s*)any\s*[,>]'
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"
+
+  - id: no-any-member
+    languages: [typescript]
+    severity: ERROR
+    message: >
+      Không dùng `any` cho field interface/class. Dùng `unknown` hoặc kiểu cụ thể.
+      SAI:  interface Foo { data: any }
+      ĐÚNG: interface Foo { data: unknown }
+    # ponytail: regex vì AST không match được property type trong interface/class.
+    pattern-regex: '^\s*(readonly\s+|private\s+|public\s+|protected\s+)*\w+\??:\s*any(\[\])?\s*[;,=]'
+    paths:
+      exclude:
+        - "*.spec.ts"
+        - "*.e2e-spec.ts"

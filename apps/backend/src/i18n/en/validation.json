@@ -1,0 +1,16 @@
+{
+  "isString": "{property} must be a string",
+  "isInt": "{property} must be an integer",
+  "isNumber": "{property} must be a number",
+  "isBoolean": "{property} must be a boolean",
+  "isDate": "{property} must be a valid date",
+  "isEmail": "{property} must be a valid email",
+  "isUUID": "{property} must be a UUID",
+  "isObject": "{property} must be an object",
+  "isEnum": "{property} must be one of: {values}",
+  "min": "{property} must not be less than {min}",
+  "max": "{property} must not be greater than {max}",
+  "minLength": "{property} must be at least {min} characters",
+  "whitelistValidation": "{property} is not allowed"
+}
+
