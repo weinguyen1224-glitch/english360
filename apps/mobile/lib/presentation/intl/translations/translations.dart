@@ -4,4 +4,4 @@ import 'package:flutter_template/presentation/intl/translations/translation_load
 typedef Translations = CodegenLoader;
 
 @visibleForTesting
-const englishUS = Translations.en_US;
+final englishUS = Translations.mapLocales['en_US']!;

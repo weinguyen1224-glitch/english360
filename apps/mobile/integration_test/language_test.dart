@@ -13,26 +13,26 @@ void main() {
     (patrol) async {
       await setupApp(patrol);
 
-      expect(find.text(CodegenLoader.en_US[LocaleKeys.homePageTitle]),
+      expect(find.text(CodegenLoader.mapLocales['en_US']![LocaleKeys.homePageTitle]),
           findsOneWidget);
 
       await navigateToSearch(patrol);
-      expect(find.text(CodegenLoader.en_US[LocaleKeys.searchPageTitle]),
+      expect(find.text(CodegenLoader.mapLocales['en_US']![LocaleKeys.searchPageTitle]),
           findsOneWidget);
-      expect(find.text(CodegenLoader.en_US[LocaleKeys.searchResultsAppearHere]),
+      expect(find.text(CodegenLoader.mapLocales['en_US']![LocaleKeys.searchResultsAppearHere]),
           findsOneWidget);
 
       await patrol.tap(find.byIcon(Icons.arrow_back));
 
       await patrol.tap(find.byIcon(Icons.language));
 
-      expect(find.text(CodegenLoader.hi_IN[LocaleKeys.homePageTitle]),
+      expect(find.text(CodegenLoader.mapLocales['hi_IN']![LocaleKeys.homePageTitle]),
           findsOneWidget);
 
       await navigateToSearch(patrol);
-      expect(find.text(CodegenLoader.hi_IN[LocaleKeys.searchPageTitle]),
+      expect(find.text(CodegenLoader.mapLocales['hi_IN']![LocaleKeys.searchPageTitle]),
           findsOneWidget);
-      expect(find.text(CodegenLoader.hi_IN[LocaleKeys.searchResultsAppearHere]),
+      expect(find.text(CodegenLoader.mapLocales['hi_IN']![LocaleKeys.searchResultsAppearHere]),
           findsOneWidget);
     },
   );
