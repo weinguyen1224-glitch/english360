@@ -1,30 +1,39 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_template/domain/auth/login_use_case.dart';
+import 'package:flutter_template/presentation/destinations/auth/login/login_page.dart';
+import 'package:flutter_template/presentation/destinations/auth/login/login_view_model.dart';
+import 'package:flutter_template/repository/auth/auth_repository.dart';
+import 'package:mocktail/mocktail.dart';
 
-import 'package:flutter_template/main.dart';
+import 'presentation/base/widget_tester_ext.dart';
+
+class _AuthRepository extends Mock implements AuthRepository {}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Login shows credential fields and rejects empty submission',
+      (tester) async {
+    final repository = _AuthRepository();
+    when(() => repository.session).thenReturn(null);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.loadPage(
+      widget: const LoginPage(),
+      viewModelProvider: loginViewModelProvider,
+      fakeViewModelGenerator: (_) => LoginViewModel(
+        login: LoginUseCase(repository: repository),
+        repository: repository,
+      ),
+    );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(find.widgetWithText(TextFormField, 'Tên đăng nhập'), findsOneWidget);
+    expect(find.widgetWithText(TextFormField, 'Mật khẩu'), findsOneWidget);
+    expect(tester.widgetList<TextFormField>(find.byType(TextFormField)),
+        hasLength(2));
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Đăng nhập'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Nhập tên đăng nhập.'), findsOneWidget);
+    expect(find.text('Nhập mật khẩu.'), findsOneWidget);
   });
 }
