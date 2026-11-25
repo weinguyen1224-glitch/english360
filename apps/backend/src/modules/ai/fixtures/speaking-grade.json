@@ -1,0 +1,8 @@
+{
+  "criteria": [
+    { "name": "FC", "band": 6, "comment": "Speaks at length with some hesitation." },
+    { "name": "LR", "band": 6, "comment": "Enough vocabulary to discuss the topic; limited idioms." },
+    { "name": "GRA", "band": 5.5, "comment": "Mostly simple structures; errors in past tense." }
+  ],
+  "feedback": "Try to extend answers with examples and use more past-tense verbs correctly."
+}

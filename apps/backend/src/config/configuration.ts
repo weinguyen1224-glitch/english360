@@ -92,6 +92,7 @@ export interface Configuration {
   };
 
   deepSeekModel: string;
+  llmMock: boolean;
 }
 
 export default (): Configuration => ({
@@ -145,4 +146,5 @@ export default (): Configuration => ({
     imgBBKey: getEnv("IMGBB_API_KEY", ""),
   },
   deepSeekModel: getEnv("DEEPSEEK_MODEL", "deepseek-chat"),
+  llmMock: getBoolEnv("LLM_MOCK", false),
 });
