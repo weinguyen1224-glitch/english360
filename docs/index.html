@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>English360 — Phân công công việc</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --line: #334155;
+        --txt: #e2e8f0;
+        --mut: #94a3b8;
+        --acc: #38bdf8;
+        --ok: #4ade80;
+        --warn: #fbbf24;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.6 system-ui,
+          sans-serif;
+        background: var(--bg);
+        color: var(--txt);
+      }
+      main {
+        max-width: 1280px;
+        margin: auto;
+        padding: 24px;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        background: #0b1222ee;
+        border-bottom: 1px solid var(--line);
+        padding: 10px 24px;
+        z-index: 9;
+      }
+      nav a {
+        color: var(--acc);
+        margin-right: 16px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      h2 {
+        border-bottom: 2px solid var(--acc);
+        padding-bottom: 4px;
+        margin-top: 48px;
+      }
+      .mut {
+        color: var(--mut);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin: 14px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0;
+        font-size: 14px;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 8px 10px;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #0b1222;
+      }
+      td:first-child {
+        width: 20%;
+      }
+      td ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+      code {
+        background: #0b1222;
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-size: 13px;
+        color: #fde68a;
+      }
+      pre {
+        background: #0b1222;
+        padding: 12px;
+        border-radius: 8px;
+        overflow: auto;
+        font-size: 13px;
+      }
+      .tag {
+        display: inline-block;
+        padding: 0 7px;
+        border-radius: 99px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #000;
+      }
+      .core {
+        background: var(--acc);
+      }
+      .should {
+        background: var(--ok);
+      }
+      .stretch {
+        background: var(--warn);
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="#overview">Tổng quan</a><a href="#folders">Thư mục</a
+      ><a href="#duy">Duy</a><a href="#hiep">Hiệp</a> <a href="#dang">Đăng</a
+      ><a href="#doanh">Doanh</a><a href="#thang">Thắng</a
+      ><a href="#report">Báo cáo</a>
+    </nav>
+    <main>
+      <h1>English360 — Phân công công việc</h1>
+      <p class="mut">
+        App luyện và chấm 4 kỹ năng tiếng Anh bằng AI (theo IELTS Band
+        Descriptors / CEFR). Backend NestJS (<code>apps/backend</code>), mobile
+        Flutter (<code>apps/mobile</code>).
+        <span class="tag core">CORE</span> bắt buộc ·
+        <span class="tag should">SHOULD</span> nên có ·
+        <span class="tag stretch">STRETCH</span> làm nếu còn thời gian.
+      </p>
+
+      <section id="overview">
+        <h2>1. Ai làm gì</h2>
+        <div class="card">
+          <table>
+            <tr>
+              <th>Thành viên</th>
+              <th>Chức năng phụ trách</th>
+            </tr>
+            <tr>
+              <td><b>Nguyễn Tiến Duy</b></td>
+              <td>
+                Khung dự án, AI core (LLM, chuyển giọng nói, chấm phát âm), chấm
+                Writing, chấm Speaking, kiểm định độ chính xác, game "Ai là
+                triệu phú", build release
+              </td>
+            </tr>
+            <tr>
+              <td><b>Vương Ngọc Hiệp</b></td>
+              <td>
+                Ngân hàng đề, làm bài và nộp bài, chấm Reading/Listening + quy
+                đổi band, AI giải thích câu hỏi, luyện quiz, gợi ý, thống kê
+                điểm yếu
+              </td>
+            </tr>
+            <tr>
+              <td><b>Phạm Hải Đăng</b></td>
+              <td>
+                Mobile: màn làm bài 4 kỹ năng, màn kết quả, màn luyện quiz
+              </td>
+            </tr>
+            <tr>
+              <td><b>Vũ Đức Doanh</b></td>
+              <td>
+                Flashcard (SRS), bài học hằng ngày, tra cứu ngữ pháp, chatbot
+                gia sư (cả backend và mobile)
+              </td>
+            </tr>
+            <tr>
+              <td><b>Nguyễn Quang Thắng</b></td>
+              <td>
+                Dữ liệu đề/từ vựng/ngữ pháp, mobile Home + Lịch sử + Cài đặt,
+                kiểm thử, tổng hợp báo cáo
+              </td>
+            </tr>
+          </table>
+          <p>
+            <b>Không phải chờ nhau:</b> Duy làm task <b>D1 (khung)</b> trước
+            tiên. Sau đó mọi người code song song. Bên nào chưa có API thật thì
+            dùng dữ liệu giả có đúng format Output ghi trong bảng (mobile để
+            file JSON giả trong <code>test/fixtures/</code>, backend AI dùng
+            <code>MockLlmService</code>). Khi API thật xong chỉ cần đổi nguồn dữ
+            liệu.
+          </p>
+        </div>
+      </section>
+
+      <section id="folders">
+        <h2>2. Mỗi người sửa thư mục của mình (tránh conflict)</h2>
+        <div class="card">
+          <table>
+            <tr>
+              <th>Người</th>
+              <th>Backend <code>apps/backend/src/modules/</code></th>
+              <th>
+                Mobile <code>apps/mobile/lib/&lt;layer&gt;/</code> (thư mục con
+                theo feature)
+              </th>
+            </tr>
+            <tr>
+              <td>Duy</td>
+              <td>
+                <code>ai/</code>, <code>millionaire/</code>,
+                <code>app.module.ts</code>, config, <code>.env.example</code>
+              </td>
+              <td>
+                <code>auth/</code>, <code>base/</code>, <code>di/</code>,
+                router, bottom nav, <code>exam/writing/</code>,
+                <code>exam/speaking/</code>, <code>millionaire/</code>,
+                <code>pubspec.yaml</code>
+              </td>
+            </tr>
+            <tr>
+              <td>Hiệp</td>
+              <td>
+                <code>assessment/</code>, <code>practice/</code>,
+                <code>stats/</code>
+              </td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Đăng</td>
+              <td>—</td>
+              <td>
+                <code>exam/</code> (trừ <code>writing/</code>,
+                <code>speaking/</code>), <code>practice/</code>
+              </td>
+            </tr>
+            <tr>
+              <td>Doanh</td>
+              <td>
+                <code>vocab/</code>, <code>grammar/</code>, <code>chat/</code>,
+                <code>daily/</code>
+              </td>
+              <td>
+                <code>vocab/</code>, <code>grammar/</code>, <code>chat/</code>,
+                <code>daily/</code>
+              </td>
+            </tr>
+            <tr>
+              <td>Thắng</td>
+              <td><code>apps/backend/seed/</code> (file JSON nội dung)</td>
+              <td>
+                <code>home/</code>, <code>history/</code>,
+                <code>settings/</code>
+              </td>
+            </tr>
+          </table>
+          <p class="mut">
+            Cần thêm package hoặc route thì nhắn Duy, Duy thêm vào file chung.
+            Tạo module backend bằng <code>bun run gen:module:backend</code>,
+            không tạo tay. Branch <code>feat/&lt;module&gt;-&lt;việc&gt;</code>,
+            rebase <code>main</code> mỗi ngày.
+          </p>
+        </div>
+      </section>
+
+      <section id="duy">
+        <h2>3. Nguyễn Tiến Duy: AI core, chấm Writing/Speaking</h2>
+        <div class="card">
+          <table>
+            <tr>
+              <th>Chức năng</th>
+              <th>Input</th>
+              <th>Output</th>
+              <th>Hoàn thành khi</th>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>D1. Khung dự án</b
+                ><br /><span class="mut"
+                  >Làm đầu tiên, mọi người dựa vào cái này</span
+                >
+              </td>
+              <td>Template NestJS + Flutter hiện có</td>
+              <td>
+                <ul>
+                  <li>
+                    Tạo sẵn các module rỗng (assessment, practice, stats, vocab,
+                    grammar, chat, daily, millionaire) và đăng ký vào
+                    <code>app.module.ts</code>
+                  </li>
+                  <li>
+                    Mobile: bottom nav 5 tab (Home, Luyện thi, Từ vựng, Chat, Hồ
+                    sơ), trang trống cho từng feature, Dio client có gắn JWT
+                  </li>
+                  <li>
+                    Đăng nhập email + Google dùng module <code>auth</code>/<code
+                      >oauth</code
+                    >
+                    có sẵn
+                  </li>
+                </ul>
+              </td>
+              <td>
+                <ul>
+                  <li>
+                    Clone repo, chạy <code>bun run dev:backend</code> và
+                    <code>dev:mobile</code> là lên
+                  </li>
+                  <li>Đăng nhập được trên máy thật</li>
+                  <li>Ai cũng chỉ cần mở thư mục của mình để code</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>D2. LlmService</b
+                ><br /><code>ai/services/llm.service.ts</code>
+              </td>
+              <td><code>{ system, user, jsonSchema?, temperature? }</code></td>
+              <td>
+                Chuỗi trả lời, hoặc object đã validate theo schema. Có thêm
+                <code>MockLlmService</code> trả dữ liệu giả (bật bằng env
+                <code>LLM_MOCK=true</code>)
+              </td>
+              <td>
+                <ul>
+                  <li>Gọi được LLM thật (OpenAI/Gemini), key đọc từ config</li>
+                  <li>
+                    JSON sai schema thì tự retry 1 lần, rồi mới báo lỗi rõ ràng
+                  </li>
+                  <li>Timeout 60 giây, có test với mock</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>D3. Chấm Writing</b
+                ><br /><code>ai-grading.service.ts</code><br /><code
+                  >POST /ai/grade/writing</code
+                >
+              </td>
+              <td>
+                <code
+                  >{ taskType: "task1"|"task2", prompt, essay, explainLang:
+                  "vi"|"en" }</code
+                >
+              </td>
+              <td>
+                <pre>
+{ overall: 6.5,
+        criteria: [{ name: "TR"|"CC"|"LR"|"GRA",
+          band, comment }],
+        errors: [{ quote, type, fix, explanation }],
+        improvedVersion }</pre>
+              </td>
+              <td>
+                <ul>
+                  <li>
+                    Prompt có nguyên văn IELTS Band Descriptors và 2 bài mẫu
+                  </li>
+                  <li>
+                    Band làm tròn đến 0.5, <code>overall</code> bằng trung bình
+                    4 tiêu chí
+                  </li>
+                  <li>
+                    <code>quote</code> phải là đoạn trích có thật trong bài (có
+                    kiểm tra)
+                  </li>
+                  <li>Bài dưới 50 từ thì trả lỗi 400</li>
+                  <li>Giải thích đúng ngôn ngữ <code>explainLang</code></li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>D4. Chấm Speaking</b
+                ><br /><code>POST /ai/grade/speaking</code> (multipart)
+              </td>
+              <td>
+                File audio (m4a/wav, tối đa 2 phút), <code>questionText</code>,
+                <code>mode: "strict"|"casual"</code>, <code>explainLang</code>
+              </td>
+              <td>
+                <pre>
+{ transcript, overall,
+        criteria: [FC, LR, GRA, P],
+        pronunciation: { accuracy, fluency,
+          words: [{ word, score }] },
+        feedback }</pre>
+              </td>
+              <td>
+                <ul>
+                  <li>
+                    Whisper chuyển audio thành văn bản, Azure Pronunciation
+                    Assessment chấm phát âm, LLM chấm FC/LR/GRA
+                  </li>
+                  <li>
+                    <code>strict</code> tính phát âm nặng hơn
+                    <code>casual</code>
+                  </li>
+                  <li>Audio im lặng hoặc quá ngắn thì trả lỗi rõ ràng</li>
+                  <li>Một bài 1 phút chấm xong dưới 30 giây</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span>
+                <b>D5. Mobile: Writing + Speaking</b><br /><code
+                  >exam/writing</code
+                >, <code>exam/speaking</code> (2 thư mục con riêng của Duy)
+              </td>
+              <td>Đề bài lấy từ API của Hiệp</td>
+              <td>
+                Màn soạn bài (đếm từ, đồng hồ đếm ngược) và màn ghi âm (sóng âm,
+                nghe lại, ghi lại). Màn kết quả hiện band từng tiêu chí,
+                <b>tô màu đoạn bị lỗi</b>, bấm vào thì hiện giải thích
+              </td>
+              <td>
+                <ul>
+                  <li>Thoát app giữa chừng không mất bài (lưu nháp local)</li>
+                  <li>Có trạng thái loading và lỗi khi đang chấm</li>
+                  <li>Xin quyền micro đúng cách trên Android</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span>
+                <b>D6. Kiểm định độ chính xác</b><br /><code
+                  >apps/backend/scripts/calibrate.ts</code
+                >
+              </td>
+              <td>Bộ 30 bài Writing có band thật (Thắng thu thập, task T1)</td>
+              <td>
+                Bảng CSV gồm band thật, band AI và độ lệch. In ra MAE và tỉ lệ
+                lệch không quá 0.5
+              </td>
+              <td>
+                <ul>
+                  <li>
+                    MAE ≤ 0.75 (nếu chưa đạt thì chỉnh prompt rồi chạy lại)
+                  </li>
+                  <li>Kết quả và biểu đồ đưa vào báo cáo</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag stretch">STRETCH</span>
+                <b>D7. Game "Ai là triệu phú"</b><br />backend + mobile
+                <code>millionaire/</code>
+              </td>
+              <td><code>{ level }</code></td>
+              <td>
+                15 câu khó tăng dần (ngôn ngữ + văn hóa Anh/Mỹ). Ba quyền trợ
+                giúp: 50/50 (bỏ 2 đáp án sai), hỏi khán giả (biểu đồ phần trăm),
+                gợi ý AI trong 20 giây
+              </td>
+              <td>
+                <ul>
+                  <li>
+                    Đáp án đúng chỉ trả về sau khi người chơi chọn (không gửi
+                    trước xuống client)
+                  </li>
+                  <li>
+                    Mỗi quyền trợ giúp dùng 1 lần, có các mốc tiền thưởng an
+                    toàn
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>D8. Ghép nối + release</b>
+              </td>
+              <td>Code của cả nhóm đã merge</td>
+              <td>
+                File APK release, backend deploy (Railway/Render), dữ liệu đã
+                seed
+              </td>
+              <td>
+                Chạy trọn luồng đăng nhập → làm bài 4 kỹ năng → xem kết quả trên
+                điện thoại thật bằng mạng 4G
+              </td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="hiep">
+        <h2>4. Vương Ngọc Hiệp: Backend thi và luyện tập</h2>
+        <div class="card">
+          <table>
+            <tr>
+              <th>Chức năng</th>
+              <th>Input</th>
+              <th>Output</th>
+              <th>Hoàn thành khi</th>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>H1. Ngân hàng đề</b
+                ><br />module <code>assessment</code><br />entity
+                <code>Test</code>, <code>Section</code>, <code>Question</code>
+              </td>
+              <td>
+                File JSON trong <code>seed/tests/*.json</code> (format ở mục
+                8)<br /><code>GET /tests?skill=&amp;level=&amp;page=</code
+                ><br /><code>GET /tests/:id</code>
+              </td>
+              <td>
+                Danh sách đề có phân trang. Chi tiết đề gồm passage, link audio,
+                câu hỏi, <b>không kèm đáp án</b>
+              </td>
+              <td>
+                <ul>
+                  <li>
+                    Lệnh <code>bun run seed</code> nạp được toàn bộ JSON, chạy
+                    lại nhiều lần không bị nhân đôi
+                  </li>
+                  <li>
+                    Loại câu: <code>mcq</code>, <code>fill</code>,
+                    <code>tfng</code>, <code>matching</code>,
+                    <code>essay</code>, <code>speaking</code>
+                  </li>
+                  <li>
+                    Response không bao giờ chứa <code>answer</code> (có test
+                    kiểm tra)
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span>
+                <b>H2. Làm bài + chấm Reading/Listening</b><br />entity
+                <code>Attempt</code>, <code>Answer</code>
+              </td>
+              <td>
+                <code>POST /attempts { testId }</code><br /><code
+                  >PUT /attempts/:id/answers { questionId, value }</code
+                ><br /><code>POST /attempts/:id/submit</code>
+              </td>
+              <td>
+                <pre>
+{ raw: 32, total: 40, band: 7.0,
+  cefr: "C1",
+  items: [{ questionId, value,
+    correct, answer }] }</pre>
+              </td>
+              <td>
+                <ul>
+                  <li>
+                    Quy đổi điểm thô sang band theo bảng IELTS chính thức
+                    (Academic Reading, Listening) và sang CEFR
+                  </li>
+                  <li>
+                    So đáp án không phân biệt hoa thường, bỏ khoảng trắng thừa
+                  </li>
+                  <li>Quá giờ thì tự nộp</li>
+                  <li>
+                    Câu <code>essay</code>/<code>speaking</code> gọi sang chấm
+                    Writing/Speaking của Duy rồi lưu kết quả
+                  </li>
+                  <li>Unit test bảng quy đổi (đủ các mốc biên)</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span>
+                <b>H3. AI giải thích câu hỏi</b><br /><code
+                  >POST /questions/:id/explain</code
+                >
+              </td>
+              <td><code>{ explainLang, userAnswer? }</code></td>
+              <td>
+                <code>{ explanation, aiGenerated: boolean, warning? }</code>
+              </td>
+              <td>
+                <ul>
+                  <li>Câu đã có đáp án: AI giải thích vì sao đáp án đó đúng</li>
+                  <li>
+                    Câu chưa có đáp án: AI tự giải,
+                    <code>aiGenerated=true</code> kèm cảnh báo, và
+                    <b>không dùng để tính điểm</b>
+                  </li>
+                  <li>
+                    Cache kết quả theo <code>(questionId, lang)</code> để không
+                    gọi AI lại
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>H4. Luyện quiz</b
+                ><br />module <code>practice</code>
+              </td>
+              <td>
+                <code
+                  >POST /practice/sessions { source: "bank"|"weak"|"ai", topic?,
+                  count, secondsPerQuestion? }</code
+                ><br /><code
+                  >POST /practice/sessions/:id/answer { questionId, value
+                  }</code
+                >
+              </td>
+              <td>
+                Danh sách câu hỏi. Sau mỗi câu trả về ngay
+                <code>{ correct, answer, explanation }</code>
+              </td>
+              <td>
+                <ul>
+                  <li>
+                    <code>ai</code>: gọi <code>LlmService</code> sinh câu hỏi
+                    đúng format <code>Question</code>
+                  </li>
+                  <li>
+                    <code>weak</code>: lấy câu thuộc các dạng người dùng hay sai
+                    (dùng H6)
+                  </li>
+                  <li>Trả lời sau khi hết giờ thì server tính là sai</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag should">SHOULD</span>
+                <b>H5. Gợi ý khi bị kẹt</b><br /><code
+                  >POST /questions/:id/hint</code
+                >
+              </td>
+              <td><code>{ level: 1|2 }</code></td>
+              <td>
+                <code>{ hint }</code>. Mức 1 là gợi ý chung, mức 2 chỉ ra đoạn
+                văn liên quan
+              </td>
+              <td>
+                Gợi ý không được lộ đáp án (có test kiểm tra). Câu đã dùng gợi ý
+                được đánh dấu trong kết quả
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag should">SHOULD</span>
+                <b>H6. Thống kê điểm yếu</b><br />module <code>stats</code
+                ><br /><code>GET /stats/me</code>
+              </td>
+              <td>JWT của người dùng</td>
+              <td>
+                <pre>
+{ bandBySkill: { R, L, W, S },
+  history: [{ date, skill, band }],
+  weakTags: [{ tag, accuracy }] }</pre>
+              </td>
+              <td>
+                <ul>
+                  <li>
+                    Tag lấy từ <code>Question.tags</code> và loại lỗi trong bài
+                    Writing
+                  </li>
+                  <li>
+                    <code>weakTags</code> là 5 tag có độ chính xác thấp nhất,
+                    chỉ tính tag có từ 5 câu trở lên
+                  </li>
+                </ul>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="dang">
+        <h2>5. Phạm Hải Đăng: Mobile làm bài và luyện quiz</h2>
+        <div class="card">
+          <table>
+            <tr>
+              <th>Chức năng</th>
+              <th>Input</th>
+              <th>Output</th>
+              <th>Hoàn thành khi</th>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>A1. Danh sách đề</b
+                ><br /><code>exam/list</code>
+              </td>
+              <td><code>GET /tests</code> (H1)</td>
+              <td>
+                Màn danh sách có lọc theo kỹ năng/trình độ, cuộn tải thêm, kéo
+                để làm mới
+              </td>
+              <td>
+                <ul>
+                  <li>Có đủ trạng thái loading, trống, lỗi (có nút thử lại)</li>
+                  <li>Chạy được với JSON giả trước khi có API</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>A2. Làm bài Reading</b
+                ><br /><code>exam/reading</code>
+              </td>
+              <td>
+                <code>GET /tests/:id</code>,
+                <code>PUT /attempts/:id/answers</code>
+              </td>
+              <td>
+                Màn chia đôi: passage và câu hỏi (tablet chia ngang, điện thoại
+                chia tab). Widget cho từng loại câu
+                <code>mcq</code
+                >/<code>fill</code>/<code>tfng</code>/<code>matching</code>.
+                Đồng hồ đếm ngược, bảng điều hướng câu, đánh dấu câu để xem lại
+              </td>
+              <td>
+                <ul>
+                  <li>
+                    Mỗi câu trả lời được tự lưu (debounce 1 giây), mất mạng thì
+                    xếp hàng gửi lại
+                  </li>
+                  <li>Kill app rồi mở lại vẫn tiếp tục đúng chỗ</li>
+                  <li>Hết giờ thì tự nộp</li>
+                  <li>Có widget test cho 4 loại câu</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>A3. Làm bài Listening</b
+                ><br /><code>exam/listening</code>
+              </td>
+              <td><code>audioUrl</code> của section</td>
+              <td>
+                Trình phát audio (<code>just_audio</code>). Dùng lại các widget
+                câu hỏi của A2
+              </td>
+              <td>
+                <ul>
+                  <li>Chế độ thi: audio chỉ phát 1 lần, không tua</li>
+                  <li>Chế độ luyện: cho tua và chỉnh tốc độ 0.75x/1x/1.25x</li>
+                  <li>Audio tải trước rồi mới bắt đầu tính giờ</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>A4. Màn kết quả R/L</b
+                ><br /><code>exam/result</code>
+              </td>
+              <td>Response submit của H2</td>
+              <td>
+                Thẻ hiển band + CEFR + số câu đúng. Danh sách câu tô xanh/đỏ,
+                bấm nút "Giải thích" thì gọi H3. Có nút chuyển giải thích
+                Việt/Anh
+              </td>
+              <td>
+                <ul>
+                  <li>
+                    Giải thích do AI tự giải (<code>aiGenerated</code>) hiện
+                    cảnh báo màu vàng
+                  </li>
+                  <li>Giải thích đã tải thì không gọi lại API</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>A5. Luyện quiz</b
+                ><br /><code>practice/</code>
+              </td>
+              <td>
+                H4: <code>POST /practice/sessions</code>,
+                <code>.../answer</code>
+              </td>
+              <td>
+                Màn cấu hình (nguồn câu, chủ đề, số câu, số giây mỗi câu). Màn
+                quiz từng câu có thanh thời gian, chọn xong hiện đúng/sai và
+                giải thích ngay. Màn tổng kết cuối phiên
+              </td>
+              <td>
+                <ul>
+                  <li>Hết giờ thì tự chuyển câu và tính sai</li>
+                  <li>Có hiệu ứng/rung khi đúng hoặc sai</li>
+                  <li>Tổng kết có nút "Luyện lại câu sai"</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag should">SHOULD</span> <b>A6. Nút gợi ý</b>
+              </td>
+              <td>H5 <code>POST /questions/:id/hint</code></td>
+              <td>
+                Nút bóng đèn trong màn quiz và màn làm bài chế độ luyện. Bấm lần
+                1 lấy gợi ý mức 1, lần 2 lấy mức 2
+              </td>
+              <td>
+                Ở chế độ thi thì ẩn nút. Câu đã dùng gợi ý có icon riêng ở màn
+                kết quả
+              </td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="doanh">
+        <h2>6. Vũ Đức Doanh: Từ vựng, ngữ pháp, chatbot (full-stack)</h2>
+        <div class="card">
+          <table>
+            <tr>
+              <th>Chức năng</th>
+              <th>Input</th>
+              <th>Output</th>
+              <th>Hoàn thành khi</th>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>O1. Flashcard (backend)</b
+                ><br />module <code>vocab</code><br />entity <code>Deck</code>,
+                <code>Card</code>, <code>CardReview</code>
+              </td>
+              <td>
+                <code>POST /vocab/decks/generate { topic? , count }</code>
+                (không truyền topic thì chọn ngẫu nhiên)<br /><code
+                  >GET /vocab/due</code
+                ><br /><code>POST /vocab/cards/:id/review { grade: 0..5 }</code>
+              </td>
+              <td>
+                Thẻ gồm
+                <code>{ word, ipa, pos, meaningVi, example, cefr }</code>. Sau
+                mỗi lần ôn trả về <code>nextReviewAt</code>
+              </td>
+              <td>
+                <ul>
+                  <li>
+                    Dùng thuật toán SM-2, có unit test các trường hợp grade 0,
+                    3, 5
+                  </li>
+                  <li>
+                    AI sinh thẻ đúng schema, không trùng từ đã có trong bộ
+                  </li>
+                  <li>Có sẵn bộ thẻ seed từ Thắng</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>O2. Flashcard (mobile)</b
+                ><br /><code>vocab/</code>
+              </td>
+              <td>API của O1</td>
+              <td>
+                Danh sách bộ thẻ, màn tạo bộ theo chủ đề. Màn học: thẻ lật
+                (animation), nút đánh giá Again/Hard/Good/Easy, nút phát âm
+                (<code>flutter_tts</code>)
+              </td>
+              <td>
+                <ul>
+                  <li>Hiện số thẻ cần ôn hôm nay</li>
+                  <li>Ôn hết thì hiện màn chúc mừng</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>O3. Bài học hằng ngày</b
+                ><br />module <code>daily</code><br /><code
+                  >GET /daily/today</code
+                >
+              </td>
+              <td>
+                Người dùng + cài đặt <code>x</code> từ mới, <code>y</code> câu
+                luyện
+              </td>
+              <td>
+                <code
+                  >{ date, words: Card[x], questions: Question[y], done:
+                  boolean, streak }</code
+                >
+              </td>
+              <td>
+                <ul>
+                  <li>
+                    Trong cùng một ngày gọi lại trả đúng bộ cũ (tính theo múi
+                    giờ Asia/Ho_Chi_Minh)
+                  </li>
+                  <li>Ưu tiên câu thuộc <code>weakTags</code> (H6)</li>
+                  <li>
+                    Làm xong thì <code>streak</code> tăng, bỏ 1 ngày thì về 0
+                  </li>
+                  <li>
+                    Mobile có thông báo nhắc lúc 20:00
+                    (<code>flutter_local_notifications</code>)
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>O4. Tra cứu ngữ pháp</b
+                ><br />module <code>grammar</code><br /><code
+                  >GET /grammar?q=</code
+                >, <code>GET /grammar/:slug</code>
+              </td>
+              <td>File seed <code>seed/grammar/*.json</code> của Thắng</td>
+              <td>
+                Mobile: ô tìm kiếm + danh sách theo nhóm (Thì, Câu điều kiện, Bị
+                động...). Màn chi tiết gồm công thức, cách dùng, ví dụ, lỗi hay
+                gặp. Nút <b>"Hỏi AI về cấu trúc này"</b> mở chat (O5) kèm ngữ
+                cảnh và 3 câu hỏi gợi ý
+              </td>
+              <td>
+                <ul>
+                  <li>
+                    Tìm được không dấu, không phân biệt hoa thường, tìm cả tiếng
+                    Việt lẫn tiếng Anh (Postgres <code>unaccent</code> +
+                    <code>ILIKE</code>)
+                  </li>
+                  <li>Có ít nhất 40 cấu trúc</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>O5. Chatbot gia sư</b
+                ><br />module <code>chat</code><br /><code
+                  >POST /chat/conversations</code
+                ><br /><code>POST /chat/conversations/:id/messages</code> (SSE
+                stream)
+              </td>
+              <td>
+                <code
+                  >{ content, context?: { grammarSlug? , questionId? },
+                  explainLang }</code
+                >
+              </td>
+              <td>
+                Câu trả lời stream từng đoạn, kèm
+                <code>suggestions: string[3]</code> câu hỏi tiếp theo. Mobile:
+                giao diện chat render markdown, chip gợi ý (idioms, từ vựng, cấu
+                trúc câu)
+              </td>
+              <td>
+                <ul>
+                  <li>
+                    System prompt riêng cho vai gia sư tiếng Anh, tự sửa lỗi câu
+                    người dùng viết
+                  </li>
+                  <li>
+                    Lịch sử hội thoại được lưu, gửi lại 20 tin gần nhất làm ngữ
+                    cảnh
+                  </li>
+                  <li>Từ chối lịch sự các câu ngoài chủ đề học tiếng</li>
+                  <li>Mỗi người tối đa 30 tin/giờ (dùng throttler có sẵn)</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag should">SHOULD</span> <b>O6. Chat tạo quiz</b>
+              </td>
+              <td>
+                Người dùng gõ "Tạo quiz 10 câu về thì hiện tại hoàn thành"
+              </td>
+              <td>
+                Chat trả về một thẻ "Bắt đầu quiz", bấm vào thì mở màn A5 với
+                <code>source=ai</code> và topic tương ứng
+              </td>
+              <td>Nhận đúng ý định tạo quiz ở ít nhất 9/10 câu lệnh thử</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="thang">
+        <h2>7. Nguyễn Quang Thắng: Dữ liệu, màn Home/Lịch sử, kiểm thử</h2>
+        <div class="card">
+          <table>
+            <tr>
+              <th>Chức năng</th>
+              <th>Input</th>
+              <th>Output</th>
+              <th>Hoàn thành khi</th>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>T1. Dữ liệu đề thi</b
+                ><br /><code>apps/backend/seed/tests/</code><br /><span
+                  class="mut"
+                  >Bắt đầu ngay, không phải chờ ai</span
+                >
+              </td>
+              <td>
+                Nguồn mở, đề tự soạn, hoặc AI sinh rồi người duyệt.
+                <b>Không chép đề Cambridge/ETS</b>
+              </td>
+              <td>
+                File JSON đúng format ở mục 8: 3 đề Reading, 3 đề Listening (có
+                file mp3, có thể tạo bằng TTS), 6 đề Writing (task 1 + task 2),
+                6 đề Speaking (part 1, 2, 3), ít nhất 200 câu trắc nghiệm cho
+                quiz
+              </td>
+              <td>
+                <ul>
+                  <li>
+                    Mọi câu khách quan đều có <code>answer</code> và
+                    <code>tags</code>
+                  </li>
+                  <li>
+                    Script <code>bun run seed</code> của Hiệp chạy không lỗi
+                  </li>
+                  <li>
+                    Ghi nguồn và giấy phép trong <code>seed/SOURCES.md</code>
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span>
+                <b>T2. Dữ liệu ngữ pháp + từ vựng</b><br /><code
+                  >seed/grammar/</code
+                >, <code>seed/vocab/</code>
+              </td>
+              <td>Giáo trình ngữ pháp (Murphy), Oxford 3000 (danh sách từ)</td>
+              <td>
+                Ít nhất 40 cấu trúc
+                <code
+                  >{ slug, title, group, formula, usage, examples[],
+                  commonMistakes[], suggestedQuestions[3] }</code
+                >. 10 bộ từ theo chủ đề, mỗi bộ 20 từ
+              </td>
+              <td>Doanh nạp được dữ liệu và hiển thị đúng trên app</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span>
+                <b>T3. Bộ kiểm định Writing</b><br /><code
+                  >seed/calibration/writing.json</code
+                >
+              </td>
+              <td>
+                Bài mẫu công khai đã có band do giám khảo chấm (IELTS sample
+                scripts được công bố)
+              </td>
+              <td>
+                30 bài
+                <code
+                  >{ prompt, essay, band, criteria?: {TR,CC,LR,GRA}, source
+                  }</code
+                >, trải đều từ band 4 đến 8
+              </td>
+              <td>
+                Mỗi band từ 4 đến 8 có ít nhất 4 bài, ghi nguồn đầy đủ. Duy dùng
+                cho task D6
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>T4. Mobile Home</b
+                ><br /><code>home/</code>
+              </td>
+              <td>
+                <code>GET /daily/today</code> (O3),
+                <code>GET /stats/me</code> (H6)
+              </td>
+              <td>
+                Thẻ "Hôm nay" (số từ, số câu, chuỗi ngày học), band hiện tại 4
+                kỹ năng, lối tắt vào Thi thử / Quiz / Flashcard / Chat
+              </td>
+              <td>
+                Chạy được với JSON giả, có trạng thái loading và lỗi, kéo để làm
+                mới
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span>
+                <b>T5. Mobile Lịch sử + Tiến độ</b><br /><code>history/</code>
+              </td>
+              <td>
+                <code>GET /stats/me</code>, <code>GET /attempts?mine=true</code>
+              </td>
+              <td>
+                Biểu đồ band theo thời gian (<code>fl_chart</code>), biểu đồ
+                radar 4 kỹ năng, danh sách bài đã làm (bấm vào mở lại kết quả),
+                mục "Điểm yếu" có nút luyện ngay (mở A5 với
+                <code>source=weak</code>)
+              </td>
+              <td>
+                Chưa có dữ liệu thì hiện trạng thái trống có hướng dẫn. Biểu đồ
+                đúng số liệu từ API
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>T6. Mobile Cài đặt</b
+                ><br /><code>settings/</code>
+              </td>
+              <td>Preferences local + <code>PATCH /users/me</code></td>
+              <td>
+                Ngôn ngữ giải thích (Việt/Anh), mục tiêu band, số từ và số câu
+                mỗi ngày (<code>x</code>, <code>y</code>), giờ nhắc học,
+                sáng/tối, đăng xuất
+              </td>
+              <td>
+                Đổi ngôn ngữ giải thích thì mọi màn giải thích dùng giá trị mới.
+                Tắt app mở lại vẫn giữ cài đặt
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>T7. Kiểm thử (QA)</b
+                ><br /><code>docs/qa-checklist.md</code>
+              </td>
+              <td>Bản build đã ghép nối (D8)</td>
+              <td>
+                Checklist kiểm thử thủ công cho mọi chức năng (lấy đúng cột
+                "Hoàn thành khi" trong trang này). Bug ghi vào GitHub Issues kèm
+                ảnh chụp và các bước tái hiện, gán cho người sở hữu chức năng
+              </td>
+              <td>
+                Đã test xong 100% mục trên 2 thiết bị Android. Không còn bug
+                nặng (crash, mất bài, chấm sai)
+              </td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="format">
+        <h2>8. Format dữ liệu đề thi (Thắng viết, Hiệp đọc, Đăng hiển thị)</h2>
+        <div class="card">
+          <pre>
+{
+        "slug": "reading-01", "title": "Urban Farming", "skill": "reading",
+        "level": "B2", "durationMin": 60,
+        "sections": [{
+          "title": "Passage 1", "passage": "...", "audioUrl": null,
+          "questions": [
+            { "type": "mcq", "prompt": "...", "options": ["A","B","C","D"], "answer": "B", "tags": ["main-idea"] },
+            { "type": "tfng", "prompt": "...", "answer": "NOT GIVEN", "tags": ["detail"] },
+            { "type": "fill", "prompt": "The farm uses ___ water.", "answer": ["recycled","recycle"], "tags": ["vocab"] },
+            { "type": "essay", "prompt": "Some people think...", "taskType": "task2" },
+            { "type": "speaking", "prompt": "Describe a place...", "part": 2, "prepSec": 60, "speakSec": 120 }
+          ]
+        }]
+      }</pre>
+          <p class="mut">
+            <code>answer</code> có thể là mảng nếu chấp nhận nhiều đáp án. Thiếu
+            <code>answer</code> ở câu khách quan nghĩa là câu chưa có đáp án (H3
+            cho AI tự giải kèm cảnh báo). Ai muốn đổi format thì báo cả Thắng,
+            Hiệp và Đăng.
+          </p>
+        </div>
+      </section>
+
+      <section id="order">
+        <h2>9. Thứ tự làm việc</h2>
+        <div class="card">
+          <ol>
+            <li>
+              <b>Bước 1 (song song):</b> Duy làm D1 + D2 (có mock). Thắng làm
+              T1, T2, T3. Đăng, Doanh, Thắng dựng UI với JSON giả. Hiệp viết
+              entity và bảng quy đổi band.
+            </li>
+            <li>
+              <b>Bước 2 (song song):</b> làm hết task CORE của mình. Merge PR
+              nhỏ, mỗi chức năng một PR.
+            </li>
+            <li>
+              <b>Bước 3 (ghép nối):</b> thay JSON giả bằng API thật, tắt
+              <code>LLM_MOCK</code>. Duy làm D8, chạy trọn luồng.
+            </li>
+            <li>
+              <b>Bước 4:</b> Duy chạy D6 (MAE). Thắng chạy T7, mọi người sửa bug
+              được gán. Còn thời gian thì làm SHOULD, rồi đến STRETCH (D7).
+            </li>
+            <li><b>Bước 5:</b> báo cáo (mục 10).</li>
+          </ol>
+          <p class="mut">
+            Phụ thuộc thật sự chỉ có: H1 cần dữ liệu T1 · D6 cần T3 ·
+            H3/H4/O1/O5 cần D2 (đã có mock nên không phải chờ). Ngoài ra không
+            ai phải chờ ai.
+          </p>
+        </div>
+      </section>
+
+      <section id="report">
+        <h2>10. Báo cáo (việc cuối cùng)</h2>
+        <div class="card">
+          <p>
+            Thắng tổng hợp và dàn trang. Mỗi người viết phần chức năng mình làm
+            (mô tả, ảnh chụp màn hình, điểm khó đã giải quyết). Duy duyệt bản
+            cuối.
+          </p>
+          <table>
+            <tr>
+              <th>Phần</th>
+              <th>Người viết</th>
+              <th>Nội dung</th>
+            </tr>
+            <tr>
+              <td>1. Giới thiệu, mục tiêu, phạm vi</td>
+              <td>Thắng</td>
+              <td>Bài toán, đối tượng người dùng, chức năng có và không có</td>
+            </tr>
+            <tr>
+              <td>2. Kiến trúc hệ thống</td>
+              <td>Duy</td>
+              <td>Sơ đồ tổng thể, sơ đồ ERD, lý do chọn công nghệ</td>
+            </tr>
+            <tr>
+              <td>3. Chấm điểm bằng AI + kiểm định</td>
+              <td>Duy</td>
+              <td>
+                Prompt và rubric, quy trình chấm Speaking,
+                <b>bảng MAE + biểu đồ band AI so với band thật</b>, hạn chế
+              </td>
+            </tr>
+            <tr>
+              <td>4. Thi thử và luyện tập</td>
+              <td>Hiệp + Đăng</td>
+              <td>Luồng làm bài, quy đổi band, quiz, giải thích, gợi ý</td>
+            </tr>
+            <tr>
+              <td>5. Từ vựng, ngữ pháp, chatbot</td>
+              <td>Doanh</td>
+              <td>Thuật toán SM-2, bài học hằng ngày, prompt gia sư</td>
+            </tr>
+            <tr>
+              <td>6. Dữ liệu + kiểm thử</td>
+              <td>Thắng</td>
+              <td>Nguồn dữ liệu, kết quả checklist QA, thống kê bug</td>
+            </tr>
+            <tr>
+              <td>7. Kết luận, hướng phát triển</td>
+              <td>Duy</td>
+              <td>
+                Việc đã làm và chưa làm, hướng mở rộng (đa ngôn ngữ, gợi ý
+                video...)
+              </td>
+            </tr>
+          </table>
+          <p><b>Hoàn thành khi:</b></p>
+          <ul>
+            <li>
+              File PDF báo cáo đủ 7 phần, có ảnh chụp thật của mọi màn hình CORE
+            </li>
+            <li>
+              Slide thuyết trình (Duy + Hiệp), mỗi người trình bày phần mình
+            </li>
+            <li>
+              Video demo 5–7 phút theo kịch bản: đăng nhập → làm bài 4 kỹ năng →
+              kết quả → quiz → flashcard → chat → tiến độ (Đăng quay)
+            </li>
+            <li>
+              File APK và link backend đang chạy được, <code>README</code> có
+              hướng dẫn cài đặt
+            </li>
+            <li>
+              Chuẩn bị sẵn câu trả lời cho câu hỏi "AI chấm có chuẩn không?":
+              dẫn số MAE và nói rõ đây là điểm ước lượng, không phải điểm IELTS
+              chính thức
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
