@@ -54,7 +54,7 @@ class _LoginBodyState extends ConsumerState<_LoginBody> {
     if (ref.read(loginViewModelProvider).session != null) {
       _password.clear();
       TextInput.finishAutofillContext(shouldSave: false);
-      await context.router.replaceAll([HomeRoute()]);
+      await context.router.replaceAll([const MainShellRoute()]);
     }
   }
 
