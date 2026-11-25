@@ -20,6 +20,7 @@
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
     "generate:module": "bun run scripts/generate-module.ts",
+    "seed": "nest build && node dist/seed.js",
     "rename:module": "bun run scripts/rename-module.ts",
     "delete:module": "bun run scripts/delete-module.ts",
     "delete:all-modules": "bun run scripts/delete-all-modules.ts",
