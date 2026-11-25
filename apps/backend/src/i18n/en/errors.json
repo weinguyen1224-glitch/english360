@@ -39,9 +39,6 @@
     "imgbbDelete": "Failed to delete file with id {fileId} from ImgBB"
   },
   "ai": {
-    "questionRequired": "question must not be empty",
-    "unsafeSql": "Unsafe SQL, blocked",
-    "sqlFailed": "Failed to execute SQL query",
     "keyMissing": "{provider} API key is not configured",
     "invalidJson": "{provider} returned invalid JSON",
     "providerFailed": "{provider} failed to process the request"

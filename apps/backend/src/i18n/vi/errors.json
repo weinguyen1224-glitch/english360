@@ -39,9 +39,6 @@
     "imgbbDelete": "Xóa file có id {fileId} khỏi ImgBB thất bại"
   },
   "ai": {
-    "questionRequired": "question không được để trống",
-    "unsafeSql": "SQL không an toàn, đã bị chặn",
-    "sqlFailed": "Lỗi khi thực thi câu truy vấn SQL",
     "keyMissing": "{provider} API key chưa được cấu hình",
     "invalidJson": "{provider} trả về JSON không hợp lệ",
     "providerFailed": "{provider} đã gặp lỗi khi xử lý yêu cầu"
