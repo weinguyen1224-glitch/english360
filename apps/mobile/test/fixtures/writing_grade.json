@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "data": {
+    "overall": 6,
+    "criteria": [
+      { "name": "TR", "band": 6, "comment": "Addresses the task but the position is not always clear." },
+      { "name": "CC", "band": 6.5, "comment": "Logical paragraphing; some overuse of linking words." },
+      { "name": "LR", "band": 6, "comment": "Adequate range; a few word-choice errors." },
+      { "name": "GRA", "band": 5.5, "comment": "Mix of simple and complex sentences; frequent agreement errors." }
+    ],
+    "errors": [
+      { "quote": "people has", "type": "grammar", "fix": "people have", "explanation": "'People' is plural, so the verb must be 'have'.", "start": 9, "end": 19 },
+      { "quote": "very very important", "type": "vocabulary", "fix": "crucial", "explanation": "Avoid repetition; use a stronger single adjective.", "start": 53, "end": 72 }
+    ],
+    "improvedVersion": "Nowadays, many people have access to the internet, which is crucial for education..."
+  }
+}

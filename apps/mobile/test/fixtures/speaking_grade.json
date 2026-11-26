@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "data": {
+    "transcript": "I live in Hanoi which is a busy city",
+    "overall": 6.5,
+    "criteria": [
+      { "name": "FC", "band": 6, "comment": "Speaks at length with some hesitation." },
+      { "name": "LR", "band": 6, "comment": "Enough vocabulary to discuss the topic; limited idioms." },
+      { "name": "GRA", "band": 5.5, "comment": "Mostly simple structures; errors in past tense." },
+      { "name": "P", "band": 8, "comment": "Azure: accuracy 90, fluency 60, prosody 80 (strict)" }
+    ],
+    "pronunciation": {
+      "accuracy": 90,
+      "fluency": 60,
+      "completeness": 100,
+      "prosody": 80,
+      "words": [
+        { "word": "I", "score": 95, "errorType": "None" },
+        { "word": "live", "score": 72, "errorType": "None" },
+        { "word": "Hanoi", "score": 40, "errorType": "Mispronunciation" }
+      ]
+    },
+    "feedback": "Try to **extend** answers with examples."
+  }
+}
