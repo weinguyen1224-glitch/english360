@@ -10,6 +10,7 @@ import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import { HttpExceptionsFilter } from "./config/exception/http-exception.filter";
 import { ConfigService } from "@nestjs/config";
 import helmet from "helmet";
+import { resolve } from "path";
 import { i18nExceptionFactory } from "@common/i18n/validation-exception.factory";
 import { ResponseTransformInterceptor } from "@common/interceptors/response-transform.intercetor";
 
@@ -67,6 +68,15 @@ async function bootstrap() {
     credentials: true,
   });
   app.enableShutdownHooks();
+
+  // Tài liệu dự án (docs/index.html); Dockerfile copy vào /app/docs.
+  const docsHtml = resolve(__dirname, "../../../docs/index.html");
+  app
+    .getHttpAdapter()
+    .getInstance()
+    .get("/docs", (_req: unknown, res: { sendFile(p: string): void }) =>
+      res.sendFile(docsHtml),
+    );
 
   // SWAGGER_ENABLED=true bật docs ở prod (demo); mặc định tắt.
   if (!isProd || process.env.SWAGGER_ENABLED === "true") setupSwagger(app);
