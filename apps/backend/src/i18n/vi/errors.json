@@ -27,6 +27,9 @@
     "invalidJson": "JSON {kind} không hợp lệ: {error}",
     "sortObject": "Sort phải là JSON object"
   },
+  "grammar": {
+    "notFound": "Không tìm thấy cấu trúc ngữ pháp \"{slug}\""
+  },
   "file": {
     "required": "Bắt buộc có file",
     "invalidMime": "Loại file không hợp lệ",
