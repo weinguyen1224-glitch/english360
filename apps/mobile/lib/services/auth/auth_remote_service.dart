@@ -12,7 +12,8 @@ class AuthRemoteService {
     return AuthRemoteService(
       dio: Dio(BaseOptions(
         baseUrl: FlavorConfig.values.apiBaseUrl,
-        connectTimeout: const Duration(seconds: 10),
+        // Render free ngủ sau 15 phút, đánh thức mất ~50s.
+        connectTimeout: const Duration(seconds: 60),
         sendTimeout: const Duration(seconds: 15),
         receiveTimeout: const Duration(seconds: 15),
         contentType: Headers.jsonContentType,

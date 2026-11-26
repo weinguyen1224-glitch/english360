@@ -1,0 +1,66 @@
+# Render Blueprint: Dashboard > New > Blueprint > chọn repo này.
+# Secret có `sync: false` => Render hỏi giá trị lúc tạo, không nằm trong git.
+services:
+  - type: web
+    name: english360-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./apps/backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    # Chỉ deploy lại khi backend đổi.
+    buildFilter:
+      paths:
+        - apps/backend/**
+        - package.json
+        - bun.lock
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_HOST
+        fromDatabase: { name: english360-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: english360-db, property: port }
+      - key: DB_USERNAME
+        fromDatabase: { name: english360-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: english360-db, property: password }
+      - key: DB_NAME
+        fromDatabase: { name: english360-db, property: database }
+      # Internal URL trong cùng region: không cần SSL.
+      - key: DB_SSL
+        value: "false"
+      # Production tắt synchronize; schema đi bằng migration lúc khởi động.
+      - key: DB_MIGRATIONS_RUN
+        value: "true"
+      - key: REDIS_ENABLED
+        value: "false"
+      # App mobile không gửi Origin nên CORS chỉ ảnh hưởng web; production bắt buộc có giá trị.
+      - key: CORS_ORIGIN
+        value: https://english360-api.onrender.com
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: LLM_BASE_URL
+        value: https://api.deepseek.com
+      - key: LLM_MODEL
+        value: deepseek-chat
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MOCK
+        value: "false"
+      - key: GRADING_SAMPLES
+        value: "1"
+      - key: AZURE_SPEECH_KEY
+        sync: false
+      - key: AZURE_SPEECH_REGION
+        value: southeastasia
+
+databases:
+  - name: english360-db
+    plan: free
+    region: singapore
+    databaseName: english360
+    # Bỏ ipAllowList => cho phép kết nối từ ngoài (có mật khẩu) để chạy seed từ máy local.
