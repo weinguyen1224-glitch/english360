@@ -36,6 +36,8 @@ services:
         value: "true"
       - key: REDIS_ENABLED
         value: "false"
+      - key: SWAGGER_ENABLED
+        value: "true"
       # App mobile không gửi Origin nên CORS chỉ ảnh hưởng web; production bắt buộc có giá trị.
       - key: CORS_ORIGIN
         value: https://english360-api.onrender.com

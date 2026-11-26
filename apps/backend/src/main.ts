@@ -54,7 +54,9 @@ async function bootstrap() {
   const isProd = env !== "development" && env !== "test";
   const corsOrigins = configService.get<string[]>("server.corsOrigins") ?? [];
   if (isProd && corsOrigins.length === 0) {
-    throw new InternalServerErrorException("CORS_ORIGIN must be set in production (comma-separated)");
+    throw new InternalServerErrorException(
+      "CORS_ORIGIN must be set in production (comma-separated)",
+    );
   }
   // ponytail: giả định 1 proxy (Cloudflare/nginx) phía trước; đổi số hop nếu khác.
   if (isProd) app.getHttpAdapter().getInstance().set("trust proxy", 1);
@@ -66,7 +68,8 @@ async function bootstrap() {
   });
   app.enableShutdownHooks();
 
-  if (!isProd) setupSwagger(app);
+  // SWAGGER_ENABLED=true bật docs ở prod (demo); mặc định tắt.
+  if (!isProd || process.env.SWAGGER_ENABLED === "true") setupSwagger(app);
 
   app.useGlobalFilters(new HttpExceptionsFilter());
   app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
