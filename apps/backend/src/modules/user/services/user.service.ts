@@ -5,6 +5,7 @@ import {
   BadRequestException,
   ForbiddenException,
   Injectable,
+  NotFoundException,
 } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
@@ -71,8 +72,15 @@ export class UserService extends BaseService<
     return super.updateMany(queryDto, data);
   }
 
-  getMe(account: UserEntity): UserEntity {
-    return account;
+  /** Đọc lại từ DB: payload token chỉ là bản chụp lúc đăng nhập, cũ ngay sau PUT /user/me. */
+  async getMe(account: UserEntity): Promise<UserEntity> {
+    const user = await this.userRepository.getById(account.id);
+    if (!user) {
+      throw new NotFoundException(
+        t("errors.base.notFoundId", { id: account.id }),
+      );
+    }
+    return user;
   }
 
   async updateProfile(

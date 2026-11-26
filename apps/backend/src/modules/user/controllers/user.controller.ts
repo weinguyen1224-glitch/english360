@@ -36,7 +36,7 @@ export class UserController extends BaseController {
   }
   @Roles(VaiTro.USER)
   @Get("me")
-  getMe(@CurrentAccount() account: UserEntity): UserEntity {
+  getMe(@CurrentAccount() account: UserEntity): Promise<UserEntity> {
     return this.userService.getMe(account);
   }
   @Roles(VaiTro.USER)
