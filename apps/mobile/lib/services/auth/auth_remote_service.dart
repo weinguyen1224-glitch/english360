@@ -1,36 +1,17 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_template/domain/entity/auth/auth_session.dart';
+import 'package:flutter_template/flavors/flavor_config.dart';
 
 class AuthRemoteService {
   final Dio _dio;
 
   AuthRemoteService({required Dio dio}) : _dio = dio;
 
+  /// Dio riêng, KHÔNG gắn AuthInterceptor: tránh refresh đệ quy khi chính `auth/refresh` trả 401.
   factory AuthRemoteService.fromEnvironment() {
-    const override = String.fromEnvironment('BACKEND_BASE_URL');
-    final configured =
-        override.isNotEmpty ? override : dotenv.maybeGet('BACKEND_BASE_URL');
-    final fallback = !kIsWeb && defaultTargetPlatform == TargetPlatform.android
-        ? 'http://10.0.2.2:3000'
-        : 'http://localhost:3000';
-    final baseUrl = configured ?? (kReleaseMode ? '' : fallback);
-    final uri = Uri.tryParse(baseUrl);
-    if (uri == null ||
-        !uri.hasAuthority ||
-        uri.host.isEmpty ||
-        !['http', 'https'].contains(uri.scheme) ||
-        uri.userInfo.isNotEmpty ||
-        uri.hasQuery ||
-        uri.hasFragment ||
-        (kReleaseMode && uri.scheme != 'https')) {
-      throw const AuthFailure(
-          'Cấu hình BACKEND_BASE_URL không hợp lệ. Bản release cần HTTPS.');
-    }
     return AuthRemoteService(
       dio: Dio(BaseOptions(
-        baseUrl: baseUrl.endsWith('/') ? baseUrl : '$baseUrl/',
+        baseUrl: FlavorConfig.values.apiBaseUrl,
         connectTimeout: const Duration(seconds: 10),
         sendTimeout: const Duration(seconds: 15),
         receiveTimeout: const Duration(seconds: 15),
@@ -53,6 +34,26 @@ class AuthRemoteService {
       }
       return body['data'] as Map<String, dynamic>;
     } on DioException catch (error) {
+      throw _failure(error);
+    }
+  }
+
+  /// Trả `data` giống login (payload + token mới). 401 => AuthFailure (phiên hết hạn).
+  Future<Map<String, dynamic>> refresh(String refreshToken) async {
+    try {
+      final response = await _dio
+          .post<Object?>('auth/refresh', data: {'refreshToken': refreshToken});
+      final body = response.data;
+      if (body is! Map<String, dynamic> ||
+          body['success'] != true ||
+          body['data'] is! Map<String, dynamic>) {
+        throw const AuthFailure('Phản hồi làm mới phiên không hợp lệ.');
+      }
+      return body['data'] as Map<String, dynamic>;
+    } on DioException catch (error) {
+      if (error.response?.statusCode == 401) {
+        throw const AuthFailure('Phiên đăng nhập đã hết hạn.');
+      }
       throw _failure(error);
     }
   }

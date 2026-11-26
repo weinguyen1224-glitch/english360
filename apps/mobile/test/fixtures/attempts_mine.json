@@ -1,0 +1,45 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "att-01",
+      "testId": "reading-01",
+      "title": "Urban Farming and Vertical Agriculture",
+      "skill": "reading",
+      "band": 6.5,
+      "cefr": "B2",
+      "correctCount": 6,
+      "totalCount": 7,
+      "submittedAt": "2026-11-25T14:20:00.000Z"
+    },
+    {
+      "id": "att-02",
+      "testId": "writing-01",
+      "title": "Public Transport & Remote Work (Task 2)",
+      "skill": "writing",
+      "band": 6.5,
+      "cefr": "B2",
+      "submittedAt": "2026-11-23T09:15:00.000Z"
+    },
+    {
+      "id": "att-03",
+      "testId": "listening-01",
+      "title": "University Library Orientation",
+      "skill": "listening",
+      "band": 6.0,
+      "cefr": "B2",
+      "correctCount": 3,
+      "totalCount": 4,
+      "submittedAt": "2026-11-20T18:45:00.000Z"
+    },
+    {
+      "id": "att-04",
+      "testId": "speaking-01",
+      "title": "Hometown, Memorable Place & Urbanization",
+      "skill": "speaking",
+      "band": 6.0,
+      "cefr": "B2",
+      "submittedAt": "2026-11-18T11:00:00.000Z"
+    }
+  ]
+}

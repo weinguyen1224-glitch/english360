@@ -54,7 +54,7 @@ class _LoginBodyState extends ConsumerState<_LoginBody> {
     if (ref.read(loginViewModelProvider).session != null) {
       _password.clear();
       TextInput.finishAutofillContext(shouldSave: false);
-      await context.router.replaceAll([HomeRoute()]);
+      await context.router.replaceAll([const MainShellRoute()]);
     }
   }
 
@@ -96,7 +96,7 @@ class _LoginBodyState extends ConsumerState<_LoginBody> {
                       const SizedBox(height: 8),
                       Text(
                           session == null
-                              ? 'Chào mừng bạn đến với MonoBase'
+                              ? 'Chào mừng bạn đến với English360'
                               : (session.displayName ?? session.username),
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodyLarge),

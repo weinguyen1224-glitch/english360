@@ -4,12 +4,23 @@ import 'package:flutter_template/services/auth/auth_remote_service.dart';
 abstract class AuthRepository {
   AuthSession? get session;
   Future<AuthSession> login(LoginCredentials credentials);
+
+  /// Đổi refresh token lấy session mới. Hết hạn => xoá session, báo
+  /// [onSessionExpired], ném AuthFailure.
+  Future<AuthSession> refresh();
   Future<void> logout();
+
+  /// UI đăng ký để quay về màn login khi refresh thất bại.
+  void Function()? onSessionExpired;
 }
 
 class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteService _service;
   AuthSession? _session;
+  Future<AuthSession>? _refreshing;
+
+  @override
+  void Function()? onSessionExpired;
 
   AuthRepositoryImpl({required AuthRemoteService service}) : _service = service;
 
@@ -18,7 +29,41 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<AuthSession> login(LoginCredentials credentials) async {
-    final data = await _service.login(credentials);
+    final session = _parse(await _service.login(credentials));
+    _session = session;
+    return session;
+  }
+
+  @override
+  Future<AuthSession> refresh() {
+    // Nhiều request 401 cùng lúc chỉ gọi refresh 1 lần (backend CAS theo jti).
+    return _refreshing ??= _doRefresh().whenComplete(() => _refreshing = null);
+  }
+
+  Future<AuthSession> _doRefresh() async {
+    final current = _session;
+    if (current == null) {
+      throw const AuthFailure('Chưa đăng nhập.');
+    }
+    try {
+      final session = _parse(await _service.refresh(current.refreshToken));
+      _session = session;
+      return session;
+    } on AuthFailure {
+      _session = null;
+      onSessionExpired?.call();
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> logout() async {
+    final current = _session;
+    if (current != null) await _service.logout(current.refreshToken);
+    _session = null;
+  }
+
+  AuthSession _parse(Map<String, dynamic> data) {
     final payload = data['payload'];
     final accessToken = data['accessToken'];
     final refreshToken = data['refreshToken'];
@@ -37,7 +82,7 @@ class AuthRepositoryImpl implements AuthRepository {
         expires <= 0) {
       throw const AuthFailure('Phản hồi đăng nhập không hợp lệ.');
     }
-    final session = AuthSession(
+    return AuthSession(
       userId: payload['id'] as String,
       username: payload['username'] as String,
       displayName: payload['hoTen'] as String?,
@@ -45,14 +90,5 @@ class AuthRepositoryImpl implements AuthRepository {
       refreshToken: refreshToken,
       accessExpireAt: expires,
     );
-    _session = session;
-    return session;
-  }
-
-  @override
-  Future<void> logout() async {
-    final current = _session;
-    if (current != null) await _service.logout(current.refreshToken);
-    _session = null;
   }
 }

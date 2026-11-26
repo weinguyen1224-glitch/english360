@@ -1,0 +1,41 @@
+{
+  "slug": "listening-01",
+  "title": "University Library Orientation",
+  "skill": "listening",
+  "level": "B1",
+  "durationMin": 30,
+  "sections": [
+    {
+      "title": "Section 1: Borrowing Rules and Study Rooms",
+      "passage": "Transcript: Welcome to the Central University Library. Undergraduate students may borrow up to twelve books at a time for a standard loan period of three weeks. Group study rooms on the third floor can be reserved online up to seven days in advance, and each booking lasts two hours. Please remember that hot food is not permitted inside the reading halls, though covered water bottles are allowed.",
+      "audioUrl": "/seed/tests/audio/listening-01.mp3",
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "How many books can an undergraduate student borrow at once?",
+          "options": ["8", "10", "12", "15"],
+          "answer": "12",
+          "tags": ["listening-detail", "campus"]
+        },
+        {
+          "type": "fill",
+          "prompt": "Group study rooms are located on the ___ floor.",
+          "answer": ["third", "3rd"],
+          "tags": ["fill-blank", "campus"]
+        },
+        {
+          "type": "tfng",
+          "prompt": "Students are allowed to bring covered water bottles into the reading halls.",
+          "answer": "TRUE",
+          "tags": ["tfng", "campus"]
+        },
+        {
+          "type": "fill",
+          "prompt": "Each group study room reservation lasts ___ hours.",
+          "answer": ["two", "2"],
+          "tags": ["fill-blank", "numbers"]
+        }
+      ]
+    }
+  ]
+}

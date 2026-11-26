@@ -13,6 +13,7 @@ analyzer:
     - "**/translation_keys.dart"
     - "**/translation_loader.dart"
     - "bricks/**"
+    - "integration_test/test_bundle.dart"
     - build/**
     - android/**
     - ios/**

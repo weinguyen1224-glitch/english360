@@ -1,18 +1,38 @@
-import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_template/navigation/base/app_router.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('root path opens login instead of weather home', () {
-    final router = AppRouter();
-    addTearDown(router.dispose);
-    final matches = router.matcher.match('/');
-    expect(matches, isNotNull);
-    expect(matches!.last.name, LoginRoute.name);
+  late AppRouter router;
+  setUp(() => router = AppRouter());
+  tearDown(() => router.dispose());
+
+  String? leaf(String path) {
+    var match = router.matcher.match(path)?.last;
+    while (match?.children?.isNotEmpty ?? false) {
+      match = match!.children!.last;
+    }
+    return match?.name;
+  }
+
+  test('root path opens login', () {
+    expect(leaf('/'), LoginRoute.name);
+    expect(leaf('/login'), LoginRoute.name);
   });
 
-  test('explicit login path opens login', () {
-    final router = AppRouter();
-    addTearDown(router.dispose);
-    expect(router.matcher.match('/login')!.last.name, LoginRoute.name);
+  test('main shell exposes 5 tabs', () {
+    expect(router.matcher.match('/main')!.first.name, MainShellRoute.name);
+    expect(leaf('/main/home'), HomeRoute.name);
+    expect(leaf('/main/exam'), ExamListRoute.name);
+    expect(leaf('/main/vocab'), VocabDecksRoute.name);
+    expect(leaf('/main/chat'), ChatRoute.name);
+    expect(leaf('/main/history'), HistoryRoute.name);
+  });
+
+  test('feature routes with params resolve', () {
+    expect(leaf('/exam/reading/t1'), ReadingRoute.name);
+    expect(leaf('/exam/writing/t1'), WritingRoute.name);
+    expect(leaf('/exam/speaking-result/a1'), SpeakingResultRoute.name);
+    expect(leaf('/grammar/present-perfect'), GrammarDetailRoute.name);
+    expect(leaf('/practice/quiz/s1'), QuizRoute.name);
   });
 }

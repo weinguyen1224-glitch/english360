@@ -1,0 +1,18 @@
+{
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "She ___ in London since 2015.",
+      "options": ["lives", "has lived", "lived", "is living"],
+      "answer": "has lived",
+      "tags": ["present-perfect"]
+    },
+    {
+      "type": "mcq",
+      "prompt": "If I ___ you, I would apologise.",
+      "options": ["am", "was", "were", "be"],
+      "answer": "were",
+      "tags": ["conditional-2"]
+    }
+  ]
+}

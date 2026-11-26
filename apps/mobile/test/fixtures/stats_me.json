@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "data": {
+    "overallBand": 6.5,
+    "cefr": "B2",
+    "skills": {
+      "reading": 6.5,
+      "listening": 6.0,
+      "writing": 6.5,
+      "speaking": 6.0
+    },
+    "bandHistory": [
+      { "date": "2026-11-01", "band": 5.5, "skill": "overall" },
+      { "date": "2026-11-08", "band": 6.0, "skill": "overall" },
+      { "date": "2026-11-15", "band": 6.0, "skill": "overall" },
+      { "date": "2026-11-22", "band": 6.5, "skill": "overall" }
+    ],
+    "weakTags": [
+      { "tag": "tfng", "label": "True / False / Not Given", "accuracy": 0.45 },
+      { "tag": "tenses", "label": "Thì động từ (Tenses)", "accuracy": 0.55 },
+      { "tag": "connectors", "label": "Từ nối học thuật", "accuracy": 0.60 }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 class Routes {
-  static const home = "/home";
-  static const search = "/search";
+  static const login = "/login";
+  static const main = "/main";
 
   static const unknown = "/unknown";
 }

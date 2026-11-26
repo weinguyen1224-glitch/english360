@@ -1,3 +1,11 @@
+import { MillionaireModule } from '@modules/millionaire/millionaire.module';
+import { DailyModule } from '@modules/daily/daily.module';
+import { ChatModule } from '@modules/chat/chat.module';
+import { GrammarModule } from '@modules/grammar/grammar.module';
+import { VocabModule } from '@modules/vocab/vocab.module';
+import { StatsModule } from '@modules/stats/stats.module';
+import { PracticeModule } from '@modules/practice/practice.module';
+import { AssessmentModule } from '@modules/assessment/assessment.module';
 import { Module } from "@nestjs/common";
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
@@ -63,6 +71,14 @@ import {
     AiModule,
     AuthModule,
     OauthModule,
+    AssessmentModule,
+    PracticeModule,
+    StatsModule,
+    VocabModule,
+    GrammarModule,
+    ChatModule,
+    DailyModule,
+    MillionaireModule,
   ],
   controllers: [AppController],
   providers: [...DefaultProviders, AppService],

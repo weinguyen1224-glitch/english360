@@ -39,12 +39,16 @@
     "imgbbDelete": "Xóa file có id {fileId} khỏi ImgBB thất bại"
   },
   "ai": {
-    "questionRequired": "question không được để trống",
-    "unsafeSql": "SQL không an toàn, đã bị chặn",
-    "sqlFailed": "Lỗi khi thực thi câu truy vấn SQL",
     "keyMissing": "{provider} API key chưa được cấu hình",
     "invalidJson": "{provider} trả về JSON không hợp lệ",
-    "providerFailed": "{provider} đã gặp lỗi khi xử lý yêu cầu"
+    "providerFailed": "{provider} đã gặp lỗi khi xử lý yêu cầu",
+    "essayTooShort": "Bài viết cần ít nhất {min} từ (hiện có {count})",
+    "essayTooLong": "Bài viết tối đa {max} từ (hiện có {count})",
+    "audioTooShort": "Bài nói cần ít nhất {min} từ nhận dạng được (hiện có {count}). Hãy nói to, rõ hơn",
+    "audioTooLong": "Bài nói tối đa {max} giây",
+    "audioInvalid": "File audio không hợp lệ, cần WAV PCM (16 kHz mono)",
+    "speechUnavailable": "Dịch vụ nhận dạng giọng nói tạm thời không khả dụng",
+    "pronunciationFailed": "Không chấm được phát âm lần này, điểm tổng chỉ tính FC/LR/GRA"
   },
   "user": {
     "forbiddenCreate": "Bạn không có quyền tạo người dùng",

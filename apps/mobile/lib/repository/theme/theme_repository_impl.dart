@@ -35,7 +35,7 @@ class ThemeRepositoryImpl implements ThemeRepository {
     logD("getIsDynamicEnabled");
     return preferencesRepo.getBool(
       key: PreferenceKeys.isDynamicEnabled.key,
-      defaultValue: true,
+      defaultValue: false,
     );
   }
 

@@ -11,5 +11,6 @@ abstract class  LocaleKeys {
   static const searchResultsAppearHere = 'searchResultsAppearHere';
   static const noResultsFound = 'noResultsFound';
   static const dynamicTheme = 'dynamicTheme';
+  static const English360 = 'English360';
 
 }

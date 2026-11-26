@@ -1,0 +1,28 @@
+{
+  "slug": "writing-03",
+  "title": "University Spending & Higher Education",
+  "skill": "writing",
+  "level": "B2",
+  "durationMin": 60,
+  "sections": [
+    {
+      "title": "Writing Task 1 & Task 2",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "essay",
+          "taskType": "task1",
+          "prompt": "The two pie charts compare the annual budget allocation of a public university in 2015 and 2025 across teaching staff, research, student facilities, and administration. Summarize the key changes.",
+          "tags": ["writing-task1", "education", "pie-chart"]
+        },
+        {
+          "type": "essay",
+          "taskType": "task2",
+          "prompt": "University education should be free for all students regardless of their family income. To what extent do you agree or disagree with this statement?",
+          "tags": ["writing-task2", "education", "opinion"]
+        }
+      ]
+    }
+  ]
+}

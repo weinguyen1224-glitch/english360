@@ -15,8 +15,7 @@ extension WidgetTesterExt on WidgetTester {
     required Widget page,
     required AutoDisposeStateNotifierProvider viewModelProvider,
     required StateNotifier Function(
-            AutoDisposeStateNotifierProviderRef<StateNotifier<dynamic>,
-                dynamic>)
+            Ref)
         fakeViewModelGenerator,
   }) async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -56,8 +55,7 @@ extension WidgetTesterExt on WidgetTester {
     required Widget widget,
     required AutoDisposeStateNotifierProvider viewModelProvider,
     required StateNotifier Function(
-            AutoDisposeStateNotifierProviderRef<StateNotifier<dynamic>,
-                dynamic>)
+            Ref)
         fakeViewModelGenerator,
     MediaQueryData mediaQueryData = const MediaQueryData(
       size: Size(320, 640),

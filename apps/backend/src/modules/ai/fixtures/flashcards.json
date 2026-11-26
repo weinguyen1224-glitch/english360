@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "word": "sustainable",
+      "ipa": "/səˈsteɪnəbl/",
+      "pos": "adjective",
+      "meaningVi": "bền vững",
+      "example": "We need more sustainable energy sources.",
+      "cefr": "B2"
+    },
+    {
+      "word": "commute",
+      "ipa": "/kəˈmjuːt/",
+      "pos": "verb",
+      "meaningVi": "đi lại (giữa nhà và nơi làm)",
+      "example": "I commute to work by train.",
+      "cefr": "B1"
+    }
+  ]
+}

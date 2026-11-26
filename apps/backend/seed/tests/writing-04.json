@@ -1,0 +1,28 @@
+{
+  "slug": "writing-04",
+  "title": "Plastic Recycling & Consumer Habits",
+  "skill": "writing",
+  "level": "B2",
+  "durationMin": 60,
+  "sections": [
+    {
+      "title": "Writing Task 1 & Task 2",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "essay",
+          "taskType": "task1",
+          "prompt": "The diagram below shows the process of recycling plastic bottles into polyester fabric. Summarize the stages by selecting and reporting the main features.",
+          "tags": ["writing-task1", "process", "environment"]
+        },
+        {
+          "type": "essay",
+          "taskType": "task2",
+          "prompt": "In many cities, household waste is increasing rapidly. What are the main causes of this problem, and what measures can individuals and governments take to solve it?",
+          "tags": ["writing-task2", "environment", "problem-solution"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "success": true,
+  "data": {
+    "date": "2026-11-26",
+    "done": false,
+    "streak": 7,
+    "wordsCount": 10,
+    "questionsCount": 5,
+    "words": [
+      {
+        "id": "w1",
+        "word": "sustainable",
+        "ipa": "/səˈsteɪnəbl/",
+        "pos": "adj",
+        "meaningVi": "bền vững",
+        "example": "Cities need sustainable transport systems.",
+        "cefr": "B2"
+      },
+      {
+        "id": "w2",
+        "word": "mitigate",
+        "ipa": "/ˈmɪtɪɡeɪt/",
+        "pos": "v",
+        "meaningVi": "giảm nhẹ",
+        "example": "Green roofs help mitigate urban heat.",
+        "cefr": "C1"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "mcq",
+        "prompt": "She ___ to London three times this year.",
+        "options": ["has been", "went", "is going", "had been"],
+        "answer": "has been",
+        "tags": ["tenses"]
+      }
+    ]
+  }
+}

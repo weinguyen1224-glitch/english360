@@ -28,7 +28,10 @@ const isProd = nodeEnv !== "development" && nodeEnv !== "test";
 const requireEnv = (key: string, devDefault: string): string => {
   if (isProd) {
     const value = getEnv(key, "");
-    if (!value) throw new InternalServerErrorException(`Missing required env ${key} in production`);
+    if (!value)
+      throw new InternalServerErrorException(
+        `Missing required env ${key} in production`,
+      );
     return value;
   }
   return getEnv(key, devDefault);
@@ -84,17 +87,23 @@ export interface Configuration {
     bucket: string;
   };
   apiKeys: {
-    openAiKey: string;
-    deepSeekAiKey: string;
-    xAiKey: string;
     imgBBKey: string;
-    geminiKey: string;
   };
 
-  openAiModel: string;
-  grokModel: string;
-  geminiModel: string;
-  deepSeekModel: string;
+  /** LLM bất kỳ có API kiểu OpenAI. */
+  llm: {
+    baseUrl: string;
+    apiKey: string;
+    model: string;
+    jsonMode: boolean;
+  };
+  llmMock: boolean;
+  /** Số lần gọi LLM song song khi chấm, lấy trung vị. */
+  gradingSamples: number;
+  azureSpeech: {
+    key: string;
+    region: string;
+  };
 }
 
 export default (): Configuration => ({
@@ -144,14 +153,18 @@ export default (): Configuration => ({
     bucket: getEnv("CLOUDFLARE_R2_BUCKET", ""),
   },
   apiKeys: {
-    openAiKey: getEnv("OPENAI_API_KEY", ""),
-    deepSeekAiKey: getEnv("DEEPSEEK_API_KEY", ""),
-    xAiKey: getEnv("XAI_API_KEY", ""),
     imgBBKey: getEnv("IMGBB_API_KEY", ""),
-    geminiKey: getEnv("GEMINI_API_KEY", ""),
   },
-  openAiModel: getEnv("OPENAI_MODEL", "gpt-4o-mini"),
-  grokModel: getEnv("GROK_MODEL", "grok-2-mini"),
-  geminiModel: getEnv("GEMINI_MODEL", "gemini-1.5-flash"),
-  deepSeekModel: getEnv("DEEPSEEK_MODEL", "deepseek-chat"),
+  llm: {
+    baseUrl: getEnv("LLM_BASE_URL", "https://api.deepseek.com"),
+    apiKey: getEnv("LLM_API_KEY", ""),
+    model: getEnv("LLM_MODEL", "deepseek-chat"),
+    jsonMode: getBoolEnv("LLM_JSON_MODE", true),
+  },
+  llmMock: getBoolEnv("LLM_MOCK", false),
+  gradingSamples: Math.max(1, Number(getEnv("GRADING_SAMPLES", "3")) || 3),
+  azureSpeech: {
+    key: getEnv("AZURE_SPEECH_KEY", ""),
+    region: getEnv("AZURE_SPEECH_REGION", "southeastasia"),
+  },
 });
