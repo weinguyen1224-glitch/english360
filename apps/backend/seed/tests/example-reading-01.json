@@ -1,0 +1,53 @@
+{
+  "slug": "example-reading-01",
+  "title": "Urban Farming",
+  "skill": "reading",
+  "level": "B2",
+  "durationMin": 20,
+  "sections": [
+    {
+      "title": "Passage 1",
+      "passage": "A. In the last decade, many cities have turned empty rooftops and abandoned car parks into small farms. Supporters say that growing food close to where people live cuts the cost of moving vegetables across long distances.\n\nB. Most rooftop farms rely on recycled rainwater, which is collected in tanks during the wet season. Some projects also reuse water from nearby office buildings after it has been filtered.\n\nC. Critics point out that urban farms produce only a tiny share of what a city eats. However, the farms are often used as classrooms, where children learn where their food comes from.",
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "What is the main benefit of urban farms mentioned in paragraph A?",
+          "options": [
+            "They make vegetables taste better",
+            "They reduce transport costs",
+            "They create jobs for children",
+            "They replace supermarkets"
+          ],
+          "answer": "They reduce transport costs",
+          "tags": ["main-idea"]
+        },
+        {
+          "type": "tfng",
+          "prompt": "Rooftop farms mainly use tap water.",
+          "answer": "FALSE",
+          "tags": ["detail"]
+        },
+        {
+          "type": "tfng",
+          "prompt": "Urban farms are cheaper to run than traditional farms.",
+          "answer": "NOT GIVEN",
+          "tags": ["detail"]
+        },
+        {
+          "type": "fill",
+          "prompt": "Rainwater is stored in ___ during the wet season.",
+          "answer": ["tanks", "tank"],
+          "tags": ["vocab", "detail"]
+        },
+        {
+          "type": "matching",
+          "prompt": "Which paragraph mentions the educational value of urban farms?",
+          "options": ["A", "B", "C"],
+          "answer": "C",
+          "tags": ["scanning"]
+        }
+      ]
+    }
+  ]
+}

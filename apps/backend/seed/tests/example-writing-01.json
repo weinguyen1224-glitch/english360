@@ -1,0 +1,29 @@
+{
+  "slug": "example-writing-01",
+  "title": "Writing: Online Learning",
+  "skill": "writing",
+  "level": "B2",
+  "durationMin": 60,
+  "sections": [
+    {
+      "title": "Task 1",
+      "questions": [
+        {
+          "type": "essay",
+          "prompt": "The chart below shows the percentage of students who took at least one online course in four countries in 2015 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+          "taskType": "task1"
+        }
+      ]
+    },
+    {
+      "title": "Task 2",
+      "questions": [
+        {
+          "type": "essay",
+          "prompt": "Some people believe that online courses will soon replace traditional classrooms. To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.",
+          "taskType": "task2"
+        }
+      ]
+    }
+  ]
+}
