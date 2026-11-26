@@ -95,6 +95,10 @@ export interface Configuration {
   llmMock: boolean;
   /** Số lần gọi LLM song song khi chấm, lấy trung vị. */
   gradingSamples: number;
+  azureSpeech: {
+    key: string;
+    region: string;
+  };
 }
 
 export default (): Configuration => ({
@@ -150,4 +154,8 @@ export default (): Configuration => ({
   deepSeekModel: getEnv("DEEPSEEK_MODEL", "deepseek-chat"),
   llmMock: getBoolEnv("LLM_MOCK", false),
   gradingSamples: Math.max(1, Number(getEnv("GRADING_SAMPLES", "3")) || 3),
+  azureSpeech: {
+    key: getEnv("AZURE_SPEECH_KEY", ""),
+    region: getEnv("AZURE_SPEECH_REGION", "southeastasia"),
+  },
 });

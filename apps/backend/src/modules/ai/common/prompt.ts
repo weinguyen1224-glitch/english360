@@ -1,3 +1,4 @@
+import { SPEAKING_RUBRIC } from "./rubric/ielts-speaking";
 import { writingRubric, type WritingTask } from "./rubric/ielts-writing";
 
 export type ExplainLang = "vi" | "en";
@@ -44,4 +45,18 @@ RULES:
 - Write every "comment" and "explanation" in ${LANG_NAME[lang]}. Quotes, fixes and improvedVersion stay in English.
 - Reply with ONE JSON object only:
 {"criteria":[{"name":"TR","band":6,"comment":"..."},{"name":"CC",...},{"name":"LR",...},{"name":"GRA",...}],"errors":[{"quote":"...","type":"grammar","fix":"...","explanation":"..."}],"improvedVersion":"..."}`;
+}
+
+export function speakingGradePrompt(lang: ExplainLang): string {
+  return `You are a certified IELTS Speaking examiner. You receive the question and an automatic speech-to-text transcript of the candidate's answer (punctuation and fillers may be imperfect; do not penalise transcription artefacts). Grade Fluency and Coherence, Lexical Resource and Grammatical Range and Accuracy strictly according to the descriptors below. Pronunciation is graded separately; ignore it. A very short answer cannot score above 5 in FC.
+
+BAND DESCRIPTORS:
+${SPEAKING_RUBRIC}
+
+RULES:
+- Give FC, LR, GRA each a band from 0 to 9 in steps of 0.5 with a short comment citing evidence from the transcript.
+- "feedback": 3-5 concrete tips to improve this answer, with example phrases in English.
+- Write every "comment" and "feedback" in ${LANG_NAME[lang]}; English example phrases stay in English.
+- Reply with ONE JSON object only:
+{"criteria":[{"name":"FC","band":6,"comment":"..."},{"name":"LR",...},{"name":"GRA",...}],"feedback":"..."}`;
 }

@@ -43,7 +43,12 @@
     "invalidJson": "{provider} returned invalid JSON",
     "providerFailed": "{provider} failed to process the request",
     "essayTooShort": "Essay must have at least {min} words (got {count})",
-    "essayTooLong": "Essay must have at most {max} words (got {count})"
+    "essayTooLong": "Essay must have at most {max} words (got {count})",
+    "audioTooShort": "Answer needs at least {min} recognisable words (got {count}). Speak louder and clearer",
+    "audioTooLong": "Answer must be at most {max} seconds",
+    "audioInvalid": "Invalid audio file, WAV PCM (16 kHz mono) required",
+    "speechUnavailable": "Speech recognition service is temporarily unavailable",
+    "pronunciationFailed": "Pronunciation could not be scored this time; overall uses FC/LR/GRA only"
   },
   "user": {
     "forbiddenCreate": "You are not allowed to create users",

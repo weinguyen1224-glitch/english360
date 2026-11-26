@@ -1,4 +1,5 @@
 import { DeepSeekProvider } from "@common/infrastructure/ai/deepseek.provider";
+import { SpeechProvider } from "@common/infrastructure/ai/speech.provider";
 import { Configuration } from "@config/configuration";
 import { Module } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
@@ -14,6 +15,7 @@ import {
   controllers: [GradingController],
   providers: [
     DeepSeekProvider,
+    SpeechProvider,
     AiGradingService,
     {
       provide: LlmService,

@@ -7,6 +7,9 @@ import {
   median,
   roundBand,
 } from "./ai-grading.service";
+import type { SpeechProvider } from "@common/infrastructure/ai/speech.provider";
+import { ServiceUnavailableException } from "@nestjs/common";
+import { wavHeader } from "../common/wav";
 import { LlmService, MockLlmService } from "./llm.service";
 
 const essay = (extra = "") =>
@@ -37,10 +40,12 @@ const sample = (
   improvedVersion: `v${b.join("")}`,
 });
 
-const make = (llm: LlmService, samples = 3) =>
-  new AiGradingService(llm, {
-    get: () => samples,
-  } as unknown as ConfigService<Configuration>);
+const make = (llm: LlmService, samples = 3, speech?: Partial<SpeechProvider>) =>
+  new AiGradingService(
+    llm,
+    { get: () => samples } as unknown as ConfigService<Configuration>,
+    { available: true, ...speech } as SpeechProvider,
+  );
 
 const stubLlm = (...outs: unknown[]) => {
   const generateJson = jest.fn();
@@ -138,5 +143,121 @@ describe("AiGradingService.gradeWriting", () => {
       "people has",
       "very very important",
     ]);
+  });
+});
+
+describe("AiGradingService.gradeSpeaking", () => {
+  const fmt = { sampleRate: 16000, channels: 1, bitsPerSample: 16 };
+  /** WAV 16 kHz mono 16-bit dài `sec` giây (im lặng). */
+  const wav = (sec: number) => {
+    const data = Buffer.alloc(Math.round(sec * 16000) * 2);
+    return Buffer.concat([wavHeader(data.length, fmt), data]);
+  };
+  const sdto = (mode: "strict" | "casual" = "strict") => ({
+    questionText: "Describe your hometown.",
+    mode,
+    explainLang: "vi" as const,
+  });
+  const text = "I live in Hanoi which is a busy and lively city";
+  const pron = {
+    accuracy: 90,
+    fluency: 60,
+    completeness: 100,
+    prosody: 80,
+    words: [{ word: "I", score: 90, errorType: "None" }],
+  };
+  const speechOk = (over: Partial<SpeechProvider> = {}) => ({
+    transcribe: jest.fn().mockResolvedValue(text),
+    assessPronunciation: jest.fn().mockResolvedValue(pron),
+    ...over,
+  });
+
+  it("không phải WAV => 400", async () => {
+    await expect(
+      make(new MockLlmService(), 1, speechOk()).gradeSpeaking(
+        Buffer.from("not a wav"),
+        sdto(),
+      ),
+    ).rejects.toThrow(BadRequestException);
+  });
+
+  it("dài > 130 giây => 400", async () => {
+    await expect(
+      make(new MockLlmService(), 1, speechOk()).gradeSpeaking(wav(131), sdto()),
+    ).rejects.toThrow(BadRequestException);
+  });
+
+  it("thiếu key Azure => 503", async () => {
+    await expect(
+      make(new MockLlmService(), 1, { available: false }).gradeSpeaking(
+        wav(2),
+        sdto(),
+      ),
+    ).rejects.toThrow(ServiceUnavailableException);
+  });
+
+  it("transcript < 5 từ => 400 audioTooShort, không gọi LLM", async () => {
+    const { llm, generateJson } = stubLlm();
+    await expect(
+      make(
+        llm,
+        1,
+        speechOk({ transcribe: jest.fn().mockResolvedValue("hi there") }),
+      ).gradeSpeaking(wav(2), sdto()),
+    ).rejects.toThrow(BadRequestException);
+    expect(generateJson).not.toHaveBeenCalled();
+  });
+
+  it("đủ: FC/LR/GRA từ LLM + P từ Azure, overall = trung bình 4 tiêu chí", async () => {
+    const res = await make(new MockLlmService(), 1, speechOk()).gradeSpeaking(
+      wav(3),
+      sdto("strict"),
+    );
+    expect(res.transcript).toBe(text);
+    // strict: 0.6*90 + 0.4*80 = 86 => 8
+    expect(res.criteria.map((c) => [c.name, c.band])).toEqual([
+      ["FC", 6],
+      ["LR", 6],
+      ["GRA", 5.5],
+      ["P", 8],
+    ]);
+    expect(res.overall).toBe(6.5); // 25.5/4 = 6.375
+    expect(res.warning).toBeUndefined();
+  });
+
+  it("strict và casual cùng input cho P khác nhau", async () => {
+    const svc = make(new MockLlmService(), 1, speechOk());
+    const p = async (m: "strict" | "casual") =>
+      (await svc.gradeSpeaking(wav(3), sdto(m))).criteria.find(
+        (c) => c.name === "P",
+      )!.band;
+    // casual: 0.3*90 + 0.7*60 = 69 => 6
+    expect(await p("strict")).toBe(8);
+    expect(await p("casual")).toBe(6);
+  });
+
+  it("chấm phát âm lỗi => pronunciation null + warning, vẫn có 3 tiêu chí", async () => {
+    const res = await make(
+      new MockLlmService(),
+      1,
+      speechOk({
+        assessPronunciation: jest.fn().mockRejectedValue(new Error("quota")),
+      }),
+    ).gradeSpeaking(wav(3), sdto());
+    expect(res.pronunciation).toBeNull();
+    expect(res.warning).toBeTruthy();
+    expect(res.criteria.map((c) => c.name)).toEqual(["FC", "LR", "GRA"]);
+  });
+
+  it("audio 120 giây => cắt 3 đoạn ≤ 55 giây, gộp transcript", async () => {
+    const speech = speechOk();
+    const res = await make(new MockLlmService(), 1, speech).gradeSpeaking(
+      wav(120),
+      sdto(),
+    );
+    expect(speech.transcribe).toHaveBeenCalledTimes(3);
+    expect(speech.assessPronunciation).toHaveBeenCalledTimes(3);
+    expect(res.transcript).toBe([text, text, text].join(" "));
+    expect(res.pronunciation!.words).toHaveLength(3);
   });
 });

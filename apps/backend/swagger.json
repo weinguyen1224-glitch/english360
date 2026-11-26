@@ -1294,6 +1294,72 @@
         ]
       }
     },
+    "/ai/grade/speaking": {
+      "post": {
+        "operationId": "GradingController_gradeSpeaking",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file",
+                  "questionText",
+                  "mode",
+                  "explainLang"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "questionText": {
+                    "type": "string"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "strict",
+                      "casual"
+                    ]
+                  },
+                  "explainLang": {
+                    "type": "string",
+                    "enum": [
+                      "vi",
+                      "en"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpeakingGradeResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Không dùng UploadFile() vì decorator đó upload lên R2; audio chỉ xử lý trong RAM.",
+        "tags": [
+          "ai-grading"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/auth/login": {
       "post": {
         "operationId": "AuthController_login",
@@ -11319,6 +11385,116 @@
           "criteria",
           "errors",
           "improvedVersion"
+        ]
+      },
+      "SpeakingResultCriterionDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "FC | LR | GRA | P"
+          },
+          "band": {
+            "type": "number"
+          },
+          "comment": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "band",
+          "comment"
+        ]
+      },
+      "PronWordDto": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "type": "string"
+          },
+          "score": {
+            "type": "number"
+          },
+          "errorType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "word",
+          "score",
+          "errorType"
+        ]
+      },
+      "PronunciationDto": {
+        "type": "object",
+        "properties": {
+          "accuracy": {
+            "type": "number"
+          },
+          "fluency": {
+            "type": "number"
+          },
+          "completeness": {
+            "type": "number"
+          },
+          "prosody": {
+            "type": "number",
+            "nullable": true
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PronWordDto"
+            }
+          }
+        },
+        "required": [
+          "accuracy",
+          "fluency",
+          "completeness",
+          "prosody",
+          "words"
+        ]
+      },
+      "SpeakingGradeResponseDto": {
+        "type": "object",
+        "properties": {
+          "transcript": {
+            "type": "string"
+          },
+          "overall": {
+            "type": "number"
+          },
+          "criteria": {
+            "description": "FC, LR, GRA và P (P vắng mặt khi chấm phát âm lỗi).",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpeakingResultCriterionDto"
+            }
+          },
+          "pronunciation": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PronunciationDto"
+              }
+            ]
+          },
+          "feedback": {
+            "type": "string"
+          },
+          "warning": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "transcript",
+          "overall",
+          "criteria",
+          "pronunciation",
+          "feedback"
         ]
       },
       "LoginDto": {
