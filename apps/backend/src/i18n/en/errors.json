@@ -41,7 +41,9 @@
   "ai": {
     "keyMissing": "{provider} API key is not configured",
     "invalidJson": "{provider} returned invalid JSON",
-    "providerFailed": "{provider} failed to process the request"
+    "providerFailed": "{provider} failed to process the request",
+    "essayTooShort": "Essay must have at least {min} words (got {count})",
+    "essayTooLong": "Essay must have at most {max} words (got {count})"
   },
   "user": {
     "forbiddenCreate": "You are not allowed to create users",

@@ -2,6 +2,8 @@ import { DeepSeekProvider } from "@common/infrastructure/ai/deepseek.provider";
 import { Configuration } from "@config/configuration";
 import { Module } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
+import { GradingController } from "./controllers/grading.controller";
+import { AiGradingService } from "./services/ai-grading.service";
 import {
   DeepSeekLlmService,
   LlmService,
@@ -9,8 +11,10 @@ import {
 } from "./services/llm.service";
 
 @Module({
+  controllers: [GradingController],
   providers: [
     DeepSeekProvider,
+    AiGradingService,
     {
       provide: LlmService,
       inject: [ConfigService, DeepSeekProvider],
@@ -23,6 +27,6 @@ import {
           : new DeepSeekLlmService(ds),
     },
   ],
-  exports: [LlmService],
+  exports: [LlmService, AiGradingService],
 })
 export class AiModule {}

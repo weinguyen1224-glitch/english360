@@ -41,7 +41,9 @@
   "ai": {
     "keyMissing": "{provider} API key chưa được cấu hình",
     "invalidJson": "{provider} trả về JSON không hợp lệ",
-    "providerFailed": "{provider} đã gặp lỗi khi xử lý yêu cầu"
+    "providerFailed": "{provider} đã gặp lỗi khi xử lý yêu cầu",
+    "essayTooShort": "Bài viết cần ít nhất {min} từ (hiện có {count})",
+    "essayTooLong": "Bài viết tối đa {max} từ (hiện có {count})"
   },
   "user": {
     "forbiddenCreate": "Bạn không có quyền tạo người dùng",

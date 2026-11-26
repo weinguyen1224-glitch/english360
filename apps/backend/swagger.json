@@ -1258,6 +1258,42 @@
         ]
       }
     },
+    "/ai/grade/writing": {
+      "post": {
+        "operationId": "GradingController_gradeWriting",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GradeWritingDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WritingGradeResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "ai-grading"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/auth/login": {
       "post": {
         "operationId": "AuthController_login",
@@ -11161,6 +11197,128 @@
           "mimetype",
           "size",
           "uploadedBy"
+        ]
+      },
+      "GradeWritingDto": {
+        "type": "object",
+        "properties": {
+          "taskType": {
+            "type": "string",
+            "enum": [
+              "task1",
+              "task2"
+            ]
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "essay": {
+            "type": "string",
+            "description": "50–1000 từ, kiểm tra trong service để trả lỗi i18n.",
+            "maxLength": 10000
+          },
+          "explainLang": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "en"
+            ]
+          }
+        },
+        "required": [
+          "taskType",
+          "prompt",
+          "essay",
+          "explainLang"
+        ]
+      },
+      "CriterionDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "TR",
+              "CC",
+              "LR",
+              "GRA"
+            ]
+          },
+          "band": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9
+          },
+          "comment": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "band",
+          "comment"
+        ]
+      },
+      "WritingErrorDto": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "number",
+            "description": "Offset ký tự trong `essay` gốc, [start, end)."
+          },
+          "end": {
+            "type": "number"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "fix": {
+            "type": "string"
+          },
+          "explanation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "quote",
+          "type",
+          "fix",
+          "explanation"
+        ]
+      },
+      "WritingGradeResponseDto": {
+        "type": "object",
+        "properties": {
+          "overall": {
+            "type": "number"
+          },
+          "criteria": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CriterionDto"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WritingErrorDto"
+            }
+          },
+          "improvedVersion": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "overall",
+          "criteria",
+          "errors",
+          "improvedVersion"
         ]
       },
       "LoginDto": {

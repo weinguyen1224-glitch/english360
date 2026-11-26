@@ -93,6 +93,8 @@ export interface Configuration {
 
   deepSeekModel: string;
   llmMock: boolean;
+  /** Số lần gọi LLM song song khi chấm, lấy trung vị. */
+  gradingSamples: number;
 }
 
 export default (): Configuration => ({
@@ -147,4 +149,5 @@ export default (): Configuration => ({
   },
   deepSeekModel: getEnv("DEEPSEEK_MODEL", "deepseek-chat"),
   llmMock: getBoolEnv("LLM_MOCK", false),
+  gradingSamples: Math.max(1, Number(getEnv("GRADING_SAMPLES", "3")) || 3),
 });
