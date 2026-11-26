@@ -1,7 +1,10 @@
-import type { DeepSeekProvider } from "@common/infrastructure/ai/deepseek.provider";
+import {
+  stripFence,
+  type OpenAiCompatProvider,
+} from "@common/infrastructure/ai/openai-compat.provider";
 import { InternalServerErrorException } from "@nestjs/common";
 import { IsNumber, IsString } from "class-validator";
-import { DeepSeekLlmService, MockLlmService } from "./llm.service";
+import { OpenAiLlmService, MockLlmService } from "./llm.service";
 
 class Ping {
   @IsString() message!: string;
@@ -10,13 +13,13 @@ class Ping {
 
 const opts = { system: "s", user: "u", schema: Ping, fixture: "ping" };
 
-describe("DeepSeekLlmService.generateJson", () => {
+describe("OpenAiLlmService.generateJson", () => {
   const make = (...outputs: unknown[]) => {
     const generateJson = jest.fn();
     outputs.forEach((o) => generateJson.mockResolvedValueOnce(o));
-    const svc = new DeepSeekLlmService({
+    const svc = new OpenAiLlmService({
       generateJson,
-    } as unknown as DeepSeekProvider);
+    } as unknown as OpenAiCompatProvider);
     return { svc, generateJson };
   };
 
@@ -70,5 +73,12 @@ describe("MockLlmService", () => {
     for await (const chunk of svc.chat([{ role: "user", content: "hello" }]))
       out += chunk;
     expect(out).toContain("hello");
+  });
+});
+
+describe("stripFence", () => {
+  it("bỏ code fence markdown quanh JSON", () => {
+    expect(stripFence("```json\n{\"a\":1}\n```")).toBe('{"a":1}');
+    expect(stripFence('{"a":1}')).toBe('{"a":1}');
   });
 });

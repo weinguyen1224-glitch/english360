@@ -20,7 +20,7 @@ const res = await this.llm.generateJson({
 for await (const chunk of this.llm.chat(messages)) res.write(chunk); // stream (chat O5)
 ```
 
-- `LLM_MOCK=true` trong `.env`: không gọi DeepSeek, đọc `fixtures/<fixture>.json`. Fixture cũng bị validate theo `schema`, nên mock và thật luôn cùng format.
+- `LLM_MOCK=true` trong `.env`: không gọi LLM, đọc `fixtures/<fixture>.json`. Fixture cũng bị validate theo `schema`, nên mock và thật luôn cùng format.
 - Thêm fixture mới: tạo file trong `fixtures/`, đặt tên theo tính năng của mình (vd `hint.json`).
-- Prompt yêu cầu **JSON object** ở root (DeepSeek `json_object` mode); muốn trả mảng thì bọc lại: `{ "questions": [...] }`.
+- Prompt yêu cầu **JSON object** ở root (`response_format: json_object`; provider không hỗ trợ thì đặt `LLM_JSON_MODE=false`); muốn trả mảng thì bọc lại: `{ "questions": [...] }`.
 - Timeout 60 giây mỗi lần gọi.

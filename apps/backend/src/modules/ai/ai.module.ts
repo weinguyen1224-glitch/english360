@@ -1,4 +1,4 @@
-import { DeepSeekProvider } from "@common/infrastructure/ai/deepseek.provider";
+import { OpenAiCompatProvider } from "@common/infrastructure/ai/openai-compat.provider";
 import { SpeechProvider } from "@common/infrastructure/ai/speech.provider";
 import { Configuration } from "@config/configuration";
 import { Module } from "@nestjs/common";
@@ -6,7 +6,7 @@ import { ConfigService } from "@nestjs/config";
 import { GradingController } from "./controllers/grading.controller";
 import { AiGradingService } from "./services/ai-grading.service";
 import {
-  DeepSeekLlmService,
+  OpenAiLlmService,
   LlmService,
   MockLlmService,
 } from "./services/llm.service";
@@ -14,19 +14,19 @@ import {
 @Module({
   controllers: [GradingController],
   providers: [
-    DeepSeekProvider,
+    OpenAiCompatProvider,
     SpeechProvider,
     AiGradingService,
     {
       provide: LlmService,
-      inject: [ConfigService, DeepSeekProvider],
+      inject: [ConfigService, OpenAiCompatProvider],
       useFactory: (
         config: ConfigService<Configuration>,
-        ds: DeepSeekProvider,
+        ds: OpenAiCompatProvider,
       ) =>
         config.get("llmMock", { infer: true })
           ? new MockLlmService()
-          : new DeepSeekLlmService(ds),
+          : new OpenAiLlmService(ds),
     },
   ],
   exports: [LlmService, AiGradingService],

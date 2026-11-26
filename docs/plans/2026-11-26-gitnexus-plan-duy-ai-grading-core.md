@@ -3,7 +3,7 @@
 > Task: Triển khai toàn bộ phần việc của Nguyễn Tiến Duy (D1–D8 trong `docs/index.html`): khung dự án, LlmService, chấm Writing, chấm Speaking, mobile Writing/Speaking, kiểm định MAE, game "Ai là triệu phú", ghép nối + release.
 > Evidence verified at commit 16018babb4e4bc27140402ad43df1c5df786348c; GitNexus index not used (GitNexus MCP không có trong phiên — **fallback mode, mọi finding là source-derived**).
 > Evidence provenance schema 2; global dirty digest 0a9c85780067d9afcd0764f307b60891e3cee927ee11eaeb5ec7826d10fd82cd; cited-path manifest 13 sorted entries; exact generated plan path excluded.
-> Quyết định đã chốt (2026-11-26): LLM = **DeepSeek**; **xóa** text-to-SQL `GET /ai/question`; deploy lên **Render**.
+> Quyết định đã chốt (2026-11-26): LLM = **provider bất kỳ có API kiểu OpenAI** (`OpenAiCompatProvider`, env `LLM_BASE_URL`/`LLM_API_KEY`/`LLM_MODEL`/`LLM_JSON_MODE`; mặc định DeepSeek). Ban đầu chốt DeepSeek, sau đó đổi sang provider chung; **xóa** text-to-SQL `GET /ai/question`; deploy lên **Render**.
 
 ## 1. Objective
 

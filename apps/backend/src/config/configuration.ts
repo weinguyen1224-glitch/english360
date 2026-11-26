@@ -87,11 +87,16 @@ export interface Configuration {
     bucket: string;
   };
   apiKeys: {
-    deepSeekAiKey: string;
     imgBBKey: string;
   };
 
-  deepSeekModel: string;
+  /** LLM bất kỳ có API kiểu OpenAI. */
+  llm: {
+    baseUrl: string;
+    apiKey: string;
+    model: string;
+    jsonMode: boolean;
+  };
   llmMock: boolean;
   /** Số lần gọi LLM song song khi chấm, lấy trung vị. */
   gradingSamples: number;
@@ -148,10 +153,14 @@ export default (): Configuration => ({
     bucket: getEnv("CLOUDFLARE_R2_BUCKET", ""),
   },
   apiKeys: {
-    deepSeekAiKey: getEnv("DEEPSEEK_API_KEY", ""),
     imgBBKey: getEnv("IMGBB_API_KEY", ""),
   },
-  deepSeekModel: getEnv("DEEPSEEK_MODEL", "deepseek-chat"),
+  llm: {
+    baseUrl: getEnv("LLM_BASE_URL", "https://api.deepseek.com"),
+    apiKey: getEnv("LLM_API_KEY", ""),
+    model: getEnv("LLM_MODEL", "deepseek-chat"),
+    jsonMode: getBoolEnv("LLM_JSON_MODE", true),
+  },
   llmMock: getBoolEnv("LLM_MOCK", false),
   gradingSamples: Math.max(1, Number(getEnv("GRADING_SAMPLES", "3")) || 3),
   azureSpeech: {

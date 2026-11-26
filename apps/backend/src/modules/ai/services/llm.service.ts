@@ -1,8 +1,8 @@
 import { t } from "@common/i18n/t";
 import {
   ChatMessage,
-  DeepSeekProvider,
-} from "@common/infrastructure/ai/deepseek.provider";
+  OpenAiCompatProvider,
+} from "@common/infrastructure/ai/openai-compat.provider";
 import {
   Injectable,
   InternalServerErrorException,
@@ -29,7 +29,7 @@ export interface ChatOptions {
   temperature?: number;
 }
 
-/** DI token. Module khác inject `LlmService`, không inject DeepSeekProvider trực tiếp. */
+/** DI token. Module khác inject `LlmService`, không inject OpenAiCompatProvider trực tiếp. */
 export abstract class LlmService {
   abstract generateJson<T extends object>(
     opts: GenerateJsonOptions<T>,
@@ -55,10 +55,10 @@ async function toValid<T extends object>(
 }
 
 @Injectable()
-export class DeepSeekLlmService extends LlmService {
-  private readonly logger = new Logger(DeepSeekLlmService.name);
+export class OpenAiLlmService extends LlmService {
+  private readonly logger = new Logger(OpenAiLlmService.name);
 
-  constructor(private readonly provider: DeepSeekProvider) {
+  constructor(private readonly provider: OpenAiCompatProvider) {
     super();
   }
 
@@ -86,7 +86,7 @@ export class DeepSeekLlmService extends LlmService {
       );
     }
     throw new InternalServerErrorException(
-      t("errors.ai.invalidJson", { provider: "DeepSeek" }),
+      t("errors.ai.invalidJson", { provider: "LLM" }),
     );
   }
 

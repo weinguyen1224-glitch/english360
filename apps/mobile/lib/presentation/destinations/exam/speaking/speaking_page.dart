@@ -21,6 +21,11 @@ const prepSec = 60;
 const _sampleQuestion =
     'Describe a place in your hometown that you like to visit. You should say where it is, what you do there, who you go with, and explain why you like it.';
 
+// permission_handler không có Linux/Windows; just_audio không có Linux/Windows.
+// ponytail: desktop bỏ "Nghe lại"; thêm just_audio_media_kit nếu cần phát lại trên desktop.
+final _mobile = Platform.isAndroid || Platform.isIOS;
+final _canPlay = _mobile || Platform.isMacOS;
+
 enum _Phase { idle, prep, recording, recorded }
 
 @RoutePage()
@@ -54,11 +59,16 @@ class _SpeakingPageState extends State<SpeakingPage> {
     _ticker?.cancel();
     _ampSub?.cancel();
     _recorder.dispose();
-    _player.dispose();
+    if (_canPlay) _player.dispose();
     super.dispose();
   }
 
   Future<bool> _ensureMic() async {
+    if (!_mobile) {
+      if (await _recorder.hasPermission()) return true;
+      if (mounted) setState(() => _error = 'Không truy cập được micro.');
+      return false;
+    }
     final status = await Permission.microphone.request();
     if (status.isGranted) return true;
     if (!mounted) return false;
@@ -88,7 +98,7 @@ class _SpeakingPageState extends State<SpeakingPage> {
 
   Future<void> _startPrep({bool skip = false}) async {
     if (!await _ensureMic()) return;
-    await _player.stop();
+    if (_canPlay) await _player.stop();
     setState(() {
       _error = null;
       _phase = _Phase.prep;
@@ -109,12 +119,22 @@ class _SpeakingPageState extends State<SpeakingPage> {
     _ticker?.cancel();
     final dir = await getTemporaryDirectory();
     final path = '${dir.path}/speaking-${widget.testId}.wav';
-    // Azure cần WAV PCM 16 kHz mono => ghi thẳng, backend không phải convert.
-    await _recorder.start(
-      const RecordConfig(
-          encoder: AudioEncoder.wav, sampleRate: 16000, numChannels: 1),
-      path: path,
-    );
+    try {
+      // Azure cần WAV PCM 16 kHz mono => ghi thẳng, backend không phải convert.
+      await _recorder.start(
+        const RecordConfig(
+            encoder: AudioEncoder.wav, sampleRate: 16000, numChannels: 1),
+        path: path,
+      );
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _phase = _Phase.idle;
+          _error = 'Không ghi âm được: $e';
+        });
+      }
+      return;
+    }
     _levels.clear();
     _ampSub = _recorder
         .onAmplitudeChanged(const Duration(milliseconds: 100))
@@ -147,13 +167,13 @@ class _SpeakingPageState extends State<SpeakingPage> {
       _phase = path == null ? _Phase.idle : _Phase.recorded;
       if (path == null) _error = 'Ghi âm thất bại, thử lại.';
     });
-    if (path != null) await _player.setFilePath(path);
+    if (path != null && _canPlay) await _player.setFilePath(path);
   }
 
   Future<void> _submit() async {
     final path = _path;
     if (path == null) return;
-    await _player.stop();
+    if (_canPlay) await _player.stop();
     setState(() {
       _grading = true;
       _error = null;
@@ -292,26 +312,27 @@ class _SpeakingPageState extends State<SpeakingPage> {
           Text('Đã ghi ${_clock(_sec + 1)}',
               style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
-          StreamBuilder<PlayerState>(
-            stream: _player.playerStateStream,
-            builder: (_, snap) {
-              final playing = snap.data?.playing ?? false;
-              final done =
-                  snap.data?.processingState == ProcessingState.completed;
-              return OutlinedButton.icon(
-                onPressed: () async {
-                  if (playing && !done) {
-                    await _player.pause();
-                  } else {
-                    if (done) await _player.seek(Duration.zero);
-                    unawaited(_player.play());
-                  }
-                },
-                icon: Icon(playing && !done ? Icons.pause : Icons.play_arrow),
-                label: Text(playing && !done ? 'Tạm dừng' : 'Nghe lại'),
-              );
-            },
-          ),
+          if (_canPlay)
+            StreamBuilder<PlayerState>(
+              stream: _player.playerStateStream,
+              builder: (_, snap) {
+                final playing = snap.data?.playing ?? false;
+                final done =
+                    snap.data?.processingState == ProcessingState.completed;
+                return OutlinedButton.icon(
+                  onPressed: () async {
+                    if (playing && !done) {
+                      await _player.pause();
+                    } else {
+                      if (done) await _player.seek(Duration.zero);
+                      unawaited(_player.play());
+                    }
+                  },
+                  icon: Icon(playing && !done ? Icons.pause : Icons.play_arrow),
+                  label: Text(playing && !done ? 'Tạm dừng' : 'Nghe lại'),
+                );
+              },
+            ),
           const SizedBox(height: 8),
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
             TextButton.icon(
