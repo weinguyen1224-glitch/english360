@@ -1,23 +1,35 @@
-import { Controller } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
-import { BaseControllerFactory } from '@config/controller/base-controller';
-import { GrammarEntity } from '@modules/grammar/entities/grammar.entity';
-import { GrammarService } from '@modules/grammar/services/grammar.service';
-import { CreateGrammarDto } from '@modules/grammar/dto/create-grammar.dto';
-import { UpdateGrammarDto } from '@modules/grammar/dto/update-grammar.dto';
+import { Controller, Get, Param, Query } from "@nestjs/common";
+import { ApiNotFoundResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
+import {
+  GrammarDetailDto,
+  GrammarQueryDto,
+  GrammarSummaryDto,
+} from "@modules/grammar/dto/grammar.dto";
+import { GrammarService } from "@modules/grammar/services/grammar.service";
 
-const BaseController = BaseControllerFactory<
-  GrammarEntity,
-  CreateGrammarDto,
-  UpdateGrammarDto
->(GrammarEntity, CreateGrammarDto, UpdateGrammarDto);
+/**
+ * Tra cứu ngữ pháp (O4a). Chỉ đọc, cần JWT (guard global).
+ * Không kế thừa BaseController: dữ liệu nạp bằng seed, không mở CRUD cho user.
+ */
+@ApiTags("grammar")
+@Controller("grammar")
+export class GrammarController {
+  constructor(private readonly grammarService: GrammarService) {}
 
-@ApiTags('grammar')
-@Controller('grammar')
-export class GrammarController extends BaseController {
-  constructor(
-    private readonly grammarService: GrammarService
-  ) {
-    super(grammarService);
+  @Get()
+  @ApiOperation({
+    summary: "Danh sách cấu trúc ngữ pháp",
+    description:
+      "Tìm không dấu, không phân biệt hoa thường theo tiêu đề/slug/nhóm. Không phân trang, sắp theo group rồi title.",
+  })
+  search(@Query() query: GrammarQueryDto): GrammarSummaryDto[] {
+    return this.grammarService.search(query);
+  }
+
+  @Get(":slug")
+  @ApiOperation({ summary: "Chi tiết một cấu trúc ngữ pháp" })
+  @ApiNotFoundResponse({ description: "Không có cấu trúc với slug này" })
+  findBySlug(@Param("slug") slug: string): GrammarDetailDto {
+    return this.grammarService.findBySlug(slug);
   }
 }
