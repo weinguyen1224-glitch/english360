@@ -26,6 +26,12 @@ class FlavorValues {
   }
 }
 
+// Rỗng trong .env coi như chưa đặt, để rơi về localhost khi debug.
+String? _envUrl() {
+  final v = dotenv.maybeGet('BACKEND_BASE_URL')?.trim();
+  return v == null || v.isEmpty ? null : v;
+}
+
 /// `--dart-define=BACKEND_BASE_URL` > `.env` BACKEND_BASE_URL > localhost (debug).
 /// Release bắt buộc https. Luôn kết thúc bằng '/'.
 String resolveBackendBaseUrl(
@@ -37,7 +43,7 @@ String resolveBackendBaseUrl(
   final value = override.isNotEmpty
       ? override
       : (configured ??
-          dotenv.maybeGet('BACKEND_BASE_URL') ??
+          _envUrl() ??
           (release ? '' : fallback));
   final uri = Uri.tryParse(value);
   if (uri == null ||

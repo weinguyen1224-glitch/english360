@@ -96,7 +96,7 @@ class _LoginBodyState extends ConsumerState<_LoginBody> {
                       const SizedBox(height: 8),
                       Text(
                           session == null
-                              ? 'Chào mừng bạn đến với MonoBase'
+                              ? 'Chào mừng bạn đến với English360'
                               : (session.displayName ?? session.username),
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodyLarge),

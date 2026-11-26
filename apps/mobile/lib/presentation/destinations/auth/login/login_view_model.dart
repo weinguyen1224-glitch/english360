@@ -26,7 +26,7 @@ class LoginScreenState implements ScreenState {
   const LoginScreenState({this.showLoading = false, this.error, this.session});
 
   @override
-  UIToolbar get toolbar => UIToolbar(title: 'MonoBase', hasBackButton: false);
+  UIToolbar get toolbar => UIToolbar(title: 'English360', hasBackButton: false);
 }
 
 class LoginViewModel extends BaseViewModel<LoginScreen, LoginScreenState> {

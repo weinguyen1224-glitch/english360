@@ -45,15 +45,26 @@ class _MainShellPageState extends State<MainShellPage> {
         selectedIndex: tabsRouter.activeIndex,
         onDestinationSelected: tabsRouter.setActiveIndex,
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
           NavigationDestination(
-              icon: Icon(Icons.school_outlined), label: 'Luyện thi'),
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home),
+              label: 'Trang chủ'),
           NavigationDestination(
-              icon: Icon(Icons.style_outlined), label: 'Từ vựng'),
+              icon: Icon(Icons.school_outlined),
+              selectedIcon: Icon(Icons.school),
+              label: 'Luyện thi'),
           NavigationDestination(
-              icon: Icon(Icons.chat_outlined), label: 'Gia sư'),
+              icon: Icon(Icons.style_outlined),
+              selectedIcon: Icon(Icons.style),
+              label: 'Từ vựng'),
           NavigationDestination(
-              icon: Icon(Icons.insights_outlined), label: 'Tiến độ'),
+              icon: Icon(Icons.chat_outlined),
+              selectedIcon: Icon(Icons.chat_bubble),
+              label: 'Gia sư AI'),
+          NavigationDestination(
+              icon: Icon(Icons.insights_outlined),
+              selectedIcon: Icon(Icons.insights),
+              label: 'Tiến độ'),
         ],
       ),
     );

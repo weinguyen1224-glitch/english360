@@ -22,7 +22,8 @@ class CodegenLoader extends AssetLoader{
   "startTypingToSearch": "Start typing to search",
   "searchResultsAppearHere": "Search results appear here...",
   "noResultsFound": "No results found...",
-  "dynamicTheme": "Dynamic Theme"
+  "dynamicTheme": "Dynamic Theme",
+  "English360": "English360"
 };
 static const Map<String,dynamic> _hi_IN = {
   "homePageTitle": "मुख्य पृष्ठ",
@@ -32,7 +33,8 @@ static const Map<String,dynamic> _hi_IN = {
   "startTypingToSearch": "खोजने के लिए टाइप करना प्रारंभ करें",
   "searchResultsAppearHere": "खोज परिणाम यहां दिखाई देते हैं...",
   "noResultsFound": "कोई परिणाम नहीं मिला...",
-  "dynamicTheme": "डायनामिक थीम"
+  "dynamicTheme": "डायनामिक थीम",
+  "English360": "English360"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"en_US": _en_US, "hi_IN": _hi_IN};
 }
