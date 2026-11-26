@@ -4,7 +4,8 @@
 .github
 .gitlab-ci.yml
 .husky
-docs
+docs/*
+!docs/index.html
 **/node_modules
 **/dist
 **/coverage
