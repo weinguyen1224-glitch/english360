@@ -155,20 +155,22 @@
               <td>
                 Ngân hàng đề, làm bài và nộp bài, chấm Reading/Listening + quy
                 đổi band, AI giải thích câu hỏi, luyện quiz, gợi ý, thống kê
-                điểm yếu
+                điểm yếu. <b>Thêm:</b> bài học hằng ngày (backend + mobile), backend
+                tra cứu ngữ pháp
               </td>
             </tr>
             <tr>
-              <td><b>Phạm Hải Đăng</b></td>
+              <td><b>Nguyễn Hải Đăng</b></td>
               <td>
-                Mobile: màn làm bài 4 kỹ năng, màn kết quả, màn luyện quiz
+                Mobile: màn làm bài 4 kỹ năng, màn kết quả, màn luyện quiz.
+                <b>Thêm:</b> backend flashcard (SRS), chatbot gia sư
               </td>
             </tr>
             <tr>
               <td><b>Vũ Đức Doanh</b></td>
               <td>
-                Flashcard (SRS), bài học hằng ngày, tra cứu ngữ pháp, chatbot
-                gia sư (cả backend và mobile)
+                Mobile: flashcard, tra cứu ngữ pháp, chatbot gia sư (backend do
+                Hiệp và Đăng làm)
               </td>
             </tr>
             <tr>
@@ -219,13 +221,13 @@
               <td>Hiệp</td>
               <td>
                 <code>assessment/</code>, <code>practice/</code>,
-                <code>stats/</code>
+                <code>stats/</code>, <code>daily/</code>, <code>grammar/</code>
               </td>
-              <td>—</td>
+              <td><code>daily/</code></td>
             </tr>
             <tr>
               <td>Đăng</td>
-              <td>—</td>
+              <td><code>vocab/</code>, <code>chat/</code></td>
               <td>
                 <code>exam/</code> (trừ <code>writing/</code>,
                 <code>speaking/</code>), <code>practice/</code>
@@ -233,13 +235,9 @@
             </tr>
             <tr>
               <td>Doanh</td>
+              <td>—</td>
               <td>
-                <code>vocab/</code>, <code>grammar/</code>, <code>chat/</code>,
-                <code>daily/</code>
-              </td>
-              <td>
-                <code>vocab/</code>, <code>grammar/</code>, <code>chat/</code>,
-                <code>daily/</code>
+                <code>vocab/</code>, <code>grammar/</code>, <code>chat/</code>
               </td>
             </tr>
             <tr>
@@ -257,6 +255,29 @@
             không tạo tay. Branch <code>feat/&lt;module&gt;-&lt;việc&gt;</code>,
             rebase <code>main</code> mỗi ngày.
           </p>
+          <p><b>Hợp đồng API (backend của Hiệp/Đăng, mobile của Doanh):</b></p>
+          <ol>
+            <li>
+              Với mỗi module mới nhận (<code>vocab</code>, <code>chat</code>,
+              <code>daily</code>, <code>grammar</code>), chủ backend merge
+              <b>PR hợp đồng</b> trước: controller + DTO có Swagger, service trả
+              dữ liệu cứng đúng cột Output. Doanh code mobile theo đó, không
+              chờ logic thật.
+            </li>
+            <li>
+              Thêm field thì tự do. Đổi tên/xóa field hoặc đổi kiểu thì Doanh
+              phải review PR đó.
+            </li>
+            <li>
+              Module backend gọi nhau qua service được export, không inject
+              repository của module khác (<code>daily</code> gọi
+              <code>VocabService.pickNew</code> của Đăng).
+            </li>
+            <li>
+              <code>apps/backend/swagger.json</code> conflict thì rebase rồi
+              generate lại, không sửa tay.
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -665,12 +686,59 @@
                 </ul>
               </td>
             </tr>
+            <tr>
+              <td colspan="4" class="mut">
+                <b>Việc thêm (nhận từ phần backend của Doanh).</b> Merge PR hợp
+                đồng API trước (mục 2) để Doanh code mobile song song. Các việc
+                cũ ở trên giữ nguyên.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>O3a. Bài học hằng ngày (backend)</b><br />module <code>daily</code><br /><code>GET /daily/today</code>, <code>POST /daily/today/complete</code>
+              </td>
+              <td>Người dùng + cài đặt <code>x</code> từ mới, <code>y</code> câu luyện</td>
+              <td><code>{ date, words: Card[x], questions: Question[y], done: boolean, streak }</code>; complete trả <code>{ streak }</code></td>
+              <td>
+                <ul>
+                  <li>Trong cùng một ngày gọi lại trả đúng bộ cũ (múi giờ Asia/Ho_Chi_Minh)</li>
+                  <li>Câu hỏi ưu tiên <code>weakTags</code> (H6); từ mới lấy qua <code>VocabService.pickNew</code> của Đăng</li>
+                  <li>Complete thì <code>streak</code> tăng, bỏ 1 ngày thì về 0; gọi complete 2 lần trong ngày không tăng thêm</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>O4a. Tra cứu ngữ pháp (backend)</b><br />module <code>grammar</code><br /><code>GET /grammar?q=</code>, <code>GET /grammar/:slug</code>
+              </td>
+              <td>File seed <code>seed/grammar/*.json</code> của Thắng</td>
+              <td>Danh sách <code>{ slug, title, group }</code>; chi tiết <code>{ slug, title, group, formula, usage, examples[], commonMistakes[] }</code></td>
+              <td>
+                <ul>
+                  <li>Tìm được không dấu, không phân biệt hoa thường, cả tiếng Việt lẫn tiếng Anh (Postgres <code>unaccent</code> + <code>ILIKE</code>)</li>
+                  <li>Seed idempotent, có ít nhất 40 cấu trúc</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>O3b. Bài học hằng ngày (mobile)</b><br /><code>daily/</code>
+              </td>
+              <td>O3a (của mình)</td>
+              <td>Màn hôm nay: x thẻ từ (import widget thẻ public của O2 do Doanh làm, không sửa file trong <code>vocab/</code>), y câu luyện, streak. Nút "Hoàn thành"</td>
+              <td>
+                <ul>
+                  <li>Đã xong thì hiện trạng thái hoàn thành</li>
+                  <li>Thông báo nhắc lúc 20:00 (<code>flutter_local_notifications</code>)</li>
+                </ul>
+              </td>
+            </tr>
           </table>
         </div>
       </section>
 
       <section id="dang">
-        <h2>5. Phạm Hải Đăng: Mobile làm bài và luyện quiz</h2>
+        <h2>5. Nguyễn Hải Đăng: Mobile làm bài và luyện quiz</h2>
         <div class="card">
           <table>
             <tr>
@@ -799,13 +867,68 @@
                 kết quả
               </td>
             </tr>
+            <tr>
+              <td colspan="4" class="mut">
+                <b>Việc thêm (nhận từ phần backend của Doanh).</b> Merge PR hợp
+                đồng API trước (mục 2) để Doanh code mobile song song. Các việc
+                cũ ở trên giữ nguyên.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>O1a. Flashcard (backend)</b><br />module <code>vocab</code><br />entity <code>Deck</code>, <code>Card</code>, <code>CardReview</code>
+              </td>
+              <td><code>POST /vocab/decks/generate { topic?, count }</code> (không truyền topic thì chọn ngẫu nhiên)<br /><code>GET /vocab/decks</code>, <code>GET /vocab/due</code><br /><code>POST /vocab/cards/:id/review { grade: 0..5 }</code></td>
+              <td>Thẻ gồm <code>{ id, word, ipa, pos, meaningVi, example, cefr }</code>. Sau mỗi lần ôn trả về <code>nextReviewAt</code></td>
+              <td>
+                <ul>
+                  <li>Thuật toán SM-2, có unit test grade 0, 3, 5</li>
+                  <li>AI sinh thẻ đúng schema, không trùng từ đã có trong bộ</li>
+                  <li>Seed bộ thẻ từ file của Thắng</li>
+                  <li>Export <code>VocabService.pickNew(userId, count)</code> cho O3a của Hiệp (bản stub ngay trong PR hợp đồng)</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag core">CORE</span> <b>O5a. Chatbot gia sư (backend)</b><br />module <code>chat</code><br /><code>POST /chat/conversations</code><br /><code>GET /chat/conversations/:id/messages</code><br /><code>POST /chat/conversations/:id/messages</code> (SSE)
+              </td>
+              <td><code>{ content, context?: { grammarSlug?, questionId? }, explainLang }</code></td>
+              <td><pre>
+data: {"delta":"..."}   (nhiều lần)
+data: {"done":true,
+  "suggestions":["..","..",".."],
+  "quiz"?:{"topic","count"}}</pre></td>
+              <td>
+                <ul>
+                  <li>System prompt vai gia sư tiếng Anh, tự sửa lỗi câu người dùng viết</li>
+                  <li>Lưu lịch sử, gửi lại 20 tin gần nhất làm ngữ cảnh</li>
+                  <li>Từ chối lịch sự câu ngoài chủ đề học tiếng</li>
+                  <li>Tối đa 30 tin/giờ mỗi người (throttler có sẵn)</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag should">SHOULD</span> <b>O6a. Chat tạo quiz (backend)</b>
+              </td>
+              <td>Người dùng gõ "Tạo quiz 10 câu về thì hiện tại hoàn thành"</td>
+              <td>Event cuối của O5a có <code>quiz: { topic, count }</code></td>
+              <td>Nhận đúng ý định ở ít nhất 9/10 câu lệnh thử (có test)</td>
+            </tr>
           </table>
         </div>
       </section>
 
       <section id="doanh">
-        <h2>6. Vũ Đức Doanh: Từ vựng, ngữ pháp, chatbot (full-stack)</h2>
+        <h2>6. Vũ Đức Doanh: Mobile từ vựng, ngữ pháp, chatbot</h2>
         <div class="card">
+          <p class="mut">
+            Doanh chỉ làm mobile. Backend tương ứng: O1a, O5a, O6a do Đăng làm;
+            O4a do Hiệp làm. Trong lúc chờ PR hợp đồng API, dựng UI với
+            JSON giả trong <code>test/fixtures/</code> đúng cột Output của task
+            backend.
+          </p>
           <table>
             <tr>
               <th>Chức năng</th>
@@ -815,40 +938,10 @@
             </tr>
             <tr>
               <td>
-                <span class="tag core">CORE</span> <b>O1. Flashcard (backend)</b
-                ><br />module <code>vocab</code><br />entity <code>Deck</code>,
-                <code>Card</code>, <code>CardReview</code>
-              </td>
-              <td>
-                <code>POST /vocab/decks/generate { topic? , count }</code>
-                (không truyền topic thì chọn ngẫu nhiên)<br /><code
-                  >GET /vocab/due</code
-                ><br /><code>POST /vocab/cards/:id/review { grade: 0..5 }</code>
-              </td>
-              <td>
-                Thẻ gồm
-                <code>{ word, ipa, pos, meaningVi, example, cefr }</code>. Sau
-                mỗi lần ôn trả về <code>nextReviewAt</code>
-              </td>
-              <td>
-                <ul>
-                  <li>
-                    Dùng thuật toán SM-2, có unit test các trường hợp grade 0,
-                    3, 5
-                  </li>
-                  <li>
-                    AI sinh thẻ đúng schema, không trùng từ đã có trong bộ
-                  </li>
-                  <li>Có sẵn bộ thẻ seed từ Thắng</li>
-                </ul>
-              </td>
-            </tr>
-            <tr>
-              <td>
                 <span class="tag core">CORE</span> <b>O2. Flashcard (mobile)</b
                 ><br /><code>vocab/</code>
               </td>
-              <td>API của O1</td>
+              <td>API của O1a (Đăng)</td>
               <td>
                 Danh sách bộ thẻ, màn tạo bộ theo chủ đề. Màn học: thẻ lật
                 (animation), nút đánh giá Again/Hard/Good/Easy, nút phát âm
@@ -857,116 +950,44 @@
               <td>
                 <ul>
                   <li>Hiện số thẻ cần ôn hôm nay</li>
+                  <li>Widget thẻ lật để public (Hiệp dùng lại ở O3b), đổi tham số thì báo Hiệp</li>
                   <li>Ôn hết thì hiện màn chúc mừng</li>
                 </ul>
               </td>
             </tr>
             <tr>
               <td>
-                <span class="tag core">CORE</span> <b>O3. Bài học hằng ngày</b
-                ><br />module <code>daily</code><br /><code
-                  >GET /daily/today</code
-                >
+                <span class="tag core">CORE</span> <b>O4b. Tra cứu ngữ pháp (mobile)</b><br /><code>grammar/</code>
               </td>
-              <td>
-                Người dùng + cài đặt <code>x</code> từ mới, <code>y</code> câu
-                luyện
-              </td>
-              <td>
-                <code
-                  >{ date, words: Card[x], questions: Question[y], done:
-                  boolean, streak }</code
-                >
-              </td>
+              <td>O4a (Hiệp)</td>
+              <td>Ô tìm kiếm + danh sách theo nhóm (Thì, Câu điều kiện, Bị động...). Màn chi tiết: công thức, cách dùng, ví dụ, lỗi hay gặp. Nút <b>"Hỏi AI về cấu trúc này"</b> mở O5b kèm <code>grammarSlug</code> và 3 câu hỏi gợi ý</td>
               <td>
                 <ul>
-                  <li>
-                    Trong cùng một ngày gọi lại trả đúng bộ cũ (tính theo múi
-                    giờ Asia/Ho_Chi_Minh)
-                  </li>
-                  <li>Ưu tiên câu thuộc <code>weakTags</code> (H6)</li>
-                  <li>
-                    Làm xong thì <code>streak</code> tăng, bỏ 1 ngày thì về 0
-                  </li>
-                  <li>
-                    Mobile có thông báo nhắc lúc 20:00
-                    (<code>flutter_local_notifications</code>)
-                  </li>
+                  <li>Tìm kiếm debounce 300 ms</li>
+                  <li>Đủ trạng thái loading, trống, lỗi</li>
                 </ul>
               </td>
             </tr>
             <tr>
               <td>
-                <span class="tag core">CORE</span> <b>O4. Tra cứu ngữ pháp</b
-                ><br />module <code>grammar</code><br /><code
-                  >GET /grammar?q=</code
-                >, <code>GET /grammar/:slug</code>
+                <span class="tag core">CORE</span> <b>O5b. Chatbot gia sư (mobile)</b><br /><code>chat/</code>
               </td>
-              <td>File seed <code>seed/grammar/*.json</code> của Thắng</td>
-              <td>
-                Mobile: ô tìm kiếm + danh sách theo nhóm (Thì, Câu điều kiện, Bị
-                động...). Màn chi tiết gồm công thức, cách dùng, ví dụ, lỗi hay
-                gặp. Nút <b>"Hỏi AI về cấu trúc này"</b> mở chat (O5) kèm ngữ
-                cảnh và 3 câu hỏi gợi ý
-              </td>
+              <td>O5a (Đăng)</td>
+              <td>Giao diện chat render markdown, chữ hiện dần theo <code>delta</code>, chip gợi ý từ <code>suggestions</code>, nút đổi giải thích Việt/Anh</td>
               <td>
                 <ul>
-                  <li>
-                    Tìm được không dấu, không phân biệt hoa thường, tìm cả tiếng
-                    Việt lẫn tiếng Anh (Postgres <code>unaccent</code> +
-                    <code>ILIKE</code>)
-                  </li>
-                  <li>Có ít nhất 40 cấu trúc</li>
+                  <li>Mất mạng giữa chừng thì hiện lỗi + nút gửi lại</li>
+                  <li>Mở lại hội thoại cũ vẫn thấy lịch sử</li>
                 </ul>
               </td>
             </tr>
             <tr>
               <td>
-                <span class="tag core">CORE</span> <b>O5. Chatbot gia sư</b
-                ><br />module <code>chat</code><br /><code
-                  >POST /chat/conversations</code
-                ><br /><code>POST /chat/conversations/:id/messages</code> (SSE
-                stream)
+                <span class="tag should">SHOULD</span> <b>O6b. Thẻ "Bắt đầu quiz" (mobile)</b>
               </td>
-              <td>
-                <code
-                  >{ content, context?: { grammarSlug? , questionId? },
-                  explainLang }</code
-                >
-              </td>
-              <td>
-                Câu trả lời stream từng đoạn, kèm
-                <code>suggestions: string[3]</code> câu hỏi tiếp theo. Mobile:
-                giao diện chat render markdown, chip gợi ý (idioms, từ vựng, cấu
-                trúc câu)
-              </td>
-              <td>
-                <ul>
-                  <li>
-                    System prompt riêng cho vai gia sư tiếng Anh, tự sửa lỗi câu
-                    người dùng viết
-                  </li>
-                  <li>
-                    Lịch sử hội thoại được lưu, gửi lại 20 tin gần nhất làm ngữ
-                    cảnh
-                  </li>
-                  <li>Từ chối lịch sự các câu ngoài chủ đề học tiếng</li>
-                  <li>Mỗi người tối đa 30 tin/giờ (dùng throttler có sẵn)</li>
-                </ul>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <span class="tag should">SHOULD</span> <b>O6. Chat tạo quiz</b>
-              </td>
-              <td>
-                Người dùng gõ "Tạo quiz 10 câu về thì hiện tại hoàn thành"
-              </td>
-              <td>
-                Chat trả về một thẻ "Bắt đầu quiz", bấm vào thì mở màn A5 với
-                <code>source=ai</code> và topic tương ứng
-              </td>
-              <td>Nhận đúng ý định tạo quiz ở ít nhất 9/10 câu lệnh thử</td>
+              <td>Trường <code>quiz</code> của O5a</td>
+              <td>Thẻ "Bắt đầu quiz", bấm thì mở màn A5 với <code>source=ai</code> và <code>topic</code></td>
+              <td>Mở qua route của A5, không sửa code trong <code>practice/</code> của Đăng</td>
             </tr>
           </table>
         </div>
@@ -1180,7 +1201,9 @@
           </ol>
           <p class="mut">
             Phụ thuộc thật sự chỉ có: H1 cần dữ liệu T1 · D6 cần T3 ·
-            H3/H4/O1/O5 cần D2 (đã có mock nên không phải chờ). Ngoài ra không
+            H3/H4/O1a/O5a cần D2 (đã có mock nên không phải chờ) · O3a cần stub
+            <code>VocabService.pickNew</code> của Đăng · O3b cần widget thẻ của O2 (Doanh) · mobile của Doanh cần PR
+            hợp đồng API (trong lúc chờ thì dùng JSON giả). Ngoài ra không
             ai phải chờ ai.
           </p>
         </div>
