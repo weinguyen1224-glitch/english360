@@ -27,6 +27,9 @@
     "invalidJson": "Invalid {kind} JSON: {error}",
     "sortObject": "Sort must be a JSON object"
   },
+  "assessment": {
+    "testNotFound": "Test {id} not found"
+  },
   "grammar": {
     "notFound": "Grammar structure \"{slug}\" not found"
   },
