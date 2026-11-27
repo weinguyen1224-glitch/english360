@@ -28,7 +28,15 @@
     "sortObject": "Sort phải là JSON object"
   },
   "assessment": {
-    "testNotFound": "Không tìm thấy đề thi {id}"
+    "testNotFound": "Không tìm thấy đề thi {id}",
+    "attemptNotFound": "Không tìm thấy bài làm {id}",
+    "attemptSubmitted": "Bài làm đã nộp, không sửa được nữa",
+    "attemptExpired": "Đã hết giờ làm bài, không lưu thêm câu trả lời được",
+    "questionNotInTest": "Câu hỏi {questionId} không thuộc đề này",
+    "speakingNeedsAudio": "Câu speaking phải gửi file ghi âm qua /answers/:questionId/audio",
+    "notSpeakingQuestion": "Câu hỏi này không phải câu speaking",
+    "essayEmpty": "Chưa viết bài",
+    "attemptGrading": "Bài đang được chấm, thử lại sau vài giây"
   },
   "grammar": {
     "notFound": "Không tìm thấy cấu trúc ngữ pháp \"{slug}\""
