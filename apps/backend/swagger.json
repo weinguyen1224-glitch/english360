@@ -2939,6 +2939,62 @@
         ]
       }
     },
+    "/questions/{id}/explain": {
+      "post": {
+        "description": "Chỉ gọi được sau khi đã nộp một bài của đề chứa câu này. Câu có đáp án: giải thích vì sao đúng. Câu chưa có đáp án: AI tự giải, aiGenerated = true kèm warning, không dùng để tính điểm. Kết quả được cache theo (câu, ngôn ngữ): lần đầu mất vài giây, các lần sau trả ngay.",
+        "operationId": "QuestionController_explain",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExplainQuestionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuestionExplanationDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Câu essay/speaking không có giải thích"
+          },
+          "403": {
+            "description": "Chưa nộp bài của đề này"
+          },
+          "404": {
+            "description": "Không có câu hỏi với id này"
+          }
+        },
+        "summary": "AI giải thích câu hỏi Reading/Listening",
+        "tags": [
+          "questions"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/practice": {
       "post": {
         "description": "Tạo mới một bản ghi trong hệ thống.\n\n**Lưu ý:**\n- Field \\\"ma\\\" phải là unique\n- Các fields bắt buộc phụ thuộc vào entity cụ thể\n- \\\"id\\\", \\\"createdAt\\\", \\\"updatedAt\\\" sẽ được tự động tạo",
@@ -8780,6 +8836,52 @@
             "type": "string"
           }
         }
+      },
+      "ExplainQuestionDto": {
+        "type": "object",
+        "properties": {
+          "explainLang": {
+            "enum": [
+              "vi",
+              "en"
+            ],
+            "type": "string"
+          },
+          "userAnswer": {
+            "type": "string",
+            "description": "Câu người dùng đã chọn. Chỉ dùng để trả `userCorrect`; lời giải thích dùng chung cho mọi người nên được cache.",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "explainLang"
+        ]
+      },
+      "QuestionExplanationDto": {
+        "type": "object",
+        "properties": {
+          "warning": {
+            "type": "string",
+            "description": "Chỉ có khi aiGenerated = true."
+          },
+          "userCorrect": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "userAnswer có đúng với đáp án chính thức không; null nếu không gửi userAnswer hoặc câu chưa có đáp án."
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "aiGenerated": {
+            "type": "boolean",
+            "description": "true = câu chưa có đáp án chính thức, AI tự giải; không dùng để tính điểm."
+          }
+        },
+        "required": [
+          "userCorrect",
+          "explanation",
+          "aiGenerated"
+        ]
       },
       "PracticeEntity": {
         "type": "object",
