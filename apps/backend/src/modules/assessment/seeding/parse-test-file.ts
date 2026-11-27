@@ -64,7 +64,9 @@ const isStringArray = (v: unknown): v is string[] =>
 const isPositiveInt = (v: unknown): v is number =>
   Number.isInteger(v) && (v as number) > 0;
 const optText = (v: unknown): string | null => (isText(v) ? v.trim() : null);
-const optInt = (v: unknown): number | null => (isPositiveInt(v) ? v : null);
+const isNonNegativeInt = (v: unknown): v is number =>
+  Number.isInteger(v) && (v as number) >= 0;
+const optInt = (v: unknown): number | null => (isNonNegativeInt(v) ? v : null);
 /** Hiển thị giá trị sai trong thông báo lỗi, kể cả object/mảng (không ra "[object Object]"). */
 const show = (v: unknown): string =>
   typeof v === "string" ? v : (JSON.stringify(v) ?? "undefined");
@@ -207,14 +209,15 @@ function parseQuestion(
   if (type === "speaking" && part === null) {
     problems.push(`${at}.part phải là 1, 2 hoặc 3`);
   }
-  for (const key of ["prepSec", "speakSec"] as const) {
-    if (
-      type === "speaking" &&
-      raw[key] !== undefined &&
-      raw[key] !== null &&
-      !isPositiveInt(raw[key])
-    ) {
-      problems.push(`${at}.${key} phải là số nguyên giây lớn hơn 0`);
+  /** prepSec = 0 là hợp lệ: Part 1/3 không có thời gian chuẩn bị. */
+  const secRules = [
+    ["prepSec", isNonNegativeInt, "số nguyên giây, từ 0 trở lên"],
+    ["speakSec", isPositiveInt, "số nguyên giây lớn hơn 0"],
+  ] as const;
+  for (const [key, isValid, rule] of secRules) {
+    const v = raw[key];
+    if (type === "speaking" && v !== undefined && v !== null && !isValid(v)) {
+      problems.push(`${at}.${key} phải là ${rule}`);
     }
   }
 

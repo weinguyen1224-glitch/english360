@@ -86,14 +86,24 @@ describe("parseTestFile", () => {
     expect(errorsOf(raw).join()).toContain("questions");
   });
 
-  it("speaking: prepSec/speakSec sai kiểu hoặc <= 0 => lỗi, không âm thầm bỏ qua", () => {
+  it("speaking: prepSec sai kiểu hoặc âm, speakSec <= 0 => lỗi, không âm thầm bỏ qua", () => {
     const raw = valid();
     raw.sections[0].questions = [
       { type: "speaking", prompt: "p", part: 2, prepSec: "30", speakSec: 0 } as never,
+      { type: "speaking", prompt: "p", part: 2, prepSec: -5, speakSec: 60 } as never,
     ];
-    const errors = errorsOf(raw).join("\n");
-    expect(errors).toContain("prepSec");
-    expect(errors).toContain("speakSec");
+    const errors = errorsOf(raw);
+    expect(errors.filter((e) => e.includes("prepSec"))).toHaveLength(2);
+    expect(errors.filter((e) => e.includes("speakSec"))).toHaveLength(1);
+  });
+
+  it("speaking Part 1/3: prepSec = 0 (không có thời gian chuẩn bị) hợp lệ và được giữ là 0", () => {
+    const raw = valid();
+    raw.sections[0].questions = [
+      { type: "speaking", prompt: "Where do you live?", part: 1, prepSec: 0, speakSec: 45 } as never,
+    ];
+    const q = parseTestFile(raw, "speaking-01.json").sections[0].questions[0];
+    expect(q).toMatchObject({ part: 1, prepSec: 0, speakSec: 45 });
   });
 
   it("section.title dài quá 255 ký tự => lỗi", () => {
