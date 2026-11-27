@@ -27,6 +27,9 @@
     "invalidJson": "JSON {kind} không hợp lệ: {error}",
     "sortObject": "Sort phải là JSON object"
   },
+  "assessment": {
+    "testNotFound": "Không tìm thấy đề thi {id}"
+  },
   "grammar": {
     "notFound": "Không tìm thấy cấu trúc ngữ pháp \"{slug}\""
   },
