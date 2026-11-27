@@ -73,5 +73,15 @@
     "credentialsRequired": "Bắt buộc có username và password",
     "wrongOldPassword": "Mật khẩu cũ không đúng",
     "adminExists": "Admin đã tồn tại"
+  },
+  "practice": {
+    "sessionNotFound": "Không tìm thấy phiên luyện {id}",
+    "questionNotInSession": "Câu hỏi {questionId} không thuộc phiên luyện này",
+    "alreadyAnswered": "Câu này đã được trả lời",
+    "noQuestions": "Không có câu hỏi nào cho lựa chọn này",
+    "noMistakes": "Phiên này không có câu nào sai để luyện lại",
+    "aiQuizInvalid": "AI chưa sinh được câu hỏi hợp lệ, thử lại sau",
+    "answerInOrder": "Hãy trả lời các câu theo thứ tự (còn câu trước chưa trả lời)",
+    "aiBusy": "Đang sinh câu hỏi AI cho bạn, đợi xong rồi thử lại"
   }
 }

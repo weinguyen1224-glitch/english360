@@ -8,6 +8,6 @@ import { Module } from "@nestjs/common";
   imports: [AssessmentModule],
   controllers: [StatsController],
   providers: [StatsService, StatsRepository],
-  exports: [StatsService],
+  exports: [StatsService, StatsRepository],
 })
 export class StatsModule {}

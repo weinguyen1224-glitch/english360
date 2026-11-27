@@ -73,5 +73,15 @@
     "credentialsRequired": "Username and password are required for User",
     "wrongOldPassword": "Old password is incorrect",
     "adminExists": "Admin already exists"
+  },
+  "practice": {
+    "sessionNotFound": "Practice session {id} not found",
+    "questionNotInSession": "Question {questionId} is not part of this practice session",
+    "alreadyAnswered": "This question has already been answered",
+    "noQuestions": "No questions are available for this selection",
+    "noMistakes": "This session has no wrong answers to practise again",
+    "aiQuizInvalid": "The AI could not generate valid questions; try again later",
+    "answerInOrder": "Answer the questions in order (an earlier question is still unanswered)",
+    "aiBusy": "AI questions are already being generated for you; try again when it finishes"
   }
 }

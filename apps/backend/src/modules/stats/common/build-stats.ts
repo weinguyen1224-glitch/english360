@@ -12,6 +12,8 @@ export type SkillKey = (typeof SKILL_KEY)[TestSkill];
 /** weakTags: chỉ tính tag có từ 5 câu trở lên, lấy 5 tag có độ chính xác thấp nhất. */
 export const WEAK_TAG_MIN_COUNT = 5;
 export const WEAK_TAG_LIMIT = 5;
+/** Tag chung gắn cho mọi câu của một nguồn (vd "quiz" trong quiz-bank.json), không nói lên dạng câu. */
+export const WEAK_TAG_IGNORED: readonly string[] = ["quiz"];
 /** Số bài gần nhất đưa vào history (biểu đồ band theo thời gian). */
 export const HISTORY_LIMIT = 100;
 
