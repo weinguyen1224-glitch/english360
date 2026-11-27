@@ -40,7 +40,7 @@ ${FEW_SHOT}
 
 RULES:
 - Give each criterion (TR, CC, LR, GRA) a band from 0 to 9 in steps of 0.5, with a short comment justifying it against the descriptors.
-- List the most important errors (max 15). "quote" MUST be copied verbatim from the essay (exact characters, 1-12 words), "type" is one of grammar|vocabulary|spelling|punctuation|coherence|task, "fix" is the corrected text, "explanation" says why.
+- List the most important errors (max 15). "quote" MUST be copied verbatim from the essay (exact characters, 1-12 words), "type" is one of grammar|vocabulary|spelling|punctuation|coherence|task, "fix" is the corrected text and MUST differ from "quote", "explanation" says why. Only list real mistakes; never list correct text.
 - "improvedVersion": rewrite the essay at band 8+ keeping the candidate's ideas.
 - Write every "comment" and "explanation" in ${LANG_NAME[lang]}. Quotes, fixes and improvedVersion stay in English.
 - Reply with ONE JSON object only:

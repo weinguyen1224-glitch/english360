@@ -152,11 +152,14 @@ export class AiGradingService {
       temperature: 0.2,
     });
 
+    const squash = (s: string) => s.trim().replace(/\s+/g, " ");
     const errors: WritingErrorDto[] = best.errors.flatMap((e) => {
       const pos = locateQuote(dto.essay, e.quote);
-      return pos
-        ? [{ ...e, quote: dto.essay.slice(pos.start, pos.end), ...pos }]
-        : [];
+      if (!pos) return [];
+      const quote = dto.essay.slice(pos.start, pos.end);
+      // LLM đôi khi liệt kê đoạn đúng với fix y hệt quote => không phải lỗi.
+      if (squash(e.fix) === squash(quote)) return [];
+      return [{ ...e, quote, ...pos }];
     });
 
     return {

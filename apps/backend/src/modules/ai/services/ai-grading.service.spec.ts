@@ -1,15 +1,17 @@
+import type { SpeechProvider } from "@common/infrastructure/ai/speech.provider";
 import type { Configuration } from "@config/configuration";
-import { BadRequestException } from "@nestjs/common";
+import {
+  BadRequestException,
+  ServiceUnavailableException,
+} from "@nestjs/common";
 import type { ConfigService } from "@nestjs/config";
+import { wavHeader } from "../common/wav";
 import {
   AiGradingService,
   locateQuote,
   median,
   roundBand,
 } from "./ai-grading.service";
-import type { SpeechProvider } from "@common/infrastructure/ai/speech.provider";
-import { ServiceUnavailableException } from "@nestjs/common";
-import { wavHeader } from "../common/wav";
 import { LlmService, MockLlmService } from "./llm.service";
 
 const essay = (extra = "") =>
@@ -133,6 +135,14 @@ describe("AiGradingService.gradeWriting", () => {
     for (const err of res.errors)
       expect(e.slice(err.start, err.end)).toBe(err.quote);
     expect(res.errors[0].quote).toBe("people has");
+  });
+
+  it("bỏ lỗi giả có fix trùng quote", async () => {
+    const s = sample([6, 6, 6, 6], ["people has", "very very important"]);
+    s.errors[1].fix = "very  very important";
+    const { llm } = stubLlm(s);
+    const res = await make(llm, 1).gradeWriting(dto());
+    expect(res.errors.map((x) => x.quote)).toEqual(["people has"]);
   });
 
   it("chạy được với MockLlmService + fixture writing-grade", async () => {
