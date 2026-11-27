@@ -1,13 +1,17 @@
 import { AttemptController } from "@modules/assessment/controllers/attempt.controller";
+import { QuestionController } from "@modules/assessment/controllers/question.controller";
 import { TestController } from "@modules/assessment/controllers/test.controller";
 import { AttemptAnswerEntity } from "@modules/assessment/entities/attempt-answer.entity";
 import { AttemptEntity } from "@modules/assessment/entities/attempt.entity";
+import { QuestionExplanationEntity } from "@modules/assessment/entities/question-explanation.entity";
 import { QuestionEntity } from "@modules/assessment/entities/question.entity";
 import { SectionEntity } from "@modules/assessment/entities/section.entity";
 import { TestEntity } from "@modules/assessment/entities/test.entity";
 import { AttemptRepository } from "@modules/assessment/repositories/attempt.repository";
+import { QuestionExplanationRepository } from "@modules/assessment/repositories/question-explanation.repository";
 import { TestRepository } from "@modules/assessment/repositories/test.repository";
 import { AttemptService } from "@modules/assessment/services/attempt.service";
+import { QuestionExplainService } from "@modules/assessment/services/question-explain.service";
 import { TestService } from "@modules/assessment/services/test.service";
 import { AiModule } from "@modules/ai/ai.module";
 import { Module } from "@nestjs/common";
@@ -21,11 +25,24 @@ import { TypeOrmModule } from "@nestjs/typeorm";
       QuestionEntity,
       AttemptEntity,
       AttemptAnswerEntity,
+      QuestionExplanationEntity,
     ]),
     AiModule,
   ],
-  controllers: [TestController, AttemptController],
-  providers: [TestService, TestRepository, AttemptService, AttemptRepository],
-  exports: [TestService, TestRepository, AttemptService],
+  controllers: [TestController, AttemptController, QuestionController],
+  providers: [
+    TestService,
+    TestRepository,
+    AttemptService,
+    AttemptRepository,
+    QuestionExplainService,
+    QuestionExplanationRepository,
+  ],
+  exports: [
+    TestService,
+    TestRepository,
+    AttemptService,
+    QuestionExplainService,
+  ],
 })
 export class AssessmentModule {}

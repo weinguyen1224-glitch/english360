@@ -12,7 +12,13 @@ import { TestEntity } from "@modules/assessment/entities/test.entity";
 import { Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { randomUUID } from "crypto";
-import { DataSource, type EntityManager, IsNull, Repository } from "typeorm";
+import {
+  DataSource,
+  type EntityManager,
+  In,
+  IsNull,
+  Repository,
+} from "typeorm";
 
 export interface AttemptWithTest {
   attempt: AttemptEntity;
@@ -101,6 +107,26 @@ export class AttemptRepository extends BaseRepository<AttemptEntity> {
       .andWhere("a.deadlineAt < :before", { before })
       .andWhere("t.skill IN ('reading', 'listening')")
       .getMany();
+  }
+
+  /**
+   * Quyền xem đáp án/giải thích của đề: phải đã nộp ít nhất một bài, và không đang làm lại
+   * (in_progress/grading), kẻo lời giải thích lộ đáp án giữa giờ thi.
+   */
+  async reviewAccess(
+    userId: string,
+    testId: string,
+  ): Promise<"ok" | "notSubmitted" | "attemptOpen"> {
+    const [submitted, open] = await Promise.all([
+      this.attemptRepository.exists({
+        where: { userId, testId, status: "submitted" },
+      }),
+      this.attemptRepository.exists({
+        where: { userId, testId, status: In(["in_progress", "grading"]) },
+      }),
+    ]);
+    if (!submitted) return "notSubmitted";
+    return open ? "attemptOpen" : "ok";
   }
 
   findAnswers(attemptId: string): Promise<AttemptAnswerEntity[]> {
