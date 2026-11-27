@@ -42,3 +42,18 @@ export const SPEAKING_PARTS = [1, 2, 3] as const;
 
 export const TESTS_PAGE_SIZE_DEFAULT = 20;
 export const TESTS_PAGE_SIZE_MAX = 50;
+
+/** grading: đã bấm nộp, đang chấm (giữ chỗ để không chấm 2 lần, không nhận thêm câu trả lời). */
+export const ATTEMPT_STATUSES = [
+  "in_progress",
+  "grading",
+  "submitted",
+] as const;
+export type AttemptStatus = (typeof ATTEMPT_STATUSES)[number];
+
+/** Sau deadline vẫn nhận câu trả lời thêm chừng này giây, bù độ trễ mạng của lần tự lưu cuối. */
+export const ATTEMPT_GRACE_SEC = 60;
+/** Độ dài tối đa một câu trả lời; essay dài nhất ~1000 từ. */
+export const ANSWER_MAX_LENGTH = 10000;
+export const ATTEMPTS_PAGE_SIZE_DEFAULT = 20;
+export const ATTEMPTS_PAGE_SIZE_MAX = 50;

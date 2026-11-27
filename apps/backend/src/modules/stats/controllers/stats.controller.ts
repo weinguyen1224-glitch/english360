@@ -1,23 +1,23 @@
-import { Controller } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
-import { BaseControllerFactory } from '@config/controller/base-controller';
-import { StatsEntity } from '@modules/stats/entities/stats.entity';
-import { StatsService } from '@modules/stats/services/stats.service';
-import { CreateStatsDto } from '@modules/stats/dto/create-stats.dto';
-import { UpdateStatsDto } from '@modules/stats/dto/update-stats.dto';
+import { CurrentAccount } from "@common/decorators/account.decorator";
+import { StatsMeDto } from "@modules/stats/dto/stats.dto";
+import { StatsService } from "@modules/stats/services/stats.service";
+import type { UserEntity } from "@modules/user/entities/user.entity";
+import { Controller, Get } from "@nestjs/common";
+import { ApiOperation, ApiTags } from "@nestjs/swagger";
 
-const BaseController = BaseControllerFactory<
-  StatsEntity,
-  CreateStatsDto,
-  UpdateStatsDto
->(StatsEntity, CreateStatsDto, UpdateStatsDto);
+/** Thống kê của chính người gọi (H6). Cần JWT. */
+@ApiTags("stats")
+@Controller("stats")
+export class StatsController {
+  constructor(private readonly statsService: StatsService) {}
 
-@ApiTags('stats')
-@Controller('stats')
-export class StatsController extends BaseController {
-  constructor(
-    private readonly statsService: StatsService
-  ) {
-    super(statsService);
+  @Get("me")
+  @ApiOperation({
+    summary: "Band theo kỹ năng, lịch sử band và điểm yếu của tôi",
+    description:
+      "Tính từ các bài đã nộp. Chưa làm bài nào thì bandBySkill toàn null, history và weakTags rỗng (không trả 404).",
+  })
+  getMe(@CurrentAccount() account: UserEntity): Promise<StatsMeDto> {
+    return this.statsService.getMe(account.id);
   }
 }
