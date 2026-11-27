@@ -36,7 +36,11 @@
     "speakingNeedsAudio": "Speaking answers must be uploaded as audio via /answers/:questionId/audio",
     "notSpeakingQuestion": "This question is not a speaking question",
     "essayEmpty": "No essay was written",
-    "attemptGrading": "This attempt is being graded; try again in a few seconds"
+    "attemptGrading": "This attempt is being graded; try again in a few seconds",
+    "questionNotFound": "Question {id} not found",
+    "explainObjectiveOnly": "Explanations are only available for Reading/Listening questions (mcq, fill, tfng, matching)",
+    "explainAfterSubmit": "Submit a test containing this question to see its explanation",
+    "explainDuringAttempt": "You are retaking this test; submit it to see explanations"
   },
   "grammar": {
     "notFound": "Grammar structure \"{slug}\" not found"

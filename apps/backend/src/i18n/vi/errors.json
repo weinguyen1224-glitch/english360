@@ -36,7 +36,11 @@
     "speakingNeedsAudio": "Câu speaking phải gửi file ghi âm qua /answers/:questionId/audio",
     "notSpeakingQuestion": "Câu hỏi này không phải câu speaking",
     "essayEmpty": "Chưa viết bài",
-    "attemptGrading": "Bài đang được chấm, thử lại sau vài giây"
+    "attemptGrading": "Bài đang được chấm, thử lại sau vài giây",
+    "questionNotFound": "Không tìm thấy câu hỏi {id}",
+    "explainObjectiveOnly": "Chỉ giải thích được câu Reading/Listening (mcq, fill, tfng, matching)",
+    "explainAfterSubmit": "Nộp bài xong mới xem được giải thích của câu này",
+    "explainDuringAttempt": "Bạn đang làm lại đề này; nộp bài xong mới xem được giải thích"
   },
   "grammar": {
     "notFound": "Không tìm thấy cấu trúc ngữ pháp \"{slug}\""
