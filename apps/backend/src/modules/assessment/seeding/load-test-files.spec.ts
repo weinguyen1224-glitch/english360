@@ -37,6 +37,12 @@ describe("loadTestFiles", () => {
     expect(loadTestFiles(dir).map((t) => t.slug)).toEqual(["a-01", "b-01"]);
   });
 
+  it("bỏ qua quiz-bank*.json (ngân hàng luyện quiz, không phải đề)", () => {
+    put("quiz-bank.json", { ...minimal("quiz-bank-01"), durationMin: 0 });
+    put("reading-01.json", minimal("reading-01"));
+    expect(loadTestFiles(dir).map((t) => t.slug)).toEqual(["reading-01"]);
+  });
+
   it("gom lỗi của mọi file rồi mới báo, gồm cả JSON hỏng", () => {
     put("hong.json", "{ khong phai json");
     put("sai.json", { ...minimal("sai-01"), level: "Z9" });
