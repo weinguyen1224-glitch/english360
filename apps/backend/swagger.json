@@ -2603,6 +2603,342 @@
         ]
       }
     },
+    "/attempts": {
+      "post": {
+        "description": "Tạo bài làm với hạn nộp = lúc bắt đầu + durationMin. Nếu đang có bài dở còn hạn với đề này thì trả lại bài đó (kèm các câu đã lưu) để làm tiếp.",
+        "operationId": "AttemptController_start",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAttemptDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Không có đề với testId này"
+          }
+        },
+        "summary": "Bắt đầu làm một đề",
+        "tags": [
+          "attempts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "get": {
+        "description": "Mới nhất trước, phân trang (mặc định 20, tối đa 50). Bài Reading/Listening quá hạn chưa nộp sẽ được tự nộp trước khi trả danh sách.",
+        "operationId": "AttemptController_list",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "in_progress",
+                "grading",
+                "submitted"
+              ]
+            }
+          },
+          {
+            "name": "mine",
+            "required": false,
+            "in": "query",
+            "description": "Luôn chỉ trả bài của chính người gọi; nhận `mine=true` cho khớp đặc tả.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "size",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptPageDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Lịch sử làm bài của tôi",
+        "tags": [
+          "attempts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/attempts/{id}": {
+      "get": {
+        "description": "Đang làm: các câu đã lưu, không có đáp án. Đã nộp: điểm, band, CEFR và từng câu kèm đáp án đúng.",
+        "operationId": "AttemptController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Không có bài làm này"
+          }
+        },
+        "summary": "Xem bài làm",
+        "tags": [
+          "attempts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/attempts/{id}/answers": {
+      "put": {
+        "description": "Ghi đè câu trả lời trước đó của cùng câu hỏi; value rỗng là xoá. Câu speaking phải gửi audio qua route /audio.",
+        "operationId": "AttemptController_saveAnswer",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAnswerDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedAnswerDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Bài đã nộp hoặc đã quá hạn"
+          }
+        },
+        "summary": "Lưu một câu trả lời",
+        "tags": [
+          "attempts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/attempts/{id}/answers/{questionId}/audio": {
+      "post": {
+        "description": "File WAV (mobile ghi 16 kHz mono, tối đa 2 phút). Chấm ngay bằng chấm Speaking của Duy, lưu transcript và kết quả; gửi lại thì ghi đè.",
+        "operationId": "AttemptController_saveSpeaking",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "questionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file",
+                  "mode",
+                  "explainLang"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "strict",
+                      "casual"
+                    ]
+                  },
+                  "explainLang": {
+                    "type": "string",
+                    "enum": [
+                      "vi",
+                      "en"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpeakingGradeResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Bài đã nộp hoặc đã quá hạn"
+          }
+        },
+        "summary": "Gửi bài nói cho một câu speaking",
+        "tags": [
+          "attempts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/attempts/{id}/submit": {
+      "post": {
+        "description": "Reading/Listening: so đáp án (không phân biệt hoa thường, bỏ khoảng trắng thừa), quy đổi band theo bảng IELTS rồi sang CEFR. Writing: chấm từng bài viết bằng AI, Task 2 nặng gấp đôi Task 1. Speaking: trung bình band các câu đã chấm, câu chưa ghi âm tính 0. Nộp lại bài đã nộp thì trả kết quả cũ.",
+        "operationId": "AttemptController_submit",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitAttemptDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Không có bài làm này"
+          }
+        },
+        "summary": "Nộp bài và chấm",
+        "tags": [
+          "attempts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/practice": {
       "post": {
         "description": "Tạo mới một bản ghi trong hệ thống.\n\n**Lưu ý:**\n- Field \\\"ma\\\" phải là unique\n- Các fields bắt buộc phụ thuộc vào entity cụ thể\n- \\\"id\\\", \\\"createdAt\\\", \\\"updatedAt\\\" sẽ được tự động tạo",
@@ -3610,1003 +3946,24 @@
         ]
       }
     },
-    "/stats": {
-      "post": {
-        "description": "Tạo mới một bản ghi trong hệ thống.\n\n**Lưu ý:**\n- Field \\\"ma\\\" phải là unique\n- Các fields bắt buộc phụ thuộc vào entity cụ thể\n- \\\"id\\\", \\\"createdAt\\\", \\\"updatedAt\\\" sẽ được tự động tạo",
-        "operationId": "StatsController_create",
+    "/stats/me": {
+      "get": {
+        "description": "Tính từ các bài đã nộp. Chưa làm bài nào thì bandBySkill toàn null, history và weakTags rỗng (không trả 404).",
+        "operationId": "StatsController_getMe",
         "parameters": [],
-        "requestBody": {
-          "required": true,
-          "description": "Dữ liệu tạo mới (không cần truyền id, createdAt, updatedAt)",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateStatsDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Tạo thành công",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StatsEntity"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Dữ liệu không hợp lệ - Validation error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Mã (ma) đã tồn tại",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Tạo mới",
-        "tags": [
-          "stats"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/stats/dashboard": {
-      "get": {
-        "description": "Thống kê số lượng bản ghi theo các giá trị của một field enum.\n\n**Query Parameters:**\n- \\\"select\\\": Tên field enum cần thống kê (bắt buộc)\n- \\\"filter\\\": Điều kiện lọc bổ sung (tùy chọn)\n\n**Ví dụ:**\n```\nGET /dashboard?select=trangThai&filter={\"createdAt\":{\"$gte\":\"2024-01-01\"}}\n```\n\n**Response:**\n```json\n{\n  \"field\": \"trangThai\",\n  \"counts\": {\n    \"ACTIVE\": 100,\n    \"INACTIVE\": 30,\n    \"PENDING\": 20\n  },\n  \"total\": 150\n}\n```",
-        "operationId": "StatsController_dashboard",
-        "parameters": [
-          {
-            "name": "filter",
-            "required": false,
-            "in": "query",
-            "description": "EX:{\"ten\": {\"$like\": \"Nguyen\",\"trangThai\": \"ACTIVE\"}}",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "select",
-            "required": false,
-            "in": "query",
-            "description": "EX:[\"id\", \"ten\"]",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Thống kê thành công",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DashboardResponseDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Thiếu field select hoặc field không phải enum",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Thống kê theo enum",
-        "tags": [
-          "stats"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/stats/page": {
-      "get": {
-        "description": "Lấy danh sách bản ghi với phân trang và các tùy chọn lọc.\n\n\n**Filter Operators:**\n- \\\"$eq\\\": Bằng\n- \\\"$ne\\\": Không bằng\n- \\\"$in\\\": Trong danh sách\n- \\\"$nin\\\": Không trong danh sách\n- \\\"$gt\\\", \\\"$gte\\\": Lớn hơn (hoặc bằng)\n- \\\"$lt\\\", \\\"$lte\\\": Nhỏ hơn (hoặc bằng)\n- \\\"$like\\\": Tìm kiếm like (case-insensitive)\n- \\\"$regex\\\": Regex pattern\n- \\\"$exists\\\": Kiểm tra tồn tại field\n- \\\"$isNull\\\", \\\"$isNotNull\\\": Kiểm tra null\n\n**Ví dụ:**\n```\nGET /page?page=1&size=20&filter={\"ten\":{\"$like\":\"Nguyen\"},\"trangThai\":\"ACTIVE\"}&sort={\"createdAt\":-1}&populate=[\"donVi\"]\n```\n\n**Response:**\n```json\n{\n  \"items\": [...],\n  \"total\": 100,\n  \"page\": 1,\n  \"size\": 20,\n  \"totalPages\": 5\n}\n```",
-        "operationId": "StatsController_getPage",
-        "parameters": [
-          {
-            "name": "filter",
-            "required": false,
-            "in": "query",
-            "description": "EX:{\"ten\": {\"$like\": \"Nguyen\",\"trangThai\": \"ACTIVE\"}}",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "select",
-            "required": false,
-            "in": "query",
-            "description": "EX:[\"id\", \"ten\"]",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "populate",
-            "required": false,
-            "in": "query",
-            "description": "EX:[\"donVi\", \"nguoiTao\"]",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "page",
-            "required": false,
-            "in": "query",
-            "description": "EX:1",
-            "schema": {
-              "minimum": 1,
-              "default": 1,
-              "type": "number"
-            }
-          },
-          {
-            "name": "size",
-            "required": false,
-            "in": "query",
-            "description": "EX:20",
-            "schema": {
-              "minimum": 1,
-              "maximum": 100,
-              "default": 20,
-              "type": "number"
-            }
-          },
-          {
-            "name": "sort",
-            "required": false,
-            "in": "query",
-            "description": "EX:{\"createdAt\": -1}",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ResponseDataDto",
-                  "properties": {
-                    "data": {
-                      "$ref": "#/components/schemas/PageableDto",
-                      "properties": {
-                        "items": {
-                          "type": "array",
-                          "items": {
-                            "$ref": "#/components/schemas/StatsEntity"
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Query parameters không hợp lệ",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
+                  "$ref": "#/components/schemas/StatsMeDto"
                 }
               }
             }
           }
         },
-        "summary": "Lấy danh sách có phân trang",
-        "tags": [
-          "stats"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/stats/all": {
-      "get": {
-        "description": "Lấy toàn bộ danh sách bản ghi không phân trang.\n\n**Query Parameters:**\n\n| Param | Type | Default | Mô tả |\n|-------|------|---------|-------|\n| limit | number | - | Giới hạn số lượng |\n| offset | number | 0 | Bỏ qua số lượng đầu tiên |\n| filter | string | - | Bộ lọc JSON |\n| sort | string | - | Sắp xếp JSON |\n| select | string | - | Chọn fields |\n| populate | string | - | Load relations |\n\n**Ví dụ:**\n```\nGET /all?limit=100&offset=0&filter={\"trangThai\":\"ACTIVE\"}&select=[\"id\",\"ten\",\"email\"]\n```\n\n**Cảnh báo:** Không nên dùng endpoint này với bảng có số lượng lớn (>1000 records). Hãy dùng /page thay thế.",
-        "operationId": "StatsController_getMany",
-        "parameters": [
-          {
-            "name": "filter",
-            "required": false,
-            "in": "query",
-            "description": "EX:{\"ten\": {\"$like\": \"Nguyen\",\"trangThai\": \"ACTIVE\"}}",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "select",
-            "required": false,
-            "in": "query",
-            "description": "EX:[\"id\", \"ten\"]",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "populate",
-            "required": false,
-            "in": "query",
-            "description": "EX:[\"donVi\", \"nguoiTao\"]",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "sort",
-            "required": false,
-            "in": "query",
-            "description": "EX:{\"createdAt\": -1}",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "limit",
-            "required": false,
-            "in": "query",
-            "description": "EX:100",
-            "schema": {
-              "minimum": 1,
-              "maximum": 100,
-              "type": "number"
-            }
-          },
-          {
-            "name": "offset",
-            "required": false,
-            "in": "query",
-            "description": "EX:0",
-            "schema": {
-              "minimum": 0,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/ResponseDataDto"
-                    },
-                    {
-                      "properties": {
-                        "data": {
-                          "type": "array",
-                          "items": {
-                            "$ref": "#/components/schemas/StatsEntity"
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Query parameters không hợp lệ",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Lấy tất cả (không phân trang)",
-        "tags": [
-          "stats"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/stats/count": {
-      "get": {
-        "description": "Đếm tổng số bản ghi theo điều kiện lọc.\n\n**Query Parameters:**\n- \\\"filter\\\": Bộ lọc JSON (tùy chọn)\n\n**Ví dụ:**\n```\nGET /count?filter={\"trangThai\":\"ACTIVE\",\"createdAt\":{\"$gte\":\"2024-01-01\"}}\n```\n\n**Response:**\n```json\n{\n  \"count\": 150\n}\n```",
-        "operationId": "StatsController_count",
-        "parameters": [
-          {
-            "name": "filter",
-            "required": false,
-            "in": "query",
-            "description": "EX:{\"ten\": {\"$like\": \"Nguyen\",\"trangThai\": \"ACTIVE\"}}",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Đếm thành công",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CountResponseDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Filter không hợp lệ",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Đếm số lượng",
-        "tags": [
-          "stats"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/stats/one": {
-      "get": {
-        "description": "Lấy một bản ghi duy nhất theo điều kiện lọc.\n\n**Tự động populate:** Endpoint này tự động load tất cả relations (one-to-many và many-to-one).\n\n**Query Parameters:**\n- \\\"filter\\\": Bộ lọc JSON (bắt buộc)\n- \\\"select\\\": Chọn fields (tùy chọn)\n- \\\"populate\\\": Load relations (tùy chọn, mặc định auto-populate)\n\n**Ví dụ:**\n```\nGET /one?filter={\"email\":\"test@example.com\"}\nGET /one?filter={\"ma\":\"USER001\"}&select=[\"id\",\"ten\",\"email\"]\n```\n\n**Lưu ý:** Nếu không tìm thấy bản ghi, sẽ trả về null.",
-        "operationId": "StatsController_getOne",
-        "parameters": [
-          {
-            "name": "filter",
-            "required": false,
-            "in": "query",
-            "description": "EX:{\"ten\": {\"$like\": \"Nguyen\",\"trangThai\": \"ACTIVE\"}}",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "select",
-            "required": false,
-            "in": "query",
-            "description": "EX:[\"id\", \"ten\"]",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "populate",
-            "required": false,
-            "in": "query",
-            "description": "EX:[\"donVi\", \"nguoiTao\"]",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ResponseDataDto",
-                  "properties": {
-                    "data": {
-                      "$ref": "#/components/schemas/StatsEntity"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Filter không hợp lệ",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Lấy 1 bản ghi",
-        "tags": [
-          "stats"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/stats/exists": {
-      "get": {
-        "description": "Kiểm tra xem có bản ghi nào thỏa mãn điều kiện không.\n\n**Query Parameters:**\n- \\\"filter\\\": Bộ lọc JSON (bắt buộc)\n\n**Ví dụ:**\n```\nGET /exists?filter={\"ma\":\"USER001\"}\nGET /exists?filter={\"email\":\"test@example.com\",\"trangThai\":\"ACTIVE\"}\n```\n\n**Response:**\n```json\n{\n  \"exists\": true\n}\n```",
-        "operationId": "StatsController_exists",
-        "parameters": [
-          {
-            "name": "filter",
-            "required": false,
-            "in": "query",
-            "description": "EX:{\"ten\": {\"$like\": \"Nguyen\",\"trangThai\": \"ACTIVE\"}}",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Kiểm tra thành công",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ExistsResponseDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Filter không hợp lệ",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Kiểm tra tồn tại",
-        "tags": [
-          "stats"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/stats/id/{id}": {
-      "get": {
-        "description": "Lấy bản ghi theo ID (UUID).\n\n**Path Parameters:**\n- \\\"id\\\": ID của entity (UUID format)\n\n**Ví dụ:**\n```\nGET /id/550e8400-e29b-41d4-a716-446655440000\n```\n\n**Lưu ý:** Tự động populate tất cả relations.",
-        "operationId": "StatsController_findOne",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "ID của entity (UUID)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "filter",
-            "required": false,
-            "in": "query",
-            "description": "EX:{\"ten\": {\"$like\": \"Nguyen\",\"trangThai\": \"ACTIVE\"}}",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "select",
-            "required": false,
-            "in": "query",
-            "description": "EX:[\"id\", \"ten\"]",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "populate",
-            "required": false,
-            "in": "query",
-            "description": "EX:[\"donVi\", \"nguoiTao\"]",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ResponseDataDto",
-                  "properties": {
-                    "data": {
-                      "$ref": "#/components/schemas/StatsEntity"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Không tìm thấy bản ghi với ID này",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Lấy theo ID",
-        "tags": [
-          "stats"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/stats/ma/{ma}": {
-      "get": {
-        "description": "Lấy bản ghi theo mã định danh (field \\\"ma\\\").\n\n**Path Parameters:**\n- \\\"ma\\\": Mã định danh của entity\n\n**Ví dụ:**\n```\nGET /ma/USER001\nGET /ma/DV001\n```\n\n**Lưu ý:**\n- Field \\\"ma\\\" là unique trong mỗi entity\n- Tự động populate tất cả relations",
-        "operationId": "StatsController_findByMa",
-        "parameters": [
-          {
-            "name": "ma",
-            "required": true,
-            "in": "path",
-            "description": "Mã định danh của entity",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "filter",
-            "required": false,
-            "in": "query",
-            "description": "EX:{\"ten\": {\"$like\": \"Nguyen\",\"trangThai\": \"ACTIVE\"}}",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "select",
-            "required": false,
-            "in": "query",
-            "description": "EX:[\"id\", \"ten\"]",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "populate",
-            "required": false,
-            "in": "query",
-            "description": "EX:[\"donVi\", \"nguoiTao\"]",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ResponseDataDto",
-                  "properties": {
-                    "data": {
-                      "$ref": "#/components/schemas/StatsEntity"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Không tìm thấy bản ghi với mã này",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Lấy theo mã",
-        "tags": [
-          "stats"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/stats/update-many": {
-      "put": {
-        "description": "Cập nhật nhiều bản ghi cùng lúc theo điều kiện lọc.\n\n**Query Parameters:**\n- \\\"filter\\\": Bộ lọc JSON để chọn bản ghi cần cập nhật (bắt buộc)\n\n**Request Body:**\n- Dữ liệu cập nhật (không được cập nhật \\\"id\\\", \\\"ma\\\", \\\"createdAt\\\")\n\n**Ví dụ:**\n```\nPUT /update-many?filter={\"trangThai\":\"PENDING\"}\nBody: {\n  \"trangThai\": \"ACTIVE\",\n  \"ghiChu\": \"Đã xử lý\"\n}\n```\n\n**Response:**\n```json\n{\n  \"affected\": 15,\n  \"raw\": null\n}\n```\n\n**Cảnh báo:** Hành động này không thể hoàn tác. Hãy chắc chắn về điều kiện filter.",
-        "operationId": "StatsController_updateMany",
-        "parameters": [
-          {
-            "name": "filter",
-            "required": false,
-            "in": "query",
-            "description": "EX:{\"ten\": {\"$like\": \"Nguyen\",\"trangThai\": \"ACTIVE\"}}",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "description": "Dữ liệu cần cập nhật (không bao gồm id, ma, createdAt)",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateStatsDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Cập nhật thành công",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AffectedResponseDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Dữ liệu không hợp lệ",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Cập nhật nhiều records",
-        "tags": [
-          "stats"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/stats/{id}": {
-      "put": {
-        "description": "Cập nhật một bản ghi theo ID.\n\n**Path Parameters:**\n- \\\"id\\\": ID của entity cần cập nhật\n\n**Request Body:**\n- Dữ liệu cập nhật (không được cập nhật \\\"id\\\", \\\"ma\\\", \\\"createdAt\\\")\n\n**Ví dụ:**\n```\nPUT /550e8400-e29b-41d4-a716-446655440000\nBody: {\n  \"ten\": \"Nguyễn Văn A\",\n  \"trangThai\": \"ACTIVE\"\n}\n```\n\n**Lưu ý:**\n- Field \\\"updatedAt\\\" sẽ tự động cập nhật\n- Không thể cập nhật \\\"id\\\", \\\"ma\\\", \\\"createdAt\\\"",
-        "operationId": "StatsController_update",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "ID của entity cần cập nhật",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "description": "Dữ liệu cần cập nhật",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateStatsDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ResponseDataDto",
-                  "properties": {
-                    "data": {
-                      "$ref": "#/components/schemas/StatsEntity"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Dữ liệu không hợp lệ",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Không tìm thấy bản ghi với ID này",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Cập nhật theo ID",
-        "tags": [
-          "stats"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
-      "delete": {
-        "description": "Xóa một bản ghi theo ID.\n\n**Path Parameters:**\n- \\\"id\\\": ID của entity cần xóa\n\n**Ví dụ:**\n```\nDELETE /550e8400-e29b-41d4-a716-446655440000\n```\n\n**Cảnh báo:**\n- Hành động này KHÔNG THỂ HOÀN TÁC\n- Dữ liệu sẽ bị xóa vĩnh viễn\n- Nên dùng /soft-delete thay thế",
-        "operationId": "StatsController_remove",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "ID của entity cần xóa",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Xóa thành công",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AffectedResponseDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Không tìm thấy bản ghi với ID này",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Xóa theo ID",
-        "tags": [
-          "stats"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/stats/delete-many": {
-      "delete": {
-        "description": "Xóa nhiều bản ghi cùng lúc theo điều kiện lọc.\n\n**Query Parameters:**\n- \\\"filter\\\": Bộ lọc JSON để chọn bản ghi cần xóa (bắt buộc)\n\n**Ví dụ:**\n```\nDELETE /delete-many?filter={\"trangThai\":\"DELETED\",\"createdAt\":{\"$lt\":\"2023-01-01\"}}\n```\n\n**Response:**\n```json\n{\n  \"affected\": 50,\n  \"raw\": null\n}\n```\n\n**Cảnh báo:**\n- Hành động này KHÔNG THỂ HOÀN TÁC\n- Dữ liệu sẽ bị xóa vĩnh viễn khỏi database\n- Hãy chắc chắn về điều kiện filter trước khi thực hiện\n- Nên dùng /soft-delete thay thế để có thể khôi phục sau này",
-        "operationId": "StatsController_removeMany",
-        "parameters": [
-          {
-            "name": "filter",
-            "required": false,
-            "in": "query",
-            "description": "EX:{\"ten\": {\"$like\": \"Nguyen\",\"trangThai\": \"ACTIVE\"}}",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Xóa thành công",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AffectedResponseDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Filter không hợp lệ",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Xóa nhiều records",
-        "tags": [
-          "stats"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/stats/soft-delete/{id}": {
-      "post": {
-        "description": "Xóa mềm một bản ghi theo ID.\n\n**Soft delete** là cơ chế đánh dấu bản ghi đã xóa bằng cách set \"deletedAt\" thay vì xóa vĩnh viễn.\n\n**Path Parameters:**\n- `id`: ID của entity cần xóa mềm\n\n**Ví dụ:**\n```\nPOST /soft-delete/550e8400-e29b-41d4-a716-446655440000\n```\n\n**Response:**\n```json\n{\n  \"affected\": 1,\n  \"raw\": null\n}\n```\n\n**Lưu ý:**\n- Bản ghi đã soft delete sẽ không xuất hiện trong các query thông thường\n- Có thể khôi phục bằng endpoint /restore/:id\n- Field \"deletedAt\" sẽ được set thành thời điểm hiện tại",
-        "operationId": "StatsController_softDelete",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "ID của entity cần xóa mềm",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Xóa mềm thành công",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AffectedResponseDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Dữ liệu không hợp lệ",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Không tìm thấy bản ghi với ID này",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Soft delete (xóa mềm)",
-        "tags": [
-          "stats"
-        ],
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      }
-    },
-    "/stats/restore/{id}": {
-      "post": {
-        "description": "Khôi phục một bản ghi đã bị soft delete theo ID.\n\n**Path Parameters:**\n- `id`: ID của entity cần khôi phục\n\n**Ví dụ:**\n```\nPOST /restore/550e8400-e29b-41d4-a716-446655440000\n```\n\n**Response:**\n```json\n{\n  \"affected\": 1,\n  \"raw\": null\n}\n```\n\n**Lưu ý:**\n- Chỉ khôi phục được bản ghi đã bị soft delete (deletedAt != null)\n- Field \"deletedAt\" sẽ được set thành null\n- Bản ghi sẽ xuất hiện lại trong các query thông thường",
-        "operationId": "StatsController_restore",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "ID của entity cần khôi phục",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Khôi phục thành công",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AffectedResponseDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Dữ liệu không hợp lệ",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Không tìm thấy bản ghi với ID này",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Khôi phục entity đã soft delete",
+        "summary": "Band theo kỹ năng, lịch sử band và điểm yếu của tôi",
         "tags": [
           "stats"
         ],
@@ -9129,6 +8486,301 @@
           "sections"
         ]
       },
+      "CreateAttemptDto": {
+        "type": "object",
+        "properties": {
+          "testId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "testId"
+        ]
+      },
+      "AttemptItemDto": {
+        "type": "object",
+        "properties": {
+          "grading": {
+            "type": "object",
+            "additionalProperties": true,
+            "nullable": true,
+            "description": "Kết quả chấm AI (essay: WritingGradeResponse, speaking: SpeakingGradeResponse) hoặc { error }."
+          },
+          "questionId": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string",
+            "nullable": true,
+            "description": "Câu trả lời đã lưu; null nếu bỏ trống. Speaking: transcript."
+          },
+          "correct": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "Chỉ có sau khi nộp, với câu khách quan đã có đáp án; còn lại null."
+          },
+          "answer": {
+            "nullable": true,
+            "description": "Đáp án đúng, chỉ trả sau khi nộp. null nếu câu chưa có đáp án hoặc bài chưa nộp.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "questionId",
+          "value",
+          "correct",
+          "answer"
+        ]
+      },
+      "AttemptDto": {
+        "type": "object",
+        "properties": {
+          "skill": {
+            "enum": [
+              "reading",
+              "listening",
+              "writing",
+              "speaking"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "in_progress",
+              "grading",
+              "submitted"
+            ],
+            "type": "string"
+          },
+          "cefr": {
+            "nullable": true,
+            "enum": [
+              "A1",
+              "A2",
+              "B1",
+              "B2",
+              "C1",
+              "C2"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "testId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "startedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deadlineAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Hạn nộp. Quá hạn thì không lưu thêm câu trả lời; bài Reading/Listening tự nộp."
+          },
+          "submittedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "raw": {
+            "type": "number",
+            "nullable": true,
+            "description": "Số câu đúng (Reading/Listening)."
+          },
+          "total": {
+            "type": "number",
+            "nullable": true,
+            "description": "Số câu được chấm (Reading/Listening), không tính câu chưa có đáp án."
+          },
+          "band": {
+            "type": "number",
+            "nullable": true
+          },
+          "items": {
+            "description": "Theo thứ tự section rồi câu hỏi trong đề.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttemptItemDto"
+            }
+          }
+        },
+        "required": [
+          "skill",
+          "status",
+          "id",
+          "testId",
+          "title",
+          "startedAt",
+          "deadlineAt",
+          "submittedAt",
+          "raw",
+          "total",
+          "band",
+          "items"
+        ]
+      },
+      "AttemptSummaryDto": {
+        "type": "object",
+        "properties": {
+          "skill": {
+            "enum": [
+              "reading",
+              "listening",
+              "writing",
+              "speaking"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "in_progress",
+              "grading",
+              "submitted"
+            ],
+            "type": "string"
+          },
+          "cefr": {
+            "nullable": true,
+            "enum": [
+              "A1",
+              "A2",
+              "B1",
+              "B2",
+              "C1",
+              "C2"
+            ],
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "testId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "startedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "submittedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "raw": {
+            "type": "number",
+            "nullable": true
+          },
+          "total": {
+            "type": "number",
+            "nullable": true
+          },
+          "band": {
+            "type": "number",
+            "nullable": true
+          }
+        },
+        "required": [
+          "skill",
+          "status",
+          "id",
+          "testId",
+          "title",
+          "startedAt",
+          "submittedAt",
+          "raw",
+          "total",
+          "band"
+        ]
+      },
+      "AttemptPageDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttemptSummaryDto"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "size": {
+            "type": "number"
+          },
+          "totalPages": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "page",
+          "size",
+          "totalPages"
+        ]
+      },
+      "SaveAnswerDto": {
+        "type": "object",
+        "properties": {
+          "questionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "value": {
+            "type": "string",
+            "description": "Đáp án (mcq/matching: đúng chuỗi option; tfng: TRUE/FALSE/NOT GIVEN...; essay: cả bài viết). Chuỗi rỗng = xoá câu trả lời.",
+            "maxLength": 10000
+          }
+        },
+        "required": [
+          "questionId",
+          "value"
+        ]
+      },
+      "SavedAnswerDto": {
+        "type": "object",
+        "properties": {
+          "questionId": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "questionId",
+          "value"
+        ]
+      },
+      "SubmitAttemptDto": {
+        "type": "object",
+        "properties": {
+          "explainLang": {
+            "description": "Ngôn ngữ nhận xét khi chấm Writing, mặc định \"vi\".",
+            "enum": [
+              "vi",
+              "en"
+            ],
+            "type": "string"
+          }
+        }
+      },
       "PracticeEntity": {
         "type": "object",
         "properties": {
@@ -9177,53 +8829,111 @@
         "type": "object",
         "properties": {}
       },
-      "StatsEntity": {
+      "BandBySkillDto": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string",
-            "description": "ID",
-            "example": 1
-          },
-          "ma": {
-            "type": "string",
-            "description": "Mã định danh",
-            "example": "MA001"
-          },
-          "stt": {
+          "R": {
             "type": "number",
-            "description": "STT",
-            "example": 1
+            "nullable": true,
+            "example": 6.5
           },
-          "createdAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Ngày tạo"
+          "L": {
+            "type": "number",
+            "nullable": true,
+            "example": 7
           },
-          "updatedAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "Ngày cập nhật"
+          "W": {
+            "type": "number",
+            "nullable": true,
+            "example": null
           },
-          "deletedAt": {
-            "format": "date-time",
-            "type": "string",
-            "description": "ngày xoá"
+          "S": {
+            "type": "number",
+            "nullable": true,
+            "example": null
           }
         },
         "required": [
-          "id",
-          "ma",
-          "stt"
+          "R",
+          "L",
+          "W",
+          "S"
         ]
       },
-      "CreateStatsDto": {
+      "BandHistoryItemDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "skill": {
+            "enum": [
+              "R",
+              "L",
+              "W",
+              "S"
+            ],
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "description": "Thời điểm nộp bài (ISO 8601)."
+          },
+          "band": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "skill",
+          "date",
+          "band"
+        ]
       },
-      "UpdateStatsDto": {
+      "WeakTagDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "tag": {
+            "type": "string",
+            "description": "Tag trong Question.tags, vd \"main-idea\"."
+          },
+          "accuracy": {
+            "type": "number",
+            "description": "Tỉ lệ đúng 0–1, làm tròn 2 chữ số."
+          },
+          "count": {
+            "type": "number",
+            "description": "Số câu thuộc tag đã làm (>= 5)."
+          }
+        },
+        "required": [
+          "tag",
+          "accuracy",
+          "count"
+        ]
+      },
+      "StatsMeDto": {
+        "type": "object",
+        "properties": {
+          "bandBySkill": {
+            "$ref": "#/components/schemas/BandBySkillDto"
+          },
+          "history": {
+            "description": "Tối đa 100 bài gần nhất, theo thời gian tăng dần.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BandHistoryItemDto"
+            }
+          },
+          "weakTags": {
+            "description": "Tối đa 5 tag có độ chính xác thấp nhất, chỉ tính tag có từ 5 câu trở lên.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WeakTagDto"
+            }
+          }
+        },
+        "required": [
+          "bandBySkill",
+          "history",
+          "weakTags"
+        ]
       },
       "VocabEntity": {
         "type": "object",
