@@ -1,0 +1,52 @@
+{
+  "slug": "reading-02",
+  "title": "The Psychology of Habit Formation",
+  "skill": "reading",
+  "level": "B2",
+  "durationMin": 60,
+  "sections": [
+    {
+      "title": "Passage 1: Loops That Shape Daily Life",
+      "passage": "Roughly forty percent of our daily actions are not conscious decisions but automatic habits. Behavioral researchers describe a habit as a three-part neurological loop: a cue that triggers the brain, a routine that performs the behavior, and a reward that reinforces the cycle. Because the basal ganglia—a deep brain structure—stores these automated sequences, the prefrontal cortex is freed to focus on novel problems. Changing an unwanted habit rarely succeeds through willpower alone; instead, psychologists recommend keeping the same cue and reward while substituting a healthier routine. Furthermore, studies tracking participants learning simple daily behaviors, such as drinking a glass of water after breakfast, found that forming a new habit took an average of 66 days, though complex routines required considerably longer.",
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "According to the passage, which brain region stores automated habit sequences?",
+          "options": [
+            "The prefrontal cortex",
+            "The basal ganglia",
+            "The visual cortex",
+            "The hippocampus"
+          ],
+          "answer": "The basal ganglia",
+          "tags": ["detail", "psychology"]
+        },
+        {
+          "type": "tfng",
+          "prompt": "Every new habit takes exactly 21 days to become automatic.",
+          "answer": "FALSE",
+          "tags": ["tfng", "psychology"]
+        },
+        {
+          "type": "tfng",
+          "prompt": "Willpower is the most reliable method for breaking bad habits.",
+          "answer": "FALSE",
+          "tags": ["tfng", "psychology"]
+        },
+        {
+          "type": "tfng",
+          "prompt": "Men form habits faster than women according to the study.",
+          "answer": "NOT GIVEN",
+          "tags": ["tfng", "research"]
+        },
+        {
+          "type": "fill",
+          "prompt": "A habit loop consists of a cue, a ___, and a reward.",
+          "answer": ["routine"],
+          "tags": ["fill-blank", "psychology"]
+        }
+      ]
+    }
+  ]
+}

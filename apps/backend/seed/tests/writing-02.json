@@ -1,0 +1,28 @@
+{
+  "slug": "writing-02",
+  "title": "Energy Consumption & Environmental Policy",
+  "skill": "writing",
+  "level": "B2",
+  "durationMin": 60,
+  "sections": [
+    {
+      "title": "Writing Task 1 & Task 2",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "essay",
+          "taskType": "task1",
+          "prompt": "The line graph illustrates electricity generation from coal, natural gas, solar, and wind sources in a European country between 2005 and 2025. Summarize the main trends and compare the sources.",
+          "tags": ["writing-task1", "energy", "line-graph"]
+        },
+        {
+          "type": "essay",
+          "taskType": "task2",
+          "prompt": "Some people believe that governments should impose heavy taxes on fossil fuels to reduce carbon emissions, while others argue that subsidies for clean technology are more effective. Discuss both views and give your opinion.",
+          "tags": ["writing-task2", "environment", "discussion"]
+        }
+      ]
+    }
+  ]
+}

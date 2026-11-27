@@ -1,0 +1,40 @@
+{
+  "slug": "speaking-06",
+  "title": "Environment, Eco-Friendly Habit & Sustainability",
+  "skill": "speaking",
+  "level": "C1",
+  "durationMin": 14,
+  "sections": [
+    {
+      "title": "Part 1, Part 2 & Part 3",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 1,
+          "prepSec": 0,
+          "speakSec": 45,
+          "prompt": "What do you do in your daily life to save energy or reduce plastic waste?",
+          "tags": ["speaking-part1", "environment"]
+        },
+        {
+          "type": "speaking",
+          "part": 2,
+          "prepSec": 60,
+          "speakSec": 120,
+          "prompt": "Describe an environmental problem in your city or country. You should say: what the problem is, what causes it, how it affects local residents, and explain what can be done to solve it.",
+          "tags": ["speaking-part2", "environment"]
+        },
+        {
+          "type": "speaking",
+          "part": 3,
+          "prepSec": 0,
+          "speakSec": 60,
+          "prompt": "Who bears greater responsibility for protecting the environment: individual citizens or large corporations and governments?",
+          "tags": ["speaking-part3", "sustainability"]
+        }
+      ]
+    }
+  ]
+}

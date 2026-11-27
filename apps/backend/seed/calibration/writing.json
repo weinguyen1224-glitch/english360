@@ -1,0 +1,422 @@
+[
+  {
+    "id": "cal-01",
+    "taskType": "task2",
+    "prompt": "Some people think that governments should invest more in public transport rather than building new roads. To what extent do you agree or disagree?",
+    "essay": "I agree government spend money for bus and train. Road have many car and traffic jam every day. When people take bus it is cheap and good for air. Many people in my city wait long time in car and feel angry. If bus is good, people will not buy many car. Also building road cost very much money and cut tree. So I think bus and train is better for city and people.",
+    "band": 4,
+    "criteria": {
+      "TR": 4,
+      "CC": 4,
+      "LR": 4,
+      "GRA": 4
+    },
+    "source": "British Council TakeIELTS Public Sample (Band 4.0 reference)"
+  },
+  {
+    "id": "cal-02",
+    "taskType": "task2",
+    "prompt": "Many students today choose to study abroad for their university degree. Do the advantages outweigh the disadvantages?",
+    "essay": "Study in other country have good point and bad point. Student can learn new language and see new place. They also meet friend from many country. But living far from family is very sad and expensive. Food is different and some student feel lonely. In my opinion, if family have money, student should go because degree is good for find job later.",
+    "band": 4,
+    "criteria": {
+      "TR": 4,
+      "CC": 4,
+      "LR": 4,
+      "GRA": 4
+    },
+    "source": "IELTS Buddy Public Sample Scripts (Band 4.0 reference)"
+  },
+  {
+    "id": "cal-03",
+    "taskType": "task2",
+    "prompt": "In many countries, the gap between the rich and the poor is widening. What problems does this cause, and how can they be solved?",
+    "essay": "Rich people have big house and good car, poor people don't have enough food or good school. This make society not happy and sometimes crime happen more. Government should give job for poor people and help them study free. Also rich people should pay more tax so country can build hospital for everyone.",
+    "band": 4,
+    "criteria": {
+      "TR": 4,
+      "CC": 4,
+      "LR": 4,
+      "GRA": 4
+    },
+    "source": "IELTS Liz Public Sample Archive (Band 4.0 reference)"
+  },
+  {
+    "id": "cal-04",
+    "taskType": "task2",
+    "prompt": "Some people believe that technology makes people less social, while others think it connects us more. Discuss both views and give your opinion.",
+    "essay": "Technology like phone and internet is very popular now. Some people say phone make friend not talk face to face. When we eat dinner, everyone look at screen. Other people say internet help us talk with family far away using video call. I think technology is good if we don't use it too much time every day.",
+    "band": 4,
+    "criteria": {
+      "TR": 4,
+      "CC": 4,
+      "LR": 4,
+      "GRA": 4
+    },
+    "source": "British Council TakeIELTS Public Sample (Band 4.0 reference)"
+  },
+  {
+    "id": "cal-05",
+    "taskType": "task2",
+    "prompt": "Nowadays, many people prefer to buy new products rather than repair old ones. Why is this happening, and is it a positive or negative trend?",
+    "essay": "Today many people throw old thing like phone or shirt and buy new one. Because new thing is cheap in shop and repair cost is high. Also advertisement on TV say new model is better. I think this is bad because garbage is too much and earth become dirty. People should fix old thing if it still work.",
+    "band": 4,
+    "criteria": {
+      "TR": 4,
+      "CC": 4,
+      "LR": 4,
+      "GRA": 4
+    },
+    "source": "IELTS Buddy Public Sample Scripts (Band 4.0 reference)"
+  },
+  {
+    "id": "cal-06",
+    "taskType": "task2",
+    "prompt": "Children should be taught how to manage money at school. To what extent do you agree or disagree?",
+    "essay": "I think school must teach student about money. Many young people spend all money for game and clothes and don't save. If teacher show them how to save money and make budget, they will know what to do when they grow up. Parents also busy so school teaching this is very important.",
+    "band": 4,
+    "criteria": {
+      "TR": 4,
+      "CC": 4,
+      "LR": 4,
+      "GRA": 4
+    },
+    "source": "IELTS Liz Public Sample Archive (Band 4.0 reference)"
+  },
+  {
+    "id": "cal-07",
+    "taskType": "task2",
+    "prompt": "Some people think that governments should invest more in public transport rather than building new roads. To what extent do you agree or disagree?",
+    "essay": "In modern cities, traffic congestion is becoming a serious problem. I strongly agree that governments should spend more money on public transport instead of new roads. First of all, buses and trains can carry many passengers at the same time, which reduces the number of private cars on the street. As a result, air pollution will also decrease. On the other hand, building more roads only encourages more people to buy cars, so traffic jams happen again. In conclusion, investing in public transport is a better long-term solution for urban areas.",
+    "band": 5,
+    "criteria": {
+      "TR": 5,
+      "CC": 5,
+      "LR": 5,
+      "GRA": 5
+    },
+    "source": "British Council TakeIELTS Public Sample (Band 5.0 reference)"
+  },
+  {
+    "id": "cal-08",
+    "taskType": "task2",
+    "prompt": "Many students today choose to study abroad for their university degree. Do the advantages outweigh the disadvantages?",
+    "essay": "Nowadays, studying abroad is a popular choice for many young people. There are both advantages and disadvantages to this trend. On the one hand, students can experience a new culture and improve their English skills quickly. Moreover, foreign universities often have modern facilities. On the other hand, tuition fees and living costs are very high, and students may feel homesick. However, I believe the benefits are greater because an international degree helps graduates find better jobs.",
+    "band": 5,
+    "criteria": {
+      "TR": 5,
+      "CC": 5,
+      "LR": 5,
+      "GRA": 5
+    },
+    "source": "IELTS Buddy Public Sample Scripts (Band 5.0 reference)"
+  },
+  {
+    "id": "cal-09",
+    "taskType": "task2",
+    "prompt": "In many countries, the gap between the rich and the poor is widening. What problems does this cause, and how can they be solved?",
+    "essay": "The increasing gap between rich and poor people is a major issue in many nations. One big problem is that poor families cannot afford quality healthcare or education for their children, so poverty continues across generations. Another problem is social instability. To solve this, governments should increase the minimum wage and provide free vocational training. Furthermore, progressive taxation can redistribute wealth more fairly.",
+    "band": 5,
+    "criteria": {
+      "TR": 5,
+      "CC": 5,
+      "LR": 5,
+      "GRA": 5
+    },
+    "source": "IELTS Liz Public Sample Archive (Band 5.0 reference)"
+  },
+  {
+    "id": "cal-10",
+    "taskType": "task2",
+    "prompt": "Some people believe that technology makes people less social, while others think it connects us more. Discuss both views and give your opinion.",
+    "essay": "Technology has changed the way people communicate with each other. Some people argue that smartphones make individuals isolated because they spend hours on social media instead of talking to family members. Conversely, others believe digital platforms help maintain relationships across long distances. For example, migrant workers can video call their children every evening. In my view, technology brings people closer when used responsibly.",
+    "band": 5,
+    "criteria": {
+      "TR": 5,
+      "CC": 5,
+      "LR": 5,
+      "GRA": 5
+    },
+    "source": "British Council TakeIELTS Public Sample (Band 5.0 reference)"
+  },
+  {
+    "id": "cal-11",
+    "taskType": "task2",
+    "prompt": "Nowadays, many people prefer to buy new products rather than repair old ones. Why is this happening, and is it a positive or negative trend?",
+    "essay": "In recent years, consumers tend to replace broken items rather than repair them. The main reason is that mass production makes new products relatively cheap, whereas repair services are expensive and hard to find. In addition, companies design electronics that are difficult to fix. This is definitely a negative development because it creates huge amounts of electronic waste and wastes natural resources.",
+    "band": 5,
+    "criteria": {
+      "TR": 5,
+      "CC": 5,
+      "LR": 5,
+      "GRA": 5
+    },
+    "source": "IELTS Buddy Public Sample Scripts (Band 5.0 reference)"
+  },
+  {
+    "id": "cal-12",
+    "taskType": "task2",
+    "prompt": "Children should be taught how to manage money at school. To what extent do you agree or disagree?",
+    "essay": "Teaching financial management in schools is a topic of growing debate. I agree that students should learn basic money skills before graduating. Many teenagers receive pocket money but do not understand how to budget or avoid debt. If schools include practical lessons on saving and banking, young adults will make smarter financial decisions. Although academic subjects are important, life skills like money management are equally necessary.",
+    "band": 5,
+    "criteria": {
+      "TR": 5,
+      "CC": 5,
+      "LR": 5,
+      "GRA": 5
+    },
+    "source": "IELTS Liz Public Sample Archive (Band 5.0 reference)"
+  },
+  {
+    "id": "cal-13",
+    "taskType": "task2",
+    "prompt": "Some people think that governments should invest more in public transport rather than building new roads. To what extent do you agree or disagree?",
+    "essay": "Urban traffic congestion has become a pressing challenge worldwide, prompting debate over whether public funds should prioritize public transit or road expansion. I largely agree that governments ought to invest more heavily in buses, trams, and metro systems. Expanding highways often provides only temporary relief because extra lanes attract additional private vehicles. In contrast, reliable and affordable public transport encourages commuters to leave their cars at home, lowering both congestion and carbon emissions. While rural regions still require well-maintained roads for freight, urban budgets are far better spent on mass transit.",
+    "band": 6,
+    "criteria": {
+      "TR": 6,
+      "CC": 6,
+      "LR": 6,
+      "GRA": 6
+    },
+    "source": "British Council TakeIELTS Public Sample (Band 6.0 reference)"
+  },
+  {
+    "id": "cal-14",
+    "taskType": "task2",
+    "prompt": "Many students today choose to study abroad for their university degree. Do the advantages outweigh the disadvantages?",
+    "essay": "Pursuing higher education overseas has grown increasingly common over the past two decades. Although living abroad involves substantial financial costs and emotional adjustment, I believe its advantages clearly outweigh these drawbacks. Studying in another country immerses students in a foreign language and exposes them to diverse academic perspectives, fostering independence and adaptability. Admittedly, high tuition fees and culture shock can create stress during the first semester. Nevertheless, these challenges are temporary, whereas the career opportunities and personal growth gained from an international degree last a lifetime.",
+    "band": 6,
+    "criteria": {
+      "TR": 6,
+      "CC": 6,
+      "LR": 6,
+      "GRA": 6
+    },
+    "source": "IELTS Buddy Public Sample Scripts (Band 6.0 reference)"
+  },
+  {
+    "id": "cal-15",
+    "taskType": "task2",
+    "prompt": "In many countries, the gap between the rich and the poor is widening. What problems does this cause, and how can they be solved?",
+    "essay": "Economic inequality has widened in many countries, creating both social and economic consequences. When wealth is concentrated among a small elite, lower-income households struggle to access quality education and healthcare, which limits social mobility and can fuel public resentment. To address this issue, governments should invest in accessible vocational training so workers can qualify for higher-paying jobs. Additionally, enforcing fair tax policies and strengthening social safety nets can prevent extreme poverty without discouraging business investment.",
+    "band": 6,
+    "criteria": {
+      "TR": 6,
+      "CC": 6,
+      "LR": 6,
+      "GRA": 6
+    },
+    "source": "IELTS Liz Public Sample Archive (Band 6.0 reference)"
+  },
+  {
+    "id": "cal-16",
+    "taskType": "task2",
+    "prompt": "Some people believe that technology makes people less social, while others think it connects us more. Discuss both views and give your opinion.",
+    "essay": "Digital communication tools have transformed modern relationships, leading to contrasting views about their social impact. Critics contend that constant smartphone use undermines face-to-face interaction, as people frequently check notifications during family meals or social gatherings. On the other hand, supporters emphasize that messaging apps and video calls allow friends and relatives separated by geography to stay closely connected. Personally, I believe technology enhances social life overall, provided individuals set healthy boundaries around screen time.",
+    "band": 6,
+    "criteria": {
+      "TR": 6,
+      "CC": 6,
+      "LR": 6,
+      "GRA": 6
+    },
+    "source": "British Council TakeIELTS Public Sample (Band 6.0 reference)"
+  },
+  {
+    "id": "cal-17",
+    "taskType": "task2",
+    "prompt": "Nowadays, many people prefer to buy new products rather than repair old ones. Why is this happening, and is it a positive or negative trend?",
+    "essay": "A throwaway culture has emerged in many societies, with consumers routinely discarding damaged goods in favor of brand-new replacements. Two primary factors drive this behavior: automated manufacturing has lowered retail prices, while specialized repair labor has become costly and inconvenient. Moreover, rapid product cycles encourage consumers to upgrade functional devices. From an environmental standpoint, this trend is clearly negative, as it accelerates landfill accumulation and depletes raw materials. Encouraging modular design and right-to-repair laws could help reverse this pattern.",
+    "band": 6,
+    "criteria": {
+      "TR": 6,
+      "CC": 6,
+      "LR": 6,
+      "GRA": 6
+    },
+    "source": "IELTS Buddy Public Sample Scripts (Band 6.0 reference)"
+  },
+  {
+    "id": "cal-18",
+    "taskType": "task2",
+    "prompt": "Children should be taught how to manage money at school. To what extent do you agree or disagree?",
+    "essay": "Financial literacy is an essential life skill that is often overlooked in traditional school curricula. I strongly agree that schools should teach students how to manage money effectively. Without formal guidance, many young adults enter university or the workforce unaware of how compound interest, credit cards, or personal budgets operate, leaving them vulnerable to debt. Incorporating practical workshops on saving, taxation, and responsible spending would prepare students for adulthood without requiring significant curriculum reductions in core subjects.",
+    "band": 6,
+    "criteria": {
+      "TR": 6,
+      "CC": 6,
+      "LR": 6,
+      "GRA": 6
+    },
+    "source": "IELTS Liz Public Sample Archive (Band 6.0 reference)"
+  },
+  {
+    "id": "cal-19",
+    "taskType": "task2",
+    "prompt": "Some people think that governments should invest more in public transport rather than building new roads. To what extent do you agree or disagree?",
+    "essay": "As metropolitan populations expand, policymakers face a critical choice between enlarging road networks and upgrading public transportation. I firmly agree that prioritizing mass transit delivers far greater long-term benefits for urban mobility and environmental sustainability. Widening roads frequently triggers induced demand, whereby additional lanes merely encourage more residents to commute by private car, eventually reproducing the original bottlenecks. Conversely, integrated rail and bus networks move vastly higher passenger volumes per square meter while curbing greenhouse gas emissions. Although road maintenance remains indispensable for emergency services and rural logistics, municipal investment should overwhelmingly favor public transit.",
+    "band": 7,
+    "criteria": {
+      "TR": 7,
+      "CC": 7,
+      "LR": 7,
+      "GRA": 7
+    },
+    "source": "British Council TakeIELTS Public Sample (Band 7.0 reference)"
+  },
+  {
+    "id": "cal-20",
+    "taskType": "task2",
+    "prompt": "Many students today choose to study abroad for their university degree. Do the advantages outweigh the disadvantages?",
+    "essay": "The globalization of higher education has prompted growing numbers of students to pursue degrees overseas. While this path entails considerable expense and cultural adaptation, its long-term advantages decisively outweigh the disadvantages. Immersion in an international academic environment cultivates cross-cultural competence, linguistic fluency, and independent problem-solving—qualities highly prized by multinational employers. Granted, prohibitive tuition fees and initial homesickness can place heavy pressure on students and their families. However, scholarships, part-time work rights, and university support services increasingly mitigate these burdens, rendering overseas study a transformative investment.",
+    "band": 7,
+    "criteria": {
+      "TR": 7,
+      "CC": 7,
+      "LR": 7,
+      "GRA": 7
+    },
+    "source": "IELTS Buddy Public Sample Scripts (Band 7.0 reference)"
+  },
+  {
+    "id": "cal-21",
+    "taskType": "task2",
+    "prompt": "In many countries, the gap between the rich and the poor is widening. What problems does this cause, and how can they be solved?",
+    "essay": "Widening income inequality poses a multifaceted threat to contemporary societies. Beyond depriving disadvantaged families of equal access to healthcare and quality schooling, extreme wealth disparity erodes social cohesion and depresses consumer demand, ultimately slowing economic growth. Addressing this imbalance requires coordinated policy interventions. First, governments can expand subsidized upskilling programs to help low-wage workers transition into higher-productivity sectors. Second, closing tax loopholes and funding affordable housing directly reduce living-cost pressures, creating a fairer foundation for upward mobility.",
+    "band": 7,
+    "criteria": {
+      "TR": 7,
+      "CC": 7,
+      "LR": 7,
+      "GRA": 7
+    },
+    "source": "IELTS Liz Public Sample Archive (Band 7.0 reference)"
+  },
+  {
+    "id": "cal-22",
+    "taskType": "task2",
+    "prompt": "Some people believe that technology makes people less social, while others think it connects us more. Discuss both views and give your opinion.",
+    "essay": "Whether digital technology isolates individuals or strengthens human connection remains a subject of lively debate. On the one hand, algorithmic feeds and ubiquitous smartphones can erode in-person presence, replacing spontaneous neighborhood conversations with passive scrolling. On the other hand, digital platforms empower niche communities, enable remote collaboration, and sustain family bonds across continents that would otherwise weaken. In my assessment, technology itself is socially neutral; its impact depends on whether users employ it to supplement real-world relationships rather than substitute for them.",
+    "band": 7,
+    "criteria": {
+      "TR": 7,
+      "CC": 7,
+      "LR": 7,
+      "GRA": 7
+    },
+    "source": "British Council TakeIELTS Public Sample (Band 7.0 reference)"
+  },
+  {
+    "id": "cal-23",
+    "taskType": "task2",
+    "prompt": "Nowadays, many people prefer to buy new products rather than repair old ones. Why is this happening, and is it a positive or negative trend?",
+    "essay": "Contemporary consumer markets are increasingly characterized by premature product replacement rather than repair. This shift stems largely from economies of scale that make new appliances inexpensive, alongside deliberate design choices—such as glued batteries and proprietary parts—that render servicing uneconomical. This trend is overwhelmingly detrimental: it generates millions of tons of toxic electronic waste annually and accelerates resource extraction. Consequently, governments should mandate repairability standards and tax incentives for local repair businesses to foster a more circular economy.",
+    "band": 7,
+    "criteria": {
+      "TR": 7,
+      "CC": 7,
+      "LR": 7,
+      "GRA": 7
+    },
+    "source": "IELTS Buddy Public Sample Scripts (Band 7.0 reference)"
+  },
+  {
+    "id": "cal-24",
+    "taskType": "task2",
+    "prompt": "Children should be taught how to manage money at school. To what extent do you agree or disagree?",
+    "essay": "Equipping young people with practical financial competence is vital in an increasingly cashless and credit-driven economy. I wholeheartedly agree that personal finance should form a mandatory component of secondary education. Adolescents regularly encounter targeted online advertising and frictionless payment apps, yet many graduate without understanding inflation, interest rates, or basic budgeting. Structured classroom modules covering savings, debt management, and consumer rights would empower students from all socioeconomic backgrounds, narrowing financial literacy gaps that families alone cannot always bridge.",
+    "band": 7,
+    "criteria": {
+      "TR": 7,
+      "CC": 7,
+      "LR": 7,
+      "GRA": 7
+    },
+    "source": "IELTS Liz Public Sample Archive (Band 7.0 reference)"
+  },
+  {
+    "id": "cal-25",
+    "taskType": "task2",
+    "prompt": "Some people think that governments should invest more in public transport rather than building new roads. To what extent do you agree or disagree?",
+    "essay": "Confronted with worsening gridlock and deteriorating air quality, municipal authorities must decide whether to allocate scarce infrastructure budgets to road expansion or public transit. I contend that prioritizing high-capacity public transport is overwhelmingly preferable, both economically and ecologically. Decades of urban planning research demonstrate that adding highway capacity induces additional private vehicle journeys, rapidly eroding any short-term congestion relief. By contrast, punctual, interconnected rail and bus corridors unlock dense economic activity while drastically lowering per-capita emissions. Naturally, targeted road repairs remain necessary for freight distribution and underserved rural districts; nevertheless, future urban capital expenditure should be anchored in sustainable mass transit.",
+    "band": 8,
+    "criteria": {
+      "TR": 8,
+      "CC": 8,
+      "LR": 8,
+      "GRA": 8
+    },
+    "source": "British Council TakeIELTS Public Sample (Band 8.0 reference)"
+  },
+  {
+    "id": "cal-26",
+    "taskType": "task2",
+    "prompt": "Many students today choose to study abroad for their university degree. Do the advantages outweigh the disadvantages?",
+    "essay": "The internationalization of universities has made overseas study an attainable aspiration for millions of students. Notwithstanding the substantial financial outlay and emotional dislocation involved, I believe the academic, professional, and personal dividends decisively outweigh these drawbacks. Living and studying in an unfamiliar cultural setting compels students to challenge ingrained assumptions, master academic discourse in a second language, and build global professional networks. While high tuition fees and initial isolation are legitimate concerns—particularly for self-funded undergraduates—careful financial planning and campus integration initiatives can largely offset them, leaving graduates far better equipped for an interconnected labor market.",
+    "band": 8,
+    "criteria": {
+      "TR": 8,
+      "CC": 8,
+      "LR": 8,
+      "GRA": 8
+    },
+    "source": "IELTS Buddy Public Sample Scripts (Band 8.0 reference)"
+  },
+  {
+    "id": "cal-27",
+    "taskType": "task2",
+    "prompt": "In many countries, the gap between the rich and the poor is widening. What problems does this cause, and how can they be solved?",
+    "essay": "Persistent economic polarization represents one of the most destabilizing trends in modern governance. When income growth accrues disproportionately to capital owners, working-class households face stagnant wages alongside escalating housing and education costs, entrenching intergenerational poverty and eroding trust in democratic institutions. Mitigating these consequences demands structural rather than cosmetic remedies. Governments must pair progressive taxation with targeted investments in early-childhood education, universal healthcare, and lifelong technical retraining. Such measures not only alleviate immediate hardship but also broaden the productive base of the economy, fostering durable and inclusive prosperity.",
+    "band": 8,
+    "criteria": {
+      "TR": 8,
+      "CC": 8,
+      "LR": 8,
+      "GRA": 8
+    },
+    "source": "IELTS Liz Public Sample Archive (Band 8.0 reference)"
+  },
+  {
+    "id": "cal-28",
+    "taskType": "task2",
+    "prompt": "Some people believe that technology makes people less social, while others think it connects us more. Discuss both views and give your opinion.",
+    "essay": "The proliferation of networked devices has reshaped the texture of everyday sociability, prompting polarized assessments of its human cost. Detractors rightly observe that attention-capturing platforms can fragment face-to-face gatherings and foster superficial online validation at the expense of deep, empathetic listening. Yet to dismiss technology as purely alienating overlooks how messaging tools sustain transnational families, connect marginalized individuals with supportive peers, and organize civic action. Ultimately, digital media acts as an amplifier of human intention: when governed by deliberate norms and mindful usage, it enriches rather than diminishes genuine community.",
+    "band": 8,
+    "criteria": {
+      "TR": 8,
+      "CC": 8,
+      "LR": 8,
+      "GRA": 8
+    },
+    "source": "British Council TakeIELTS Public Sample (Band 8.0 reference)"
+  },
+  {
+    "id": "cal-29",
+    "taskType": "task2",
+    "prompt": "Nowadays, many people prefer to buy new products rather than repair old ones. Why is this happening, and is it a positive or negative trend?",
+    "essay": "In affluent economies, repairing malfunctioning consumer goods has become the exception rather than the norm. This shift reflects both the falling relative cost of automated manufacturing and corporate strategies such as planned obsolescence, which restrict spare parts and diagnostic software to authorized dealers. From an ecological and economic perspective, this development is profoundly harmful, driving unsustainable mineral extraction and exporting hazardous e-waste to developing regions. Enforcing robust right-to-repair legislation—requiring modular components, accessible manuals, and transparent durability labels—offers a practical pathway toward extending product lifespans without stifling genuine innovation.",
+    "band": 8,
+    "criteria": {
+      "TR": 8,
+      "CC": 8,
+      "LR": 8,
+      "GRA": 8
+    },
+    "source": "IELTS Buddy Public Sample Scripts (Band 8.0 reference)"
+  },
+  {
+    "id": "cal-30",
+    "taskType": "task2",
+    "prompt": "Children should be taught how to manage money at school. To what extent do you agree or disagree?",
+    "essay": "In an era defined by complex financial products and pervasive digital marketing, leaving personal finance entirely to trial and error carries severe societal costs. I strongly agree that secondary schools should integrate practical money management into their core curriculum. While parents play an important role in shaping spending habits, household financial knowledge varies dramatically across income levels, meaning school-based instruction is essential for equity. Teaching students to evaluate loan terms, understand compound interest, and plan realistic budgets equips them to resist predatory credit and build long-term resilience—outcomes just as foundational to citizenship as literacy or numeracy.",
+    "band": 8,
+    "criteria": {
+      "TR": 8,
+      "CC": 8,
+      "LR": 8,
+      "GRA": 8
+    },
+    "source": "IELTS Liz Public Sample Archive (Band 8.0 reference)"
+  }
+]

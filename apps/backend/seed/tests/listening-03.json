@@ -1,0 +1,40 @@
+{
+  "slug": "listening-03",
+  "title": "Renewable Energy Storage Technologies",
+  "skill": "listening",
+  "level": "C1",
+  "durationMin": 35,
+  "sections": [
+    {
+      "title": "Section 3: Lecture on Grid-Scale Batteries",
+      "passage": "Transcript: Today we examine why grid-scale energy storage is essential for wind and solar power. Because solar output peaks at midday while household demand rises in the evening, utilities rely on lithium-ion batteries for short-term balancing and pumped-hydro reservoirs for multi-hour storage. Emerging iron-air batteries promise lower material costs and up to 100 hours of discharge, making seasonal backup increasingly feasible.",
+      "audioUrl": "/seed/tests/audio/listening-03.mp3",
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "Which technology is used for short-term grid balancing?",
+          "options": [
+            "Lithium-ion batteries",
+            "Coal turbines",
+            "Diesel generators",
+            "Thermal mirrors"
+          ],
+          "answer": "Lithium-ion batteries",
+          "tags": ["lecture", "energy"]
+        },
+        {
+          "type": "fill",
+          "prompt": "Emerging iron-air batteries can discharge power for up to ___ hours.",
+          "answer": ["100", "one hundred"],
+          "tags": ["numbers", "energy"]
+        },
+        {
+          "type": "tfng",
+          "prompt": "Household electricity demand is highest at midday.",
+          "answer": "FALSE",
+          "tags": ["tfng", "energy"]
+        }
+      ]
+    }
+  ]
+}

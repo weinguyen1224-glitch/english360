@@ -1,0 +1,28 @@
+{
+  "slug": "writing-06",
+  "title": "Public Health & Youth Sports",
+  "skill": "writing",
+  "level": "B2",
+  "durationMin": 60,
+  "sections": [
+    {
+      "title": "Writing Task 1 & Task 2",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "essay",
+          "taskType": "task1",
+          "prompt": "The table below shows the average daily minutes spent on physical exercise and screen time by different age groups in 2023. Summarize the main features and make comparisons.",
+          "tags": ["writing-task1", "table", "health"]
+        },
+        {
+          "type": "essay",
+          "taskType": "task2",
+          "prompt": "Governments should spend more money on promoting healthy lifestyles and preventive healthcare rather than on treating illnesses. To what extent do you agree or disagree?",
+          "tags": ["writing-task2", "health", "opinion"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "reading-01",
+  "title": "Urban Farming and Vertical Agriculture",
+  "skill": "reading",
+  "level": "B2",
+  "durationMin": 60,
+  "sections": [
+    {
+      "title": "Passage 1: Growing Food in Concrete Jungles",
+      "passage": "As global urban populations continue to expand, traditional horizontal agriculture faces mounting pressure from land scarcity, soil degradation, and long-distance supply chains. Vertical farming—the practice of growing crops in vertically stacked layers indoors—has emerged as a promising supplement to conventional farming. Using controlled-environment agriculture (CEA), facilities regulate light, humidity, and nutrients year-round. Hydroponic and aeroponic systems can reduce water consumption by up to 90 percent compared with open-field cultivation because nutrient-rich water is continuously recirculated. Critics, however, point out that artificial LED lighting and climate control require substantial electricity, making staple crops such as wheat or rice economically unviable indoors at present. Consequently, most commercial vertical farms focus on fast-growing, high-margin leafy greens and culinary herbs located close to city supermarkets.",
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "What is the main advantage of hydroponic and aeroponic systems mentioned in the passage?",
+          "options": [
+            "They eliminate the need for electricity",
+            "They significantly reduce water usage by recirculating it",
+            "They allow wheat and rice to grow faster indoors",
+            "They require no human supervision"
+          ],
+          "answer": "They significantly reduce water usage by recirculating it",
+          "tags": ["main-idea", "environment", "reading-detail"]
+        },
+        {
+          "type": "tfng",
+          "prompt": "Vertical farms currently produce most of the world's rice and wheat.",
+          "answer": "FALSE",
+          "tags": ["tfng", "environment"]
+        },
+        {
+          "type": "tfng",
+          "prompt": "Vertical farming was first invented in Singapore in the 1990s.",
+          "answer": "NOT GIVEN",
+          "tags": ["tfng", "history"]
+        },
+        {
+          "type": "fill",
+          "prompt": "Indoor vertical farms use ___ LED lighting and climate control, which demand high electricity.",
+          "answer": ["artificial"],
+          "tags": ["vocab", "fill-blank"]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Why do most commercial vertical farms grow leafy greens and herbs?",
+          "options": [
+            "They need less light than other plants",
+            "They grow quickly and yield higher profit margins",
+            "Supermarkets refuse to buy other vegetables",
+            "They cannot grow in open fields"
+          ],
+          "answer": "They grow quickly and yield higher profit margins",
+          "tags": ["detail", "economics"]
+        }
+      ]
+    },
+    {
+      "title": "Passage 2: Community Rooftop Gardens",
+      "passage": "Beyond high-tech warehouses, many municipalities are encouraging low-cost rooftop gardens on schools, hospitals, and apartment buildings. These green roofs absorb rainwater, lower building cooling costs during heatwaves, and foster neighborhood cohesion. While rooftop plots cannot feed an entire metropolis, urban planners view them as vital educational spaces that reconnect city dwellers with seasonal food production.",
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "tfng",
+          "prompt": "Rooftop gardens can completely replace rural agriculture for large cities.",
+          "answer": "FALSE",
+          "tags": ["tfng", "urban"]
+        },
+        {
+          "type": "fill",
+          "prompt": "Green roofs help reduce building ___ expenses during hot weather.",
+          "answer": ["cooling"],
+          "tags": ["fill-blank", "environment"]
+        }
+      ]
+    }
+  ]
+}

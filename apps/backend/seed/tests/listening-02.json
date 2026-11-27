@@ -1,0 +1,40 @@
+{
+  "slug": "listening-02",
+  "title": "Planning a Field Trip to the Botanical Reserve",
+  "skill": "listening",
+  "level": "B2",
+  "durationMin": 30,
+  "sections": [
+    {
+      "title": "Section 2: Logistics and Safety Briefing",
+      "passage": "Transcript: Good morning, everyone. Our biology field trip to the Greenwood Botanical Reserve departs from the main campus gate at 7:30 a.m. this Saturday. The coach fare is 18 dollars per student, which includes park admission and a guided tour of the orchid greenhouse. Because the forest trails can be muddy after rain, please wear waterproof hiking boots rather than canvas trainers. Lunch will be served at the visitor pavilion at 12:15 p.m.",
+      "audioUrl": "/seed/tests/audio/listening-02.mp3",
+      "questions": [
+        {
+          "type": "fill",
+          "prompt": "The coach departs at ___ a.m. from the main campus gate.",
+          "answer": ["7:30"],
+          "tags": ["numbers", "listening-detail"]
+        },
+        {
+          "type": "mcq",
+          "prompt": "What footwear does the speaker recommend?",
+          "options": [
+            "Canvas trainers",
+            "Waterproof hiking boots",
+            "Sandals",
+            "Running shoes"
+          ],
+          "answer": "Waterproof hiking boots",
+          "tags": ["listening-detail", "nature"]
+        },
+        {
+          "type": "fill",
+          "prompt": "The 18-dollar fee covers transport, park entry, and a tour of the ___ greenhouse.",
+          "answer": ["orchid"],
+          "tags": ["fill-blank", "nature"]
+        }
+      ]
+    }
+  ]
+}

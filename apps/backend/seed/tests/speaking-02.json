@@ -1,0 +1,40 @@
+{
+  "slug": "speaking-02",
+  "title": "Daily Routine, Learning a Skill & Education",
+  "skill": "speaking",
+  "level": "B2",
+  "durationMin": 14,
+  "sections": [
+    {
+      "title": "Part 1, Part 2 & Part 3",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 1,
+          "prepSec": 0,
+          "speakSec": 45,
+          "prompt": "Are you a morning person or an evening person? How do you organize your study schedule?",
+          "tags": ["speaking-part1", "daily-life"]
+        },
+        {
+          "type": "speaking",
+          "part": 2,
+          "prepSec": 60,
+          "speakSec": 120,
+          "prompt": "Describe a practical skill you learned recently. You should say: what the skill is, who taught you or how you learned it, what difficulties you faced, and explain why this skill is useful.",
+          "tags": ["speaking-part2", "skills"]
+        },
+        {
+          "type": "speaking",
+          "part": 3,
+          "prepSec": 0,
+          "speakSec": 60,
+          "prompt": "Why do some adults find it harder to learn new skills than children? Should schools focus more on practical skills or academic theory?",
+          "tags": ["speaking-part3", "education"]
+        }
+      ]
+    }
+  ]
+}

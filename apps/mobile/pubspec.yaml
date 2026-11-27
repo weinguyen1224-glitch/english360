@@ -93,7 +93,7 @@ dependencies:
   cached_network_image: ^3.2.3
   flutter_dotenv: ^5.0.2
   equatable: ^2.0.5
-  record: ^6.0.0
+  record: ^7.2.0
   just_audio: ^0.9.44
   permission_handler: ^13.0.2
   fl_chart: ^1.3.1
