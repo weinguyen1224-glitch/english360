@@ -28,7 +28,19 @@
     "sortObject": "Sort must be a JSON object"
   },
   "assessment": {
-    "testNotFound": "Test {id} not found"
+    "testNotFound": "Test {id} not found",
+    "attemptNotFound": "Attempt {id} not found",
+    "attemptSubmitted": "This attempt has already been submitted and can no longer be changed",
+    "attemptExpired": "Time is up; no more answers can be saved",
+    "questionNotInTest": "Question {questionId} is not part of this test",
+    "speakingNeedsAudio": "Speaking answers must be uploaded as audio via /answers/:questionId/audio",
+    "notSpeakingQuestion": "This question is not a speaking question",
+    "essayEmpty": "No essay was written",
+    "attemptGrading": "This attempt is being graded; try again in a few seconds",
+    "questionNotFound": "Question {id} not found",
+    "explainObjectiveOnly": "Explanations are only available for Reading/Listening questions (mcq, fill, tfng, matching)",
+    "explainAfterSubmit": "Submit a test containing this question to see its explanation",
+    "explainDuringAttempt": "You are retaking this test; submit it to see explanations"
   },
   "grammar": {
     "notFound": "Grammar structure \"{slug}\" not found"
@@ -61,5 +73,15 @@
     "credentialsRequired": "Username and password are required for User",
     "wrongOldPassword": "Old password is incorrect",
     "adminExists": "Admin already exists"
+  },
+  "practice": {
+    "sessionNotFound": "Practice session {id} not found",
+    "questionNotInSession": "Question {questionId} is not part of this practice session",
+    "alreadyAnswered": "This question has already been answered",
+    "noQuestions": "No questions are available for this selection",
+    "noMistakes": "This session has no wrong answers to practise again",
+    "aiQuizInvalid": "The AI could not generate valid questions; try again later",
+    "answerInOrder": "Answer the questions in order (an earlier question is still unanswered)",
+    "aiBusy": "AI questions are already being generated for you; try again when it finishes"
   }
 }

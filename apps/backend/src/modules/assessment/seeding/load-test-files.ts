@@ -2,8 +2,12 @@ import * as fs from "fs";
 import * as path from "path";
 import { parseTestFile, type TestSeed } from "./parse-test-file";
 
+/** Ngân hàng câu luyện quiz (vd quiz-bank.json của Thắng), không phải đề thi: để module practice (H4) nạp. */
+export const isQuizBankFile = (file: string): boolean =>
+  /^quiz-bank.*\.json$/.test(file);
+
 /**
- * Đọc và kiểm tra mọi file *.json trong thư mục đề. Có lỗi ở bất kỳ file nào thì ném một lỗi
+ * Đọc và kiểm tra mọi file *.json trong thư mục đề (trừ quiz-bank*.json). Có lỗi ở bất kỳ file nào thì ném một lỗi
  * liệt kê tất cả, để seed không ghi nửa chừng.
  */
 export function loadTestFiles(dir: string): TestSeed[] {
@@ -14,7 +18,7 @@ export function loadTestFiles(dir: string): TestSeed[] {
   }
   const files = fs
     .readdirSync(dir)
-    .filter((f) => f.endsWith(".json"))
+    .filter((f) => f.endsWith(".json") && !isQuizBankFile(f))
     .sort();
 
   const errors: string[] = [];

@@ -71,4 +71,13 @@ export class TestRepository extends BaseRepository<TestEntity> {
       relations: { sections: { questions: true } },
     });
   }
+
+  /** Như findDetail nhưng gồm cả đề, section và câu đã xoá mềm: dùng để xem lại bài đã nộp. */
+  findDetailWithRetired(id: string): Promise<TestEntity | null> {
+    return this.testRepository.findOne({
+      where: { id },
+      relations: { sections: { questions: true } },
+      withDeleted: true,
+    });
+  }
 }
