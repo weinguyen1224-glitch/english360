@@ -1,14 +1,13 @@
-import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { StatsEntity } from '@modules/stats/entities/stats.entity';
-import { StatsRepository } from '@modules/stats/repositories/stats.repository';
-import { StatsService } from '@modules/stats/services/stats.service';
-import { StatsController } from '@modules/stats/controllers/stats.controller';
+import { StatsController } from "@modules/stats/controllers/stats.controller";
+import { StatsRepository } from "@modules/stats/repositories/stats.repository";
+import { StatsService } from "@modules/stats/services/stats.service";
+import { AssessmentModule } from "@modules/assessment/assessment.module";
+import { Module } from "@nestjs/common";
 
 @Module({
-  imports: [TypeOrmModule.forFeature([StatsEntity])],
+  imports: [AssessmentModule],
   controllers: [StatsController],
   providers: [StatsService, StatsRepository],
-  exports: [StatsService, StatsRepository],
+  exports: [StatsService],
 })
 export class StatsModule {}
