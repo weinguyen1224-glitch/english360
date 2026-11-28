@@ -1,0 +1,27 @@
+{
+  "slug": "speaking-p1-07",
+  "title": "Part 1 · Do you enjoy traveling alone or with friends and family?",
+  "skill": "speaking",
+  "level": "B2",
+  "durationMin": 2,
+  "sections": [
+    {
+      "title": "Part 1",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 1,
+          "prepSec": 0,
+          "speakSec": 45,
+          "prompt": "Do you enjoy traveling alone or with friends and family? What kind of places do you like to visit?",
+          "tags": [
+            "speaking-part1",
+            "travel"
+          ]
+        }
+      ]
+    }
+  ]
+}

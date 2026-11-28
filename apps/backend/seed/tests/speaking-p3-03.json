@@ -1,0 +1,27 @@
+{
+  "slug": "speaking-p3-03",
+  "title": "Part 3 · How have cities changed over the past few decades, and why is…",
+  "skill": "speaking",
+  "level": "B2",
+  "durationMin": 2,
+  "sections": [
+    {
+      "title": "Part 3",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 3,
+          "prepSec": 0,
+          "speakSec": 60,
+          "prompt": "How have cities changed over the past few decades, and why is green space important in modern urban planning?",
+          "tags": [
+            "speaking-part3",
+            "urbanization"
+          ]
+        }
+      ]
+    }
+  ]
+}

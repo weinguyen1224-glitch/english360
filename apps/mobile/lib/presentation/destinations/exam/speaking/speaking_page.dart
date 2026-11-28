@@ -24,10 +24,10 @@ const prepSec = 60;
 const _sampleQuestion =
     'Describe a place in your hometown that you like to visit. You should say where it is, what you do there, who you go with, and explain why you like it.';
 
-// permission_handler không có Linux/Windows; just_audio không có Linux/Windows.
-// ponytail: desktop bỏ "Nghe lại"; thêm just_audio_media_kit nếu cần phát lại trên desktop.
+// permission_handler không có Linux/Windows. just_audio phát trên Linux qua just_audio_media_kit.
+// ponytail: Windows bỏ "Nghe lại"; thêm media_kit_libs_windows + bật windows trong app.dart nếu cần.
 final _mobile = Platform.isAndroid || Platform.isIOS;
-final _canPlay = _mobile || Platform.isMacOS;
+final _canPlay = !Platform.isWindows;
 
 enum _Phase { idle, prep, recording, recorded }
 

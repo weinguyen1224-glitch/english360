@@ -1,0 +1,27 @@
+{
+  "slug": "speaking-p1-02",
+  "title": "Part 1 · Do you prefer quiet places or busy places?",
+  "skill": "speaking",
+  "level": "B1",
+  "durationMin": 2,
+  "sections": [
+    {
+      "title": "Part 1",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 1,
+          "prepSec": 0,
+          "speakSec": 30,
+          "prompt": "Do you prefer quiet places or busy places? Why?",
+          "tags": [
+            "speaking-part1",
+            "places"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "speaking-p1-03",
+  "title": "Part 1 · Where is your hometown, and what do you like most about living there?",
+  "skill": "speaking",
+  "level": "B2",
+  "durationMin": 2,
+  "sections": [
+    {
+      "title": "Part 1",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 1,
+          "prepSec": 0,
+          "speakSec": 45,
+          "prompt": "Where is your hometown, and what do you like most about living there?",
+          "tags": [
+            "speaking-part1",
+            "hometown"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "speaking-p2-03",
+  "title": "Part 2 · Describe a practical skill you learned recently",
+  "skill": "speaking",
+  "level": "B2",
+  "durationMin": 4,
+  "sections": [
+    {
+      "title": "Part 2",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 2,
+          "prepSec": 60,
+          "speakSec": 120,
+          "prompt": "Describe a practical skill you learned recently. You should say: what the skill is, who taught you or how you learned it, what difficulties you faced, and explain why this skill is useful.",
+          "tags": [
+            "speaking-part2",
+            "skills"
+          ]
+        }
+      ]
+    }
+  ]
+}

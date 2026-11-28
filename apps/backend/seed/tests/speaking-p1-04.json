@@ -1,0 +1,27 @@
+{
+  "slug": "speaking-p1-04",
+  "title": "Part 1 · Are you a morning person or an evening person?",
+  "skill": "speaking",
+  "level": "B2",
+  "durationMin": 2,
+  "sections": [
+    {
+      "title": "Part 1",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 1,
+          "prepSec": 0,
+          "speakSec": 45,
+          "prompt": "Are you a morning person or an evening person? How do you organize your study schedule?",
+          "tags": [
+            "speaking-part1",
+            "daily-life"
+          ]
+        }
+      ]
+    }
+  ]
+}

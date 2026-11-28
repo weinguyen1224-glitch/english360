@@ -15,6 +15,7 @@ import 'package:flutter_template/presentation/template_app.dart';
 import 'package:flutter_template/repository/di/repository_module.dart';
 import 'package:flutter_template/services/di/service_module.dart';
 import 'package:get_it/get_it.dart';
+import 'package:just_audio_media_kit/just_audio_media_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void startApp() async {
@@ -42,6 +43,9 @@ Future initialiseApp({bool test = false}) async {
   final bindings = WidgetsFlutterBinding.ensureInitialized();
 
   bindings.deferFirstFrame();
+
+  // just_audio không có Linux; dùng media_kit (libmpv). Windows chưa thêm media_kit_libs_windows.
+  JustAudioMediaKit.ensureInitialized(linux: true, windows: false);
 
   _initialiseGetIt();
 

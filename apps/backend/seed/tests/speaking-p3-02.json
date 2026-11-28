@@ -1,0 +1,27 @@
+{
+  "slug": "speaking-p3-02",
+  "title": "Part 3 · How might tourism change in the next twenty years?",
+  "skill": "speaking",
+  "level": "B1",
+  "durationMin": 2,
+  "sections": [
+    {
+      "title": "Part 3",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 3,
+          "prepSec": 0,
+          "speakSec": 60,
+          "prompt": "How might tourism change in the next twenty years?",
+          "tags": [
+            "speaking-part3",
+            "tourism"
+          ]
+        }
+      ]
+    }
+  ]
+}

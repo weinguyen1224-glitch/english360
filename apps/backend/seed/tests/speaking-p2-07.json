@@ -1,0 +1,27 @@
+{
+  "slug": "speaking-p2-07",
+  "title": "Part 2 · Describe an environmental problem in your city or country",
+  "skill": "speaking",
+  "level": "C1",
+  "durationMin": 4,
+  "sections": [
+    {
+      "title": "Part 2",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 2,
+          "prepSec": 60,
+          "speakSec": 120,
+          "prompt": "Describe an environmental problem in your city or country. You should say: what the problem is, what causes it, how it affects local residents, and explain what can be done to solve it.",
+          "tags": [
+            "speaking-part2",
+            "environment"
+          ]
+        }
+      ]
+    }
+  ]
+}

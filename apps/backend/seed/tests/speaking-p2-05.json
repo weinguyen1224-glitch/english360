@@ -1,0 +1,27 @@
+{
+  "slug": "speaking-p2-05",
+  "title": "Part 2 · Describe a book or article that taught you something important",
+  "skill": "speaking",
+  "level": "B2",
+  "durationMin": 4,
+  "sections": [
+    {
+      "title": "Part 2",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 2,
+          "prepSec": 60,
+          "speakSec": 120,
+          "prompt": "Describe a book or article that taught you something important. You should say: what it was about, why you chose to read it, what you learned from it, and explain why you would recommend it to others.",
+          "tags": [
+            "speaking-part2",
+            "books"
+          ]
+        }
+      ]
+    }
+  ]
+}

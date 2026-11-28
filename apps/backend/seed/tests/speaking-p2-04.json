@@ -1,0 +1,27 @@
+{
+  "slug": "speaking-p2-04",
+  "title": "Part 2 · Describe a piece of technology or an app that you find very useful",
+  "skill": "speaking",
+  "level": "B2",
+  "durationMin": 4,
+  "sections": [
+    {
+      "title": "Part 2",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 2,
+          "prepSec": 60,
+          "speakSec": 120,
+          "prompt": "Describe a piece of technology or an app that you find very useful. You should say: what it is, when you started using it, what features it has, and explain how it improves your daily life.",
+          "tags": [
+            "speaking-part2",
+            "technology"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "speaking-p2-06",
+  "title": "Part 2 · Describe a memorable trip you took",
+  "skill": "speaking",
+  "level": "B2",
+  "durationMin": 4,
+  "sections": [
+    {
+      "title": "Part 2",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 2,
+          "prepSec": 60,
+          "speakSec": 120,
+          "prompt": "Describe a memorable trip you took. You should say: where you went, who you traveled with, what you did there, and explain why this trip was unforgettable.",
+          "tags": [
+            "speaking-part2",
+            "travel"
+          ]
+        }
+      ]
+    }
+  ]
+}

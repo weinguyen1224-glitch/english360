@@ -1,0 +1,27 @@
+{
+  "slug": "speaking-p1-05",
+  "title": "Part 1 · How many hours a day do you usually spend using your smartphone,…",
+  "skill": "speaking",
+  "level": "B2",
+  "durationMin": 2,
+  "sections": [
+    {
+      "title": "Part 1",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 1,
+          "prepSec": 0,
+          "speakSec": 45,
+          "prompt": "How many hours a day do you usually spend using your smartphone, and what do you use it for most?",
+          "tags": [
+            "speaking-part1",
+            "technology"
+          ]
+        }
+      ]
+    }
+  ]
+}

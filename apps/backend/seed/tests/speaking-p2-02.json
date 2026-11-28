@@ -1,0 +1,27 @@
+{
+  "slug": "speaking-p2-02",
+  "title": "Part 2 · Describe a quiet place you like to visit",
+  "skill": "speaking",
+  "level": "B2",
+  "durationMin": 4,
+  "sections": [
+    {
+      "title": "Part 2",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 2,
+          "prepSec": 60,
+          "speakSec": 120,
+          "prompt": "Describe a quiet place you like to visit. You should say: where it is, how often you go there, what you do there, and explain why you find it relaxing.",
+          "tags": [
+            "speaking-part2",
+            "places"
+          ]
+        }
+      ]
+    }
+  ]
+}
