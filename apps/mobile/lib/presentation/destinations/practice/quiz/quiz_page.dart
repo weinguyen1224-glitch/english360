@@ -424,7 +424,33 @@ class _QuizPageState extends State<QuizPage> with TickerProviderStateMixin {
                 _fillInput(theme, item)
               else
                 for (final c in item.choices) _option(theme, item, c),
-              if (item.answered) _result(theme, item),
+              AnimatedSize(
+                duration: const Duration(milliseconds: 240),
+                curve: Curves.easeOutCubic,
+                alignment: Alignment.topCenter,
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 220),
+                  transitionBuilder: (child, animation) => FadeTransition(
+                    opacity: animation,
+                    child: SlideTransition(
+                      position: Tween<Offset>(
+                        begin: const Offset(0, 0.06),
+                        end: Offset.zero,
+                      ).animate(animation),
+                      child: child,
+                    ),
+                  ),
+                  child: item.answered
+                      ? KeyedSubtree(
+                          key: const ValueKey('answer-result'),
+                          child: _result(theme, item),
+                        )
+                      : const SizedBox(
+                          key: ValueKey('answer-pending'),
+                          width: double.infinity,
+                        ),
+                ),
+              ),
             ],
           ),
         ),

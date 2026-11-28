@@ -4,6 +4,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_template/presentation/destinations/auth/login/login_page.dart';
+import 'package:flutter_template/presentation/destinations/auth/register/register_page.dart';
 import 'package:flutter_template/presentation/destinations/chat/chat_page.dart';
 import 'package:flutter_template/presentation/destinations/daily/daily_page.dart';
 import 'package:flutter_template/presentation/destinations/exam/list/exam_list_page.dart';
@@ -36,6 +37,12 @@ class AppRouter extends _$AppRouter {
   List<AutoRoute> get routes => [
         RedirectRoute(path: '/', redirectTo: '/login'),
         AutoRoute(path: '/login', page: LoginRoute.page, initial: true),
+        CustomRoute(
+          path: '/register',
+          page: RegisterRoute.page,
+          transitionsBuilder: _fadeSlideTransition,
+          durationInMilliseconds: 320,
+        ),
         AutoRoute(path: '/main', page: MainShellRoute.page, children: [
           AutoRoute(path: 'home', page: HomeRoute.page, initial: true),
           AutoRoute(path: 'exam', page: ExamListRoute.page),
@@ -44,11 +51,36 @@ class AppRouter extends _$AppRouter {
           AutoRoute(path: 'history', page: HistoryRoute.page),
         ]),
         // Đăng (A2–A5)
-        AutoRoute(path: '/exam/reading/:testId', page: ReadingRoute.page),
-        AutoRoute(path: '/exam/listening/:testId', page: ListeningRoute.page),
-        AutoRoute(path: '/exam/result/:attemptId', page: ExamResultRoute.page),
-        AutoRoute(path: '/practice/setup', page: PracticeSetupRoute.page),
-        AutoRoute(path: '/practice/quiz/:sessionId', page: QuizRoute.page),
+        CustomRoute(
+          path: '/exam/reading/:testId',
+          page: ReadingRoute.page,
+          transitionsBuilder: _fadeSlideTransition,
+          durationInMilliseconds: 320,
+        ),
+        CustomRoute(
+          path: '/exam/listening/:testId',
+          page: ListeningRoute.page,
+          transitionsBuilder: _fadeSlideTransition,
+          durationInMilliseconds: 320,
+        ),
+        CustomRoute(
+          path: '/exam/result/:attemptId',
+          page: ExamResultRoute.page,
+          transitionsBuilder: _fadeSlideTransition,
+          durationInMilliseconds: 320,
+        ),
+        CustomRoute(
+          path: '/practice/setup',
+          page: PracticeSetupRoute.page,
+          transitionsBuilder: _fadeSlideTransition,
+          durationInMilliseconds: 320,
+        ),
+        CustomRoute(
+          path: '/practice/quiz/:sessionId',
+          page: QuizRoute.page,
+          transitionsBuilder: _fadeSlideTransition,
+          durationInMilliseconds: 320,
+        ),
         // Duy (D5, D7)
         AutoRoute(path: '/exam/writing/:testId', page: WritingRoute.page),
         AutoRoute(
@@ -67,4 +99,27 @@ class AppRouter extends _$AppRouter {
         // Thắng (T6)
         AutoRoute(path: '/settings', page: SettingsRoute.page),
       ];
+}
+
+Widget _fadeSlideTransition(
+      BuildContext context,
+      Animation<double> animation,
+      Animation<double> secondaryAnimation,
+      Widget child,
+) {
+      final curved = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeInCubic,
+      );
+      return FadeTransition(
+        opacity: curved,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0.06, 0),
+            end: Offset.zero,
+          ).animate(curved),
+          child: child,
+        ),
+      );
 }

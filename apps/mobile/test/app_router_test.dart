@@ -17,6 +17,7 @@ void main() {
   test('root path opens login', () {
     expect(leaf('/'), LoginRoute.name);
     expect(leaf('/login'), LoginRoute.name);
+    expect(leaf('/register'), RegisterRoute.name);
   });
 
   test('main shell exposes 5 tabs', () {

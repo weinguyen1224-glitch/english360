@@ -26,7 +26,8 @@ Map<String, dynamic> loadFixture(String name) =>
     jsonDecode(File('test/fixtures/$name.json').readAsStringSync())
         as Map<String, dynamic>;
 
-Dio routeFakeDio(Map<String, (int, Object)> routes, [List<RequestOptions>? log]) {
+Dio routeFakeDio(Map<String, (int, Object)> routes,
+    [List<RequestOptions>? log]) {
   final dio = Dio(BaseOptions(baseUrl: 'https://example.test/'));
   dio.interceptors.add(InterceptorsWrapper(onRequest: (options, handler) {
     log?.add(options);
@@ -36,13 +37,15 @@ Dio routeFakeDio(Map<String, (int, Object)> routes, [List<RequestOptions>? log])
         statusCode: 404,
         requestOptions: options,
         response: Response<Object?>(
-            requestOptions: options, statusCode: 404, data: {'message': 'Not found'}),
+            requestOptions: options,
+            statusCode: 404,
+            data: {'message': 'Not found'}),
       ));
       return;
     }
     final (status, body) = match;
-    final res =
-        Response<Object?>(requestOptions: options, statusCode: status, data: body);
+    final res = Response<Object?>(
+        requestOptions: options, statusCode: status, data: body);
     if (status >= 400) {
       handler.reject(DioException.badResponse(
           statusCode: status, requestOptions: options, response: res));
@@ -83,6 +86,10 @@ class _FakeAuthRepo implements AuthRepository {
 
   @override
   Future<AuthSession> login(LoginCredentials credentials) async =>
+      throw UnimplementedError();
+
+  @override
+  Future<AuthSession> register(RegisterCredentials credentials) async =>
       throw UnimplementedError();
 
   @override
@@ -143,7 +150,8 @@ void main() {
         final data = o.path == 'daily/today'
             ? loadFixture('daily_today')
             : loadFixture('stats_me');
-        h.resolve(Response<Object?>(requestOptions: o, statusCode: 200, data: data));
+        h.resolve(
+            Response<Object?>(requestOptions: o, statusCode: 200, data: data));
       }));
 
       GetIt.I.registerSingleton(HomeRemoteService(dio: dio));
@@ -179,7 +187,8 @@ void main() {
       expect(find.byType(LineChart), findsOneWidget);
       expect(find.byType(RadarChart), findsOneWidget);
       expect(find.text('True / False / Not Given'), findsOneWidget);
-      expect(find.text('Urban Farming and Vertical Agriculture'), findsOneWidget);
+      expect(
+          find.text('Urban Farming and Vertical Agriculture'), findsOneWidget);
     });
 
     testWidgets('shows empty state with guidance when no data', (tester) async {
@@ -189,7 +198,12 @@ void main() {
           {
             'success': true,
             'data': {
-              'skills': {'reading': 0, 'listening': 0, 'writing': 0, 'speaking': 0},
+              'skills': {
+                'reading': 0,
+                'listening': 0,
+                'writing': 0,
+                'speaking': 0
+              },
               'bandHistory': [],
               'weakTags': [],
             }
@@ -232,7 +246,8 @@ void main() {
       expect(reloaded.reminderMinute, 30);
     });
 
-    testWidgets('updates explainLang and syncs PATCH /users/me', (tester) async {
+    testWidgets('updates explainLang and syncs PATCH /users/me',
+        (tester) async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
       final reqs = <RequestOptions>[];

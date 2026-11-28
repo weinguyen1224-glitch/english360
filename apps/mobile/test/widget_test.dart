@@ -27,6 +27,7 @@ void main() {
 
     expect(find.widgetWithText(TextFormField, 'Tên đăng nhập'), findsOneWidget);
     expect(find.widgetWithText(TextFormField, 'Mật khẩu'), findsOneWidget);
+    expect(find.text('Chưa có tài khoản? Đăng ký'), findsOneWidget);
     expect(tester.widgetList<TextFormField>(find.byType(TextFormField)),
         hasLength(2));
 
