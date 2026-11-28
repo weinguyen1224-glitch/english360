@@ -4302,7 +4302,7 @@
     },
     "/grammar": {
       "get": {
-        "description": "Tìm không dấu, không phân biệt hoa thường theo tiêu đề/slug/nhóm. Không phân trang, sắp theo group rồi title.",
+        "description": "Tìm không dấu, không phân biệt hoa thường, cả tiếng Việt lẫn tiếng Anh, theo tiêu đề/slug/nhóm/cách dùng (Postgres unaccent + ILIKE). Không phân trang (khoảng 40 cấu trúc). Không có q: trả hết theo thứ tự nhóm; có q: khớp tiêu đề xếp trước.",
         "operationId": "GrammarController_search",
         "parameters": [
           {
@@ -4319,7 +4319,7 @@
             "name": "group",
             "required": false,
             "in": "query",
-            "description": "Lọc đúng tên nhóm, vd \"Thì\", \"Câu điều kiện\", \"Bị động\".",
+            "description": "Lọc đúng tên nhóm như trong kết quả, vd \"Thì (Tenses)\", \"Câu điều kiện (Conditionals)\".",
             "schema": {
               "maxLength": 50,
               "type": "string"
