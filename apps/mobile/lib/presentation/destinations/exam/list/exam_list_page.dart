@@ -228,8 +228,23 @@ class _ExamListPageState extends State<ExamListPage> {
         sliver: SliverList.separated(
           itemCount: _items.length,
           separatorBuilder: (_, __) => const SizedBox(height: 10),
-          itemBuilder: (context, i) =>
-              _TestTile(test: _items[i], onTap: () => _open(_items[i])),
+          itemBuilder: (context, i) {
+            final test = _items[i];
+            return TweenAnimationBuilder<double>(
+              key: ValueKey(test.id),
+              tween: Tween(begin: 0, end: 1),
+              duration: const Duration(milliseconds: 320),
+              curve: Curves.easeOutCubic,
+              builder: (context, value, child) => Opacity(
+                opacity: value,
+                child: Transform.translate(
+                  offset: Offset(0, 12 * (1 - value)),
+                  child: child,
+                ),
+              ),
+              child: _TestTile(test: test, onTap: () => _open(test)),
+            );
+          },
         ),
       ),
       SliverToBoxAdapter(

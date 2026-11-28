@@ -4,6 +4,7 @@ import 'package:flutter_template/services/auth/auth_remote_service.dart';
 abstract class AuthRepository {
   AuthSession? get session;
   Future<AuthSession> login(LoginCredentials credentials);
+  Future<AuthSession> register(RegisterCredentials credentials);
 
   /// Đổi refresh token lấy session mới. Hết hạn => xoá session, báo
   /// [onSessionExpired], ném AuthFailure.
@@ -30,6 +31,13 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<AuthSession> login(LoginCredentials credentials) async {
     final session = _parse(await _service.login(credentials));
+    _session = session;
+    return session;
+  }
+
+  @override
+  Future<AuthSession> register(RegisterCredentials credentials) async {
+    final session = _parse(await _service.register(credentials));
     _session = session;
     return session;
   }

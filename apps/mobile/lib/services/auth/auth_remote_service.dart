@@ -27,14 +27,29 @@ class AuthRemoteService {
         'username': credentials.username,
         'password': credentials.password,
       });
-      final body = response.data;
-      if (body is! Map<String, dynamic> ||
-          body['success'] != true ||
-          body['data'] is! Map<String, dynamic>) {
-        throw const AuthFailure('Phản hồi đăng nhập không hợp lệ.');
-      }
-      return body['data'] as Map<String, dynamic>;
+      return _authData(response.data, 'Phản hồi đăng nhập không hợp lệ.');
     } on DioException catch (error) {
+      throw _failure(error);
+    }
+  }
+
+  Future<Map<String, dynamic>> register(RegisterCredentials credentials) async {
+    try {
+      final response = await _dio.post<Object?>('auth/register', data: {
+        'username': credentials.username,
+        'password': credentials.password,
+        'hoTen': credentials.hoTen,
+        if (credentials.soDienThoai != null)
+          'soDienThoai': credentials.soDienThoai,
+        if (credentials.email != null) 'email': credentials.email,
+      });
+      return _authData(response.data, 'Phản hồi đăng ký không hợp lệ.');
+    } on DioException catch (error) {
+      if (error.response?.statusCode == 400 ||
+          error.response?.statusCode == 409) {
+        throw const AuthFailure(
+            'Tên đăng nhập hoặc email đã được sử dụng, hoặc thông tin không hợp lệ.');
+      }
       throw _failure(error);
     }
   }
@@ -90,5 +105,14 @@ class AuthRemoteService {
           'Không kết nối được máy chủ. Kiểm tra mạng và địa chỉ backend.');
     }
     return const AuthFailure('Không thể xử lý yêu cầu. Vui lòng thử lại.');
+  }
+
+  Map<String, dynamic> _authData(Object? body, String errorMessage) {
+    if (body is! Map<String, dynamic> ||
+        body['success'] != true ||
+        body['data'] is! Map<String, dynamic>) {
+      throw AuthFailure(errorMessage);
+    }
+    return body['data'] as Map<String, dynamic>;
   }
 }

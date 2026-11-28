@@ -181,6 +181,15 @@ class _LoginBodyState extends ConsumerState<_LoginBody> {
                                   session == null ? 'Đăng nhập' : 'Đăng xuất'),
                         ),
                       ),
+                      if (session == null) ...[
+                        const SizedBox(height: 12),
+                        TextButton(
+                          onPressed: state.showLoading
+                              ? null
+                              : () => context.router.push(const RegisterRoute()),
+                          child: const Text('Chưa có tài khoản? Đăng ký'),
+                        ),
+                      ],
                     ],
                   ),
                 ),

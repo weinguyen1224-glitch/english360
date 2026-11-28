@@ -5,6 +5,22 @@ class LoginCredentials {
   const LoginCredentials({required this.username, required this.password});
 }
 
+class RegisterCredentials {
+  final String username;
+  final String password;
+  final String hoTen;
+  final String? soDienThoai;
+  final String? email;
+
+  const RegisterCredentials({
+    required this.username,
+    required this.password,
+    required this.hoTen,
+    this.soDienThoai,
+    this.email,
+  });
+}
+
 class AuthSession {
   final String userId;
   final String username;

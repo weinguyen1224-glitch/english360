@@ -95,24 +95,33 @@ class QuestionCard extends StatelessWidget {
               padding: const EdgeInsets.only(right: 8),
               child: Text(question.prompt, style: theme.textTheme.bodyLarge),
             ),
-            for (var i = 0; i < hints.length; i++)
-              Container(
-                margin: const EdgeInsets.only(top: 10, right: 8),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.amber.withValues(alpha: .15),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.lightbulb_rounded,
-                        size: 18, color: Colors.amber[800]),
-                    const SizedBox(width: 8),
-                    Expanded(child: Text('Gợi ý ${i + 1}: ${hints[i]}')),
-                  ],
-                ),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              alignment: Alignment.topCenter,
+              child: Column(
+                children: [
+                  for (var i = 0; i < hints.length; i++)
+                    Container(
+                      margin: const EdgeInsets.only(top: 10, right: 8),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.amber.withValues(alpha: .15),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(Icons.lightbulb_rounded,
+                              size: 18, color: Colors.amber[800]),
+                          const SizedBox(width: 8),
+                          Expanded(child: Text('Gợi ý ${i + 1}: ${hints[i]}')),
+                        ],
+                      ),
+                    ),
+                ],
               ),
+            ),
             const SizedBox(height: 12),
             Padding(
               padding: const EdgeInsets.only(right: 8),
@@ -191,33 +200,41 @@ class ChoiceAnswer extends StatelessWidget {
       for (var i = 0; i < options.length; i++)
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
-          child: Material(
-            color: value == options[i]
-                ? cs.primaryContainer
-                : cs.surfaceContainerLow,
-            borderRadius: BorderRadius.circular(12),
-            child: InkWell(
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+            decoration: BoxDecoration(
+              color: value == options[i]
+                  ? cs.primaryContainer
+                  : cs.surfaceContainerLow,
               borderRadius: BorderRadius.circular(12),
-              onTap: onChanged == null ? null : () => onChanged!(options[i]),
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                child: Row(children: [
-                  CircleAvatar(
-                    radius: 13,
-                    backgroundColor:
-                        value == options[i] ? cs.primary : cs.surface,
-                    child: Text(String.fromCharCode(65 + i),
-                        style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: value == options[i]
-                                ? cs.onPrimary
-                                : cs.onSurfaceVariant)),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(child: Text(options[i])),
-                ]),
+            ),
+            child: Material(
+              color: Colors.transparent,
+              borderRadius: BorderRadius.circular(12),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: onChanged == null ? null : () => onChanged!(options[i]),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  child: Row(children: [
+                    CircleAvatar(
+                      radius: 13,
+                      backgroundColor:
+                          value == options[i] ? cs.primary : cs.surface,
+                      child: Text(String.fromCharCode(65 + i),
+                          style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: value == options[i]
+                                  ? cs.onPrimary
+                                  : cs.onSurfaceVariant)),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(child: Text(options[i])),
+                  ]),
+                ),
               ),
             ),
           ),

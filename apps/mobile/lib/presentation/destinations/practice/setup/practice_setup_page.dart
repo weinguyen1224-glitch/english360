@@ -206,22 +206,56 @@ class _PracticeSetupPageState extends State<PracticeSetupPage> {
                   showSelectedIcon: false,
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  switch (_source) {
-                    'bank' =>
-                      'Câu ngẫu nhiên từ ngân hàng, ưu tiên câu bạn ít gặp.',
-                    'weak' =>
-                      'Tập trung vào các dạng câu bạn hay làm sai. Chưa đủ dữ liệu thì lấy ngẫu nhiên.',
-                    _ =>
-                      'AI soạn câu mới theo chủ đề bạn chọn (tối đa $_aiMax câu).',
-                  },
-                  style: theme.textTheme.bodySmall
-                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 220),
+                  switchInCurve: Curves.easeOutCubic,
+                  switchOutCurve: Curves.easeInCubic,
+                  transitionBuilder: (child, animation) => FadeTransition(
+                    opacity: animation,
+                    child: SlideTransition(
+                      position: Tween<Offset>(
+                        begin: const Offset(0, 0.08),
+                        end: Offset.zero,
+                      ).animate(animation),
+                      child: child,
+                    ),
+                  ),
+                  child: Text(
+                    switch (_source) {
+                      'bank' =>
+                        'Câu ngẫu nhiên từ ngân hàng, ưu tiên câu bạn ít gặp.',
+                      'weak' =>
+                        'Tập trung vào các dạng câu bạn hay làm sai. Chưa đủ dữ liệu thì lấy ngẫu nhiên.',
+                      _ =>
+                        'AI soạn câu mới theo chủ đề bạn chọn (tối đa $_aiMax câu).',
+                    },
+                    key: ValueKey(_source),
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  ),
                 ),
                 AnimatedSize(
                   duration: const Duration(milliseconds: 200),
                   alignment: Alignment.topCenter,
-                  child: _topicSection(theme),
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 220),
+                    switchInCurve: Curves.easeOutCubic,
+                    switchOutCurve: Curves.easeInCubic,
+                    transitionBuilder: (child, animation) => FadeTransition(
+                      opacity: animation,
+                      child: SlideTransition(
+                        position: Tween<Offset>(
+                          begin: const Offset(0, 0.06),
+                          end: Offset.zero,
+                        ).animate(animation),
+                        child: child,
+                      ),
+                    ),
+                    child: KeyedSubtree(
+                      key: ValueKey(_source),
+                      child: _topicSection(theme),
+                    ),
+                  ),
                 ),
                 _section(theme, 'Số câu: ${_count.round()}'),
                 Slider(
