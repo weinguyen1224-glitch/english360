@@ -85,7 +85,11 @@ async function bootstrap() {
   app.useStaticAssets(resolve(__dirname, "..", "seed"), {
     prefix: "/seed",
     index: false,
-    maxAge: "7d",
+    // Không cache cứng: file seed đổi nội dung mà giữ tên (vd thay audio) thì trình duyệt vẫn hỏi lại
+    // server; file không đổi chỉ nhận 304 nhờ ETag/Last-Modified.
+    maxAge: 0,
+    etag: true,
+    lastModified: true,
   });
 
   // SWAGGER_ENABLED=true bật docs ở prod (demo); mặc định tắt.
