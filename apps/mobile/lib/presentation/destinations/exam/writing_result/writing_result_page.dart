@@ -17,41 +17,139 @@ class WritingResultPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final g = GetIt.I<GradingResultStore>().writing(attemptId);
-    if (g == null) {
+    // Bài luyện đề mẫu: kết quả nằm trong RAM; còn lại đọc từ GET attempts/:id.
+    final local = GetIt.I<GradingResultStore>().writing(attemptId);
+    if (local != null) return _WritingResultView(tasks: [('Bài viết', local, null)]);
+    if (attemptId.startsWith('local-')) {
       return Scaffold(
         appBar: AppBar(title: const Text('Kết quả Writing')),
         body: const Center(child: Text('Không tìm thấy kết quả chấm.')),
       );
     }
+    return AttemptResultBuilder(
+      attemptId: attemptId,
+      type: 'essay',
+      title: 'Kết quả Writing',
+      builder: (context, r) => _WritingResultView(
+        title: r.attempt.title,
+        attemptBand: r.attempt.band,
+        tasks: [
+          for (final (i, g) in r.items.indexed)
+            (
+              g.question?.taskType == 'task1'
+                  ? 'Task 1'
+                  : g.question?.taskType == 'task2'
+                      ? 'Task 2'
+                      : 'Bài ${i + 1}',
+              g.item.graded
+                  ? WritingGrade.fromJson(g.item.grading!,
+                      essay: g.item.value ?? '')
+                  : null,
+              g.item.gradingError ?? 'Chưa có kết quả chấm cho bài này.',
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+typedef _TaskResult = (String label, WritingGrade? grade, String? error);
+
+class _WritingResultView extends StatefulWidget {
+  final String? title;
+  final double? attemptBand;
+  final List<_TaskResult> tasks;
+
+  const _WritingResultView(
+      {required this.tasks, this.title, this.attemptBand});
+
+  @override
+  State<_WritingResultView> createState() => _WritingResultViewState();
+}
+
+class _WritingResultViewState extends State<_WritingResultView> {
+  int _selected = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final tasks = widget.tasks;
+    if (tasks.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Kết quả Writing')),
+        body: const Center(child: Text('Không tìm thấy kết quả chấm.')),
+      );
+    }
+    final (_, g, error) = tasks[_selected];
+    final multi = tasks.length > 1;
     return DefaultTabController(
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Kết quả Writing'),
-          bottom: TabBar(tabs: [
-            const Tab(text: 'Điểm'),
-            Tab(text: 'Lỗi (${g.errors.length})'),
-            const Tab(text: 'Bản cải thiện'),
-          ]),
+          title: Text(widget.title ?? 'Kết quả Writing',
+              overflow: TextOverflow.ellipsis),
+          bottom: PreferredSize(
+            preferredSize: Size.fromHeight(multi ? 104 : 48),
+            child: Column(children: [
+              if (multi)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: SegmentedButton<int>(
+                    segments: [
+                      for (final (i, t) in tasks.indexed)
+                        ButtonSegment(value: i, label: Text(t.$1)),
+                    ],
+                    selected: {_selected},
+                    onSelectionChanged: (s) =>
+                        setState(() => _selected = s.first),
+                  ),
+                ),
+              TabBar(tabs: [
+                const Tab(text: 'Điểm'),
+                Tab(text: 'Lỗi (${g?.errors.length ?? 0})'),
+                const Tab(text: 'Bản cải thiện'),
+              ]),
+            ]),
+          ),
         ),
         body: TabBarView(children: [
           ListView(
             padding: const EdgeInsets.all(16),
-            children: [BandSummary(overall: g.overall, criteria: g.criteria)],
-          ),
-          ListView(
-            padding: const EdgeInsets.all(16),
             children: [
-              Text('Chạm vào đoạn tô màu để xem giải thích.',
-                  style: Theme.of(context).textTheme.bodySmall),
-              const SizedBox(height: 8),
-              HighlightedEssay(essay: g.essay, errors: g.errors),
+              if (multi && widget.attemptBand != null) ...[
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.emoji_events_outlined),
+                    title: const Text('Band Writing của bài thi'),
+                    subtitle: const Text('Task 2 tính gấp đôi Task 1'),
+                    trailing: Text(formatBand(widget.attemptBand!),
+                        style: Theme.of(context).textTheme.headlineSmall),
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+              if (g != null)
+                BandSummary(overall: g.overall, criteria: g.criteria)
+              else
+                GradingErrorCard(message: error ?? 'Chưa có kết quả.'),
             ],
           ),
           ListView(
             padding: const EdgeInsets.all(16),
-            children: [SelectableText(g.improvedVersion)],
+            children: g == null
+                ? [GradingErrorCard(message: error ?? 'Chưa có kết quả.')]
+                : [
+                    Text('Chạm vào đoạn tô màu để xem giải thích.',
+                        style: Theme.of(context).textTheme.bodySmall),
+                    const SizedBox(height: 8),
+                    HighlightedEssay(
+                        key: ValueKey(_selected),
+                        essay: g.essay,
+                        errors: g.errors),
+                  ],
+          ),
+          ListView(
+            padding: const EdgeInsets.all(16),
+            children: [SelectableText(g?.improvedVersion ?? '')],
           ),
         ]),
       ),

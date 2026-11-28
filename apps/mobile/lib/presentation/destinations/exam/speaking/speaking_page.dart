@@ -5,19 +5,22 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_template/navigation/base/app_router.dart';
 import 'package:flutter_template/presentation/destinations/exam/common/grading_widgets.dart';
+import 'package:flutter_template/presentation/destinations/settings/settings_store.dart';
 import 'package:flutter_template/repository/grading/grading_result_store.dart';
+import 'package:flutter_template/services/grading/exam_attempt_service.dart';
 import 'package:flutter_template/services/grading/grading_remote_service.dart';
 import 'package:get_it/get_it.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Backend chấm tối đa 130 giây; Part 2 IELTS nói 2 phút.
 const speakSec = 120;
 const prepSec = 60;
 
-/// ponytail: đề mẫu cục bộ; khi API đề của Hiệp (H1) xong thì load theo `testId`.
+/// Đề mẫu cục bộ cho `testId == 'sample'`.
 const _sampleQuestion =
     'Describe a place in your hometown that you like to visit. You should say where it is, what you do there, who you go with, and explain why you like it.';
 
@@ -50,9 +53,78 @@ class _SpeakingPageState extends State<SpeakingPage> {
   int _sec = 0;
   String? _path;
   String _mode = 'casual';
-  String _lang = 'vi';
+  String _lang = GetIt.I<SharedPreferences>()
+          .getString(UserSettingsStore.keyExplainLang) ??
+      'vi';
   bool _grading = false;
   String? _error;
+
+  final _attempts = ExamAttemptService();
+  List<ExamQuestion> _questions = const [
+    ExamQuestion(
+        id: 'sample',
+        type: 'speaking',
+        prompt: _sampleQuestion,
+        part: 2,
+        prepSec: prepSec,
+        speakSec: speakSec),
+  ];
+  int _qIndex = 0;
+  final _done = <String>{};
+  String? _attemptId;
+  String _title = 'Speaking';
+  bool _loading = false;
+  String? _loadError;
+
+  bool get _isSample => widget.testId == 'sample';
+  ExamQuestion get _q => _questions[_qIndex];
+  int get _prepSec => _q.prepSec ?? 0;
+  // Backend chấm tối đa 130 giây => kẹp về [10, speakSec].
+  int get _speakSec => (_q.speakSec ?? speakSec).clamp(10, speakSec);
+  bool get _isLast => _qIndex == _questions.length - 1;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!_isSample) _load();
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _loadError = null;
+    });
+    try {
+      final test = await _attempts.fetchTest(widget.testId);
+      final attempt = await _attempts.start(widget.testId);
+      final qs = test.questions.where((q) => q.type == 'speaking').toList();
+      if (qs.isEmpty) throw const GradingFailure('Đề này không có câu nói.');
+      final done = {
+        for (final i in attempt.items)
+          if (i.graded) i.questionId,
+      };
+      if (!mounted) return;
+      setState(() {
+        _questions = qs;
+        _title = test.title;
+        _attemptId = attempt.id;
+        _done
+          ..clear()
+          ..addAll(done);
+        // Làm tiếp từ câu đầu tiên chưa chấm.
+        final next = qs.indexWhere((q) => !done.contains(q.id));
+        _qIndex = next < 0 ? qs.length - 1 : next;
+        _loading = false;
+      });
+    } on GradingFailure catch (e) {
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _loadError = e.message;
+        });
+      }
+    }
+  }
 
   @override
   void dispose() {
@@ -102,9 +174,9 @@ class _SpeakingPageState extends State<SpeakingPage> {
     setState(() {
       _error = null;
       _phase = _Phase.prep;
-      _sec = prepSec;
+      _sec = _prepSec;
     });
-    if (skip) return _startRecording();
+    if (skip || _prepSec == 0) return _startRecording();
     _ticker?.cancel();
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (_sec <= 1) {
@@ -118,7 +190,7 @@ class _SpeakingPageState extends State<SpeakingPage> {
   Future<void> _startRecording() async {
     _ticker?.cancel();
     final dir = await getTemporaryDirectory();
-    final path = '${dir.path}/speaking-${widget.testId}.wav';
+    final path = '${dir.path}/speaking-${widget.testId}-${_q.id}.wav';
     try {
       // Azure cần WAV PCM 16 kHz mono => ghi thẳng, backend không phải convert.
       await _recorder.start(
@@ -148,7 +220,7 @@ class _SpeakingPageState extends State<SpeakingPage> {
       _sec = 0;
     });
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (_sec + 1 >= speakSec) {
+      if (_sec + 1 >= _speakSec) {
         _stopRecording();
       } else {
         setState(() => _sec++);
@@ -179,16 +251,78 @@ class _SpeakingPageState extends State<SpeakingPage> {
       _error = null;
     });
     try {
-      final grade = await GetIt.I<GradingRemoteService>().gradeSpeaking(
+      final attemptId = _attemptId;
+      if (attemptId == null) {
+        final grade = await GetIt.I<GradingRemoteService>().gradeSpeaking(
+          wavPath: path,
+          questionText: _q.prompt,
+          mode: _mode,
+          explainLang: _lang,
+        );
+        unawaited(File(path).delete().catchError((_) => File(path)));
+        if (!mounted) return;
+        final id = GetIt.I<GradingResultStore>().put(grade);
+        await context.router.replace(SpeakingResultRoute(attemptId: id));
+        return;
+      }
+      await _attempts.uploadSpeaking(
+        attemptId: attemptId,
+        questionId: _q.id,
         wavPath: path,
-        questionText: _sampleQuestion,
         mode: _mode,
         explainLang: _lang,
       );
       unawaited(File(path).delete().catchError((_) => File(path)));
+      _done.add(_q.id);
       if (!mounted) return;
-      final id = GetIt.I<GradingResultStore>().put(grade);
-      await context.router.replace(SpeakingResultRoute(attemptId: id));
+      if (_isLast) {
+        await _finish();
+      } else {
+        setState(() {
+          _qIndex++;
+          _phase = _Phase.idle;
+          _path = null;
+          _sec = 0;
+        });
+      }
+    } on GradingFailure catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _grading = false);
+    }
+  }
+
+  /// Nộp attempt (câu chưa ghi âm tính 0) rồi sang màn kết quả.
+  Future<void> _finish() async {
+    final attemptId = _attemptId!;
+    final missing = _questions.length - _done.length;
+    if (missing > 0) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: const Text('Nộp bài?'),
+          content: Text(
+              'Còn $missing câu chưa ghi âm, các câu này sẽ tính 0 điểm.'),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(c, false),
+                child: const Text('Làm tiếp')),
+            FilledButton(
+                onPressed: () => Navigator.pop(c, true),
+                child: const Text('Nộp bài')),
+          ],
+        ),
+      );
+      if (ok != true) return;
+    }
+    setState(() {
+      _grading = true;
+      _error = null;
+    });
+    try {
+      await _attempts.submit(attemptId, _lang);
+      if (!mounted) return;
+      await context.router.replace(SpeakingResultRoute(attemptId: attemptId));
     } on GradingFailure catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {
@@ -202,20 +336,79 @@ class _SpeakingPageState extends State<SpeakingPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    if (_loading || _loadError != null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Speaking')),
+        body: Center(
+          child: _loading
+              ? const CircularProgressIndicator()
+              : Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    const Icon(Icons.error_outline, size: 48),
+                    const SizedBox(height: 12),
+                    Text(_loadError!, textAlign: TextAlign.center),
+                    const SizedBox(height: 16),
+                    FilledButton.icon(
+                      onPressed: _load,
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('Thử lại'),
+                    ),
+                  ]),
+                ),
+        ),
+      );
+    }
     final busy = _grading || _phase == _Phase.recording;
+    final multi = _questions.length > 1;
     return PopScope(
       canPop: !busy,
       child: Scaffold(
-        appBar: AppBar(title: const Text('Speaking')),
+        appBar: AppBar(
+          title: Text(_title, overflow: TextOverflow.ellipsis),
+          actions: [
+            if (_attemptId != null && _done.isNotEmpty)
+              TextButton(
+                onPressed: busy ? null : _finish,
+                child: const Text('Nộp bài'),
+              ),
+          ],
+          bottom: multi
+              ? PreferredSize(
+                  preferredSize: const Size.fromHeight(4),
+                  child: LinearProgressIndicator(
+                      value: _done.length / _questions.length),
+                )
+              : null,
+        ),
         body: Stack(children: [
           ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              if (!_isSample)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Wrap(spacing: 8, runSpacing: 4, children: [
+                    if (multi)
+                      Chip(
+                          label: Text(
+                              'Câu ${_qIndex + 1}/${_questions.length}')),
+                    if (_q.part != null) Chip(label: Text('Part ${_q.part}')),
+                    Chip(
+                      avatar: const Icon(Icons.mic_none, size: 18),
+                      label: Text('Tối đa ${_clock(_speakSec)}'),
+                    ),
+                    if (_prepSec > 0)
+                      Chip(
+                        avatar: const Icon(Icons.timer_outlined, size: 18),
+                        label: Text('Chuẩn bị ${_prepSec}s'),
+                      ),
+                  ]),
+                ),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
-                  child:
-                      Text(_sampleQuestion, style: theme.textTheme.bodyLarge),
+                  child: Text(_q.prompt, style: theme.textTheme.bodyLarge),
                 ),
               ),
               const SizedBox(height: 12),
@@ -260,11 +453,20 @@ class _SpeakingPageState extends State<SpeakingPage> {
   Widget _buildRecorder(ThemeData theme) {
     switch (_phase) {
       case _Phase.idle:
+        if (_prepSec == 0) {
+          return Column(children: [
+            FilledButton.icon(
+              onPressed: () => _startPrep(skip: true),
+              icon: const Icon(Icons.mic),
+              label: const Text('Bắt đầu ghi âm'),
+            ),
+          ]);
+        }
         return Column(children: [
           FilledButton.icon(
             onPressed: _startPrep,
             icon: const Icon(Icons.timer_outlined),
-            label: const Text('Bắt đầu (chuẩn bị ${prepSec}s)'),
+            label: Text('Bắt đầu (chuẩn bị ${_prepSec}s)'),
           ),
           TextButton(
             onPressed: () => _startPrep(skip: true),
@@ -286,7 +488,7 @@ class _SpeakingPageState extends State<SpeakingPage> {
           Semantics(
             label: 'Đang ghi âm, $_sec giây',
             excludeSemantics: true,
-            child: Text('${_clock(_sec)} / ${_clock(speakSec)}',
+            child: Text('${_clock(_sec)} / ${_clock(_speakSec)}',
                 style: theme.textTheme.headlineMedium
                     ?.copyWith(color: theme.colorScheme.error)),
           ),
@@ -344,7 +546,9 @@ class _SpeakingPageState extends State<SpeakingPage> {
             FilledButton.icon(
               onPressed: _grading ? null : _submit,
               icon: const Icon(Icons.auto_awesome),
-              label: const Text('Nộp & chấm'),
+              label: Text(_attemptId == null || _isLast
+                  ? 'Nộp & chấm'
+                  : 'Chấm & câu tiếp'),
             ),
           ]),
         ]);

@@ -17,38 +17,116 @@ class SpeakingResultPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final g = GetIt.I<GradingResultStore>().speaking(attemptId);
-    final theme = Theme.of(context);
-    return Scaffold(
-      appBar: AppBar(title: const Text('Kết quả Speaking')),
-      body: g == null
-          ? const Center(child: Text('Không tìm thấy kết quả chấm.'))
-          : ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                if (g.warning != null)
+    // Bài luyện đề mẫu: kết quả nằm trong RAM; còn lại đọc từ GET attempts/:id.
+    final local = GetIt.I<GradingResultStore>().speaking(attemptId);
+    if (local != null || attemptId.startsWith('local-')) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Kết quả Speaking')),
+        body: local == null
+            ? const Center(child: Text('Không tìm thấy kết quả chấm.'))
+            : ListView(
+                padding: const EdgeInsets.all(16),
+                children: [_SpeakingGradeView(grade: local)],
+              ),
+      );
+    }
+    return AttemptResultBuilder(
+      attemptId: attemptId,
+      type: 'speaking',
+      title: 'Kết quả Speaking',
+      builder: (context, r) {
+        final theme = Theme.of(context);
+        return Scaffold(
+          appBar: AppBar(
+              title: Text(r.attempt.title, overflow: TextOverflow.ellipsis)),
+          body: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              if (r.attempt.band != null && r.items.length > 1) ...[
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.emoji_events_outlined),
+                    title: const Text('Band Speaking của bài thi'),
+                    subtitle: Text(
+                        'Trung bình ${r.items.length} câu, câu chưa ghi âm tính 0'),
+                    trailing: Text(formatBand(r.attempt.band!),
+                        style: theme.textTheme.headlineSmall),
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+              if (r.items.isEmpty)
+                const GradingErrorCard(message: 'Không có câu nói nào.'),
+              if (r.items.length == 1)
+                _itemBody(r.items.single)
+              else
+                for (final (i, g) in r.items.indexed)
                   Card(
-                    color: theme.colorScheme.tertiaryContainer,
-                    child: ListTile(
-                      leading: const Icon(Icons.info_outline),
-                      title: Text(g.warning!),
+                    clipBehavior: Clip.antiAlias,
+                    child: ExpansionTile(
+                      initiallyExpanded: i == 0,
+                      title: Text(
+                          'Câu ${i + 1}${g.question?.part != null ? ' · Part ${g.question!.part}' : ''}'),
+                      subtitle: Text(g.question?.prompt ?? '',
+                          maxLines: 2, overflow: TextOverflow.ellipsis),
+                      trailing: g.item.graded
+                          ? Text(
+                              formatBand(
+                                  (g.item.grading!['overall'] as num).toDouble()),
+                              style: theme.textTheme.titleLarge?.copyWith(
+                                  color: theme.colorScheme.primary,
+                                  fontWeight: FontWeight.w800))
+                          : const Icon(Icons.remove_circle_outline),
+                      childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                      children: [_itemBody(g)],
                     ),
                   ),
-                BandSummary(overall: g.overall, criteria: g.criteria),
-                const SizedBox(height: 16),
-                Text('Transcript', style: theme.textTheme.titleMedium),
-                const SizedBox(height: 8),
-                if (g.pronunciation case final p? when p.words.isNotEmpty) ...[
-                  ScoredTranscript(words: p.words),
-                  const SizedBox(height: 8),
-                  const _Legend(),
-                ] else
-                  SelectableText(g.transcript),
-                const SizedBox(height: 16),
-                Text('Góp ý', style: theme.textTheme.titleMedium),
-                MarkdownBody(data: g.feedback),
-              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _itemBody(GradedItem g) => g.item.graded
+      ? _SpeakingGradeView(grade: SpeakingGrade.fromJson(g.item.grading!))
+      : GradingErrorCard(
+          message: g.item.gradingError ?? 'Câu này chưa được ghi âm.');
+}
+
+class _SpeakingGradeView extends StatelessWidget {
+  final SpeakingGrade grade;
+  const _SpeakingGradeView({required this.grade});
+
+  @override
+  Widget build(BuildContext context) {
+    final g = grade;
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (g.warning != null)
+          Card(
+            color: theme.colorScheme.tertiaryContainer,
+            child: ListTile(
+              leading: const Icon(Icons.info_outline),
+              title: Text(g.warning!),
             ),
+          ),
+        BandSummary(overall: g.overall, criteria: g.criteria),
+        const SizedBox(height: 16),
+        Text('Transcript', style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        if (g.pronunciation case final p? when p.words.isNotEmpty) ...[
+          ScoredTranscript(words: p.words),
+          const SizedBox(height: 8),
+          const _Legend(),
+        ] else
+          SelectableText(g.transcript),
+        const SizedBox(height: 16),
+        Text('Góp ý', style: theme.textTheme.titleMedium),
+        MarkdownBody(data: g.feedback),
+      ],
     );
   }
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_template/services/grading/exam_attempt_service.dart';
 import 'package:flutter_template/services/grading/grading_models.dart';
+import 'package:flutter_template/services/grading/grading_remote_service.dart';
 
 const criterionNames = {
   'TR': 'Task Response',
@@ -150,6 +152,118 @@ class GradingOverlay extends StatelessWidget {
             ]),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Một câu đã chấm trong attempt, kèm câu hỏi gốc (nếu tải được đề).
+class GradedItem {
+  final ExamQuestion? question;
+  final AttemptItem item;
+  const GradedItem(this.question, this.item);
+}
+
+class AttemptResult {
+  final Attempt attempt;
+  final List<GradedItem> items;
+  const AttemptResult(this.attempt, this.items);
+}
+
+/// Tải `GET attempts/:id` + đề (để có taskType/part), chỉ giữ câu loại [type].
+Future<AttemptResult> loadAttemptResult(String attemptId, String type) async {
+  final service = ExamAttemptService();
+  final attempt = await service.fetch(attemptId);
+  ExamTest? test;
+  try {
+    test = await service.fetchTest(attempt.testId);
+  } on GradingFailure {
+    test = null; // đề chỉ để gắn nhãn, thiếu vẫn hiện được kết quả
+  }
+  final byId = {for (final q in test?.questions ?? <ExamQuestion>[]) q.id: q};
+  final items = [
+    for (final i in attempt.items)
+      if (test == null || byId[i.questionId]?.type == type)
+        GradedItem(byId[i.questionId], i),
+  ];
+  return AttemptResult(attempt, items);
+}
+
+/// Loading / lỗi + thử lại cho màn kết quả tải từ máy chủ.
+class AttemptResultBuilder extends StatefulWidget {
+  final String attemptId;
+  final String type;
+  final String title;
+  final Widget Function(BuildContext, AttemptResult) builder;
+
+  const AttemptResultBuilder({
+    super.key,
+    required this.attemptId,
+    required this.type,
+    required this.title,
+    required this.builder,
+  });
+
+  @override
+  State<AttemptResultBuilder> createState() => _AttemptResultBuilderState();
+}
+
+class _AttemptResultBuilderState extends State<AttemptResultBuilder> {
+  late Future<AttemptResult> _future = _load();
+
+  Future<AttemptResult> _load() =>
+      loadAttemptResult(widget.attemptId, widget.type);
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<AttemptResult>(
+      future: _future,
+      builder: (context, snap) {
+        if (snap.hasData) return widget.builder(context, snap.data!);
+        return Scaffold(
+          appBar: AppBar(title: Text(widget.title)),
+          body: Center(
+            child: snap.hasError
+                ? Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      const Icon(Icons.error_outline, size: 48),
+                      const SizedBox(height: 12),
+                      Text(
+                        snap.error is GradingFailure
+                            ? (snap.error! as GradingFailure).message
+                            : 'Không tải được kết quả.',
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 16),
+                      FilledButton.icon(
+                        onPressed: () => setState(() => _future = _load()),
+                        icon: const Icon(Icons.refresh),
+                        label: const Text('Thử lại'),
+                      ),
+                    ]),
+                  )
+                : const CircularProgressIndicator(),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Thẻ báo câu chưa chấm được (`grading.error` hoặc chưa làm).
+class GradingErrorCard extends StatelessWidget {
+  final String message;
+  const GradingErrorCard({super.key, required this.message});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Card(
+      color: cs.errorContainer,
+      child: ListTile(
+        leading: Icon(Icons.warning_amber, color: cs.onErrorContainer),
+        title: Text(message, style: TextStyle(color: cs.onErrorContainer)),
       ),
     );
   }
