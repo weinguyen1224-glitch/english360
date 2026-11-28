@@ -1,0 +1,40 @@
+{
+  "slug": "speaking-01",
+  "title": "Hometown, Memorable Place & Urbanization",
+  "skill": "speaking",
+  "level": "B2",
+  "durationMin": 14,
+  "sections": [
+    {
+      "title": "Part 1, Part 2 & Part 3",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 1,
+          "prepSec": 0,
+          "speakSec": 45,
+          "prompt": "Where is your hometown, and what do you like most about living there?",
+          "tags": ["speaking-part1", "hometown"]
+        },
+        {
+          "type": "speaking",
+          "part": 2,
+          "prepSec": 60,
+          "speakSec": 120,
+          "prompt": "Describe a quiet place you like to visit. You should say: where it is, how often you go there, what you do there, and explain why you find it relaxing.",
+          "tags": ["speaking-part2", "places"]
+        },
+        {
+          "type": "speaking",
+          "part": 3,
+          "prepSec": 0,
+          "speakSec": 60,
+          "prompt": "How have cities changed over the past few decades, and why is green space important in modern urban planning?",
+          "tags": ["speaking-part3", "urbanization"]
+        }
+      ]
+    }
+  ]
+}

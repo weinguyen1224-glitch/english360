@@ -1,0 +1,46 @@
+{
+  "slug": "reading-03",
+  "title": "Ocean Microplastics and Marine Ecosystems",
+  "skill": "reading",
+  "level": "C1",
+  "durationMin": 60,
+  "sections": [
+    {
+      "title": "Passage 1: Invisible Pollutants",
+      "passage": "Microplastics—plastic fragments smaller than five millimeters—have been detected from coastal estuaries to the deepest ocean trenches. Primary microplastics enter waterways directly as industrial pellets or synthetic fibers shed during laundry cycles, whereas secondary microplastics result from the gradual breakdown of larger debris under ultraviolet sunlight and wave action. Marine filter feeders such as mussels and baleen whales inadvertently ingest these particles, raising concerns about physical blockage and chemical transfer along the food web. Although biodegradable bioplastics are often promoted as a solution, marine biologists caution that many bioplastics only decompose rapidly in high-temperature industrial composters rather than cold seawater.",
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "How are secondary microplastics formed?",
+          "options": [
+            "They are manufactured at microscopic sizes for cosmetics",
+            "They break down from larger plastic items due to sunlight and waves",
+            "They are produced naturally by marine filter feeders",
+            "They originate exclusively from industrial composters"
+          ],
+          "answer": "They break down from larger plastic items due to sunlight and waves",
+          "tags": ["detail", "environment"]
+        },
+        {
+          "type": "tfng",
+          "prompt": "All biodegradable bioplastics break down quickly in cold ocean water.",
+          "answer": "FALSE",
+          "tags": ["tfng", "environment"]
+        },
+        {
+          "type": "tfng",
+          "prompt": "Microplastics have been found in the deepest parts of the ocean.",
+          "answer": "TRUE",
+          "tags": ["tfng", "environment"]
+        },
+        {
+          "type": "fill",
+          "prompt": "Fragments of plastic smaller than five ___ are classified as microplastics.",
+          "answer": ["millimeters", "millimetres"],
+          "tags": ["fill-blank", "science"]
+        }
+      ]
+    }
+  ]
+}

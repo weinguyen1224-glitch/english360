@@ -1,0 +1,40 @@
+{
+  "slug": "speaking-04",
+  "title": "Reading Habits, Influential Book & Media",
+  "skill": "speaking",
+  "level": "B2",
+  "durationMin": 14,
+  "sections": [
+    {
+      "title": "Part 1, Part 2 & Part 3",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "speaking",
+          "part": 1,
+          "prepSec": 0,
+          "speakSec": 45,
+          "prompt": "Do you prefer reading printed books or e-books? When do you usually find time to read?",
+          "tags": ["speaking-part1", "reading"]
+        },
+        {
+          "type": "speaking",
+          "part": 2,
+          "prepSec": 60,
+          "speakSec": 120,
+          "prompt": "Describe a book or article that taught you something important. You should say: what it was about, why you chose to read it, what you learned from it, and explain why you would recommend it to others.",
+          "tags": ["speaking-part2", "books"]
+        },
+        {
+          "type": "speaking",
+          "part": 3,
+          "prepSec": 0,
+          "speakSec": 60,
+          "prompt": "Why do young people today spend less time reading long books compared with previous generations? How can schools encourage reading?",
+          "tags": ["speaking-part3", "media"]
+        }
+      ]
+    }
+  ]
+}

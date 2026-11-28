@@ -1,0 +1,3016 @@
+{
+  "slug": "quiz-bank-01",
+  "title": "English360 General Quiz Bank (200 Questions)",
+  "skill": "reading",
+  "level": "B2",
+  "durationMin": 0,
+  "sections": [
+    {
+      "title": "200-Question Practice Bank",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "mcq",
+          "prompt": "She ___ to London three times this year.",
+          "options": [
+            "has been",
+            "went",
+            "is going",
+            "had been"
+          ],
+          "answer": "has been",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "By the time we arrived, the train ___.",
+          "options": [
+            "already left",
+            "had already left",
+            "has already left",
+            "was leaving"
+          ],
+          "answer": "had already left",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Water ___ at 100 degrees Celsius at sea level.",
+          "options": [
+            "is boiling",
+            "boils",
+            "boiled",
+            "has boiled"
+          ],
+          "answer": "boils",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Listen! Someone ___ at the front door.",
+          "options": [
+            "knocks",
+            "knocked",
+            "is knocking",
+            "has knocked"
+          ],
+          "answer": "is knocking",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "I ___ my keys; I cannot open the door now.",
+          "options": [
+            "lost",
+            "have lost",
+            "had lost",
+            "am losing"
+          ],
+          "answer": "have lost",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "At 8 p.m. yesterday, they ___ dinner with their guests.",
+          "options": [
+            "had",
+            "were having",
+            "have had",
+            "are having"
+          ],
+          "answer": "were having",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Next month, our company ___ a new branch in Da Nang.",
+          "options": [
+            "opens",
+            "opened",
+            "will open",
+            "has opened"
+          ],
+          "answer": "will open",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "He ___ in this hospital since he graduated in 2018.",
+          "options": [
+            "worked",
+            "has worked",
+            "is working",
+            "works"
+          ],
+          "answer": "has worked",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "While I ___ to work, I saw an old classmate.",
+          "options": [
+            "walked",
+            "was walking",
+            "am walking",
+            "have walked"
+          ],
+          "answer": "was walking",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "This time tomorrow, we ___ over the Pacific Ocean.",
+          "options": [
+            "will fly",
+            "will be flying",
+            "fly",
+            "are flying"
+          ],
+          "answer": "will be flying",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Before she moved to Hanoi, she ___ in Hue for five years.",
+          "options": [
+            "lived",
+            "had lived",
+            "has lived",
+            "lives"
+          ],
+          "answer": "had lived",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Look at those dark clouds! It ___ soon.",
+          "options": [
+            "is going to rain",
+            "rains",
+            "rained",
+            "has rained"
+          ],
+          "answer": "is going to rain",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "How long ___ you ___ English before you took the IELTS test?",
+          "options": [
+            "have / studied",
+            "had / studied",
+            "did / study",
+            "are / studying"
+          ],
+          "answer": "had / studied",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "He usually ___ coffee in the morning, but today he is drinking tea.",
+          "options": [
+            "drink",
+            "drinks",
+            "is drinking",
+            "drank"
+          ],
+          "answer": "drinks",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "By 2030, researchers ___ a more efficient battery.",
+          "options": [
+            "will have developed",
+            "develop",
+            "developed",
+            "are developing"
+          ],
+          "answer": "will have developed",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She ___ the report for two hours and still hasn't finished.",
+          "options": [
+            "wrote",
+            "has been writing",
+            "is writing",
+            "writes"
+          ],
+          "answer": "has been writing",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "When I was a child, we ___ to the beach every summer.",
+          "options": [
+            "use to go",
+            "used to go",
+            "are used to go",
+            "were used to go"
+          ],
+          "answer": "used to go",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The museum ___ at 9 a.m. every day except Monday.",
+          "options": [
+            "open",
+            "opens",
+            "is opening",
+            "has opened"
+          ],
+          "answer": "opens",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "I ___ you as soon as the plane lands.",
+          "options": [
+            "call",
+            "will call",
+            "called",
+            "am calling"
+          ],
+          "answer": "will call",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "They ___ each other since they were in primary school.",
+          "options": [
+            "know",
+            "knew",
+            "have known",
+            "are knowing"
+          ],
+          "answer": "have known",
+          "tags": [
+            "tenses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "If it rains tomorrow, we ___ the picnic.",
+          "options": [
+            "cancel",
+            "will cancel",
+            "would cancel",
+            "cancelled"
+          ],
+          "answer": "will cancel",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "If I ___ you, I would accept that scholarship immediately.",
+          "options": [
+            "am",
+            "was",
+            "were",
+            "have been"
+          ],
+          "answer": "were",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "If she had studied harder, she ___ the exam.",
+          "options": [
+            "would pass",
+            "passed",
+            "would have passed",
+            "will pass"
+          ],
+          "answer": "would have passed",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "If you heat ice, it ___.",
+          "options": [
+            "melts",
+            "will melt",
+            "would melt",
+            "melted"
+          ],
+          "answer": "melts",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Unless you ___ now, you will miss the last bus.",
+          "options": [
+            "leave",
+            "left",
+            "will leave",
+            "don't leave"
+          ],
+          "answer": "leave",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "I would travel around the world if I ___ enough money.",
+          "options": [
+            "have",
+            "had",
+            "will have",
+            "had had"
+          ],
+          "answer": "had",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Had they left earlier, they ___ stuck in traffic.",
+          "options": [
+            "wouldn't be",
+            "won't be",
+            "wouldn't have been",
+            "aren't"
+          ],
+          "answer": "wouldn't have been",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Provided that you ___ the rules, you can join the club.",
+          "options": [
+            "follow",
+            "followed",
+            "will follow",
+            "had followed"
+          ],
+          "answer": "follow",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "If he hadn't missed his flight, he ___ in Tokyo now.",
+          "options": [
+            "would be",
+            "will be",
+            "is",
+            "was"
+          ],
+          "answer": "would be",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Suppose you ___ a million dollars, what would you buy first?",
+          "options": [
+            "win",
+            "won",
+            "had won",
+            "will win"
+          ],
+          "answer": "won",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "If plants don't get enough sunlight, they ___.",
+          "options": [
+            "die",
+            "died",
+            "would die",
+            "are dying"
+          ],
+          "answer": "die",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She wouldn't have been late if her alarm ___.",
+          "options": [
+            "rang",
+            "had rung",
+            "rings",
+            "would ring"
+          ],
+          "answer": "had rung",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Should you need any assistance, please ___ the reception desk.",
+          "options": [
+            "contact",
+            "contacted",
+            "would contact",
+            "contacting"
+          ],
+          "answer": "contact",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Were I in charge of the project, I ___ more engineers.",
+          "options": [
+            "hire",
+            "will hire",
+            "would hire",
+            "hired"
+          ],
+          "answer": "would hire",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "You won't improve your speaking ___ you practice every day.",
+          "options": [
+            "if",
+            "unless",
+            "provided",
+            "as long as"
+          ],
+          "answer": "unless",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "If we had a map, we ___ lost right now.",
+          "options": [
+            "wouldn't be",
+            "won't be",
+            "aren't",
+            "weren't"
+          ],
+          "answer": "wouldn't be",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "As long as you ___ your receipt, you can exchange the item.",
+          "options": [
+            "keep",
+            "kept",
+            "will keep",
+            "had kept"
+          ],
+          "answer": "keep",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "If the weather ___ nice yesterday, we could have gone hiking.",
+          "options": [
+            "was",
+            "were",
+            "had been",
+            "is"
+          ],
+          "answer": "had been",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Even if he apologizes, I ___ forgive him easily.",
+          "options": [
+            "won't",
+            "wouldn't",
+            "didn't",
+            "haven't"
+          ],
+          "answer": "won't",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "If I had known about the traffic jam, I ___ another route.",
+          "options": [
+            "took",
+            "would take",
+            "would have taken",
+            "will take"
+          ],
+          "answer": "would have taken",
+          "tags": [
+            "conditionals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The new bridge ___ next year.",
+          "options": [
+            "will build",
+            "will be built",
+            "is building",
+            "has built"
+          ],
+          "answer": "will be built",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "This novel ___ by a famous Vietnamese author in 2010.",
+          "options": [
+            "wrote",
+            "was written",
+            "is written",
+            "has been written"
+          ],
+          "answer": "was written",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The classroom ___ at the moment.",
+          "options": [
+            "is cleaning",
+            "is being cleaned",
+            "cleans",
+            "was cleaned"
+          ],
+          "answer": "is being cleaned",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "All applications must ___ before Friday.",
+          "options": [
+            "submit",
+            "be submitted",
+            "submitted",
+            "be submitting"
+          ],
+          "answer": "be submitted",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Hundreds of trees ___ in the park so far.",
+          "options": [
+            "have planted",
+            "have been planted",
+            "were planting",
+            "are planting"
+          ],
+          "answer": "have been planted",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The package ___ when I arrived at the office.",
+          "options": [
+            "was delivering",
+            "was being delivered",
+            "delivered",
+            "is delivered"
+          ],
+          "answer": "was being delivered",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "English ___ as a global language in business and science.",
+          "options": [
+            "speaks",
+            "is spoken",
+            "spoke",
+            "was speaking"
+          ],
+          "answer": "is spoken",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The suspect ___ by the police last night.",
+          "options": [
+            "arrested",
+            "was arrested",
+            "has arrested",
+            "is arrested"
+          ],
+          "answer": "was arrested",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "This software needs ___ regularly for security.",
+          "options": [
+            "updating",
+            "to update",
+            "be updated",
+            "updated"
+          ],
+          "answer": "updating",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "He dislikes ___ what to do by strangers.",
+          "options": [
+            "telling",
+            "being told",
+            "to tell",
+            "told"
+          ],
+          "answer": "being told",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The report had already ___ before the meeting started.",
+          "options": [
+            "finished",
+            "been finished",
+            "finishing",
+            "be finished"
+          ],
+          "answer": "been finished",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "A cure for the disease ___ by scientists.",
+          "options": [
+            "is being searched for",
+            "is searching for",
+            "searched for",
+            "has searched"
+          ],
+          "answer": "is being searched for",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The museum ___ by over a million tourists last year.",
+          "options": [
+            "visited",
+            "was visited",
+            "has visited",
+            "is visited"
+          ],
+          "answer": "was visited",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The broken window ___ by tomorrow afternoon.",
+          "options": [
+            "will repair",
+            "will have been repaired",
+            "repairs",
+            "is repairing"
+          ],
+          "answer": "will have been repaired",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She was made ___ for two hours in the waiting room.",
+          "options": [
+            "wait",
+            "to wait",
+            "waiting",
+            "waited"
+          ],
+          "answer": "to wait",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Nobody ___ to enter the laboratory without a badge.",
+          "options": [
+            "allows",
+            "is allowed",
+            "allowed",
+            "is allowing"
+          ],
+          "answer": "is allowed",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The letter ought to ___ by registered mail.",
+          "options": [
+            "send",
+            "be sent",
+            "sent",
+            "be sending"
+          ],
+          "answer": "be sent",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Our house ___ painted when the storm hit.",
+          "options": [
+            "was",
+            "was being",
+            "has been",
+            "is"
+          ],
+          "answer": "was being",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "It is widely ___ that exercise improves mental health.",
+          "options": [
+            "believed",
+            "believing",
+            "believe",
+            "to believe"
+          ],
+          "answer": "believed",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The invitations ___ out two weeks ago.",
+          "options": [
+            "sent",
+            "were sent",
+            "have sent",
+            "are sent"
+          ],
+          "answer": "were sent",
+          "tags": [
+            "passive-voice",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The woman ___ lives next door is a surgeon.",
+          "options": [
+            "which",
+            "who",
+            "whom",
+            "whose"
+          ],
+          "answer": "who",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "This is the laptop ___ I bought last week.",
+          "options": [
+            "who",
+            "where",
+            "which",
+            "whose"
+          ],
+          "answer": "which",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The city ___ I was born has changed dramatically.",
+          "options": [
+            "which",
+            "where",
+            "who",
+            "that"
+          ],
+          "answer": "where",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The student ___ essay won the prize is from class 12A.",
+          "options": [
+            "who",
+            "whom",
+            "whose",
+            "which"
+          ],
+          "answer": "whose",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "I still remember the day ___ we first met.",
+          "options": [
+            "where",
+            "when",
+            "which",
+            "whose"
+          ],
+          "answer": "when",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Mr. Nam, ___ is our team leader, has ten years of experience.",
+          "options": [
+            "that",
+            "who",
+            "whom",
+            "which"
+          ],
+          "answer": "who",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She gave me the reason ___ she couldn't attend the conference.",
+          "options": [
+            "why",
+            "which",
+            "where",
+            "who"
+          ],
+          "answer": "why",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The hotel in ___ we stayed overlooked the bay.",
+          "options": [
+            "that",
+            "which",
+            "where",
+            "what"
+          ],
+          "answer": "which",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "He failed the driving test, ___ surprised everyone.",
+          "options": [
+            "that",
+            "what",
+            "which",
+            "who"
+          ],
+          "answer": "which",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The man to ___ you spoke is the general manager.",
+          "options": [
+            "who",
+            "whom",
+            "that",
+            "whose"
+          ],
+          "answer": "whom",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Everything ___ he said during the interview was true.",
+          "options": [
+            "which",
+            "that",
+            "who",
+            "whom"
+          ],
+          "answer": "that",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The restaurant ___ serves vegan food is closed today.",
+          "options": [
+            "who",
+            "which",
+            "where",
+            "whose"
+          ],
+          "answer": "which",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "My sister, ___ lives in Melbourne, is visiting us next month.",
+          "options": [
+            "that",
+            "who",
+            "whom",
+            "which"
+          ],
+          "answer": "who",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Do you know the boy ___ bicycle was stolen?",
+          "options": [
+            "who",
+            "whom",
+            "whose",
+            "which"
+          ],
+          "answer": "whose",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The book ___ I am reading is about climate change.",
+          "options": [
+            "who",
+            "where",
+            "that",
+            "whose"
+          ],
+          "answer": "that",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "There are few people ___ understand this complex theory.",
+          "options": [
+            "which",
+            "who",
+            "whose",
+            "where"
+          ],
+          "answer": "who",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "This is the best coffee ___ I have ever tasted.",
+          "options": [
+            "what",
+            "that",
+            "who",
+            "where"
+          ],
+          "answer": "that",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The factory ___ my father worked for 20 years has closed.",
+          "options": [
+            "which",
+            "where",
+            "who",
+            "whose"
+          ],
+          "answer": "where",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She has two brothers, both of ___ are doctors.",
+          "options": [
+            "who",
+            "whom",
+            "which",
+            "that"
+          ],
+          "answer": "whom",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "I don't know ___ caused the system to crash.",
+          "options": [
+            "that",
+            "what",
+            "which",
+            "whoever"
+          ],
+          "answer": "what",
+          "tags": [
+            "relative-clauses",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "You ___ wear a helmet when riding a motorbike; it's the law.",
+          "options": [
+            "might",
+            "must",
+            "could",
+            "may"
+          ],
+          "answer": "must",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She ___ be at home because all the lights are off.",
+          "options": [
+            "must",
+            "can't",
+            "should",
+            "may"
+          ],
+          "answer": "can't",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "___ I borrow your dictionary for a minute?",
+          "options": [
+            "Must",
+            "Should",
+            "May",
+            "Would"
+          ],
+          "answer": "May",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "You ___ have told me earlier; now it's too late.",
+          "options": [
+            "must",
+            "should",
+            "can",
+            "will"
+          ],
+          "answer": "should",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "He ___ speak three languages fluently when he was ten.",
+          "options": [
+            "can",
+            "could",
+            "may",
+            "must"
+          ],
+          "answer": "could",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "We ___ hurry; the train doesn't leave for another hour.",
+          "options": [
+            "mustn't",
+            "don't have to",
+            "can't",
+            "shouldn't"
+          ],
+          "answer": "don't have to",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Look at his wet coat. It ___ be raining heavily outside.",
+          "options": [
+            "must",
+            "can't",
+            "needn't",
+            "wouldn't"
+          ],
+          "answer": "must",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "You ___ touch those wires; they carry high voltage.",
+          "options": [
+            "don't have to",
+            "mustn't",
+            "needn't",
+            "couldn't"
+          ],
+          "answer": "mustn't",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "They ___ have arrived by now, but their flight was delayed.",
+          "options": [
+            "ought to",
+            "can't",
+            "needn't",
+            "mustn't"
+          ],
+          "answer": "ought to",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "I ___ rather stay at home tonight than go to the cinema.",
+          "options": [
+            "had",
+            "would",
+            "could",
+            "should"
+          ],
+          "answer": "would",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "You ___ better see a doctor if the fever persists.",
+          "options": [
+            "would",
+            "had",
+            "should",
+            "must"
+          ],
+          "answer": "had",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She ___ have left her phone on the bus, though she isn't sure.",
+          "options": [
+            "must",
+            "might",
+            "can't",
+            "should"
+          ],
+          "answer": "might",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Passengers ___ remain seated until the seatbelt sign is off.",
+          "options": [
+            "must",
+            "might",
+            "could",
+            "would"
+          ],
+          "answer": "must",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "We ___ bring umbrellas; the forecast says it's completely dry.",
+          "options": [
+            "mustn't",
+            "needn't",
+            "can't",
+            "shouldn't"
+          ],
+          "answer": "needn't",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "___ you mind opening the window for some fresh air?",
+          "options": [
+            "Could",
+            "Would",
+            "Should",
+            "May"
+          ],
+          "answer": "Would",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "He ___ be tired after running a full marathon.",
+          "options": [
+            "must",
+            "can't",
+            "needn't",
+            "used to"
+          ],
+          "answer": "must",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "I ___ swim across the river when I was younger.",
+          "options": [
+            "was able to",
+            "must",
+            "had better",
+            "ought"
+          ],
+          "answer": "was able to",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Students ___ use calculators during this part of the exam.",
+          "options": [
+            "are not allowed to",
+            "needn't",
+            "don't have to",
+            "might not"
+          ],
+          "answer": "are not allowed to",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She ___ have forgotten the meeting; I reminded her twice.",
+          "options": [
+            "can't",
+            "must",
+            "needn't",
+            "would"
+          ],
+          "answer": "can't",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "If you want to lose weight, you ___ eat more vegetables.",
+          "options": [
+            "should",
+            "mustn't",
+            "can't",
+            "needn't"
+          ],
+          "answer": "should",
+          "tags": [
+            "modals",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She is very interested ___ learning about astronomy.",
+          "options": [
+            "on",
+            "in",
+            "at",
+            "for"
+          ],
+          "answer": "in",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The meeting has been postponed ___ next Monday.",
+          "options": [
+            "until",
+            "for",
+            "at",
+            "in"
+          ],
+          "answer": "until",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "He apologized ___ being late for the presentation.",
+          "options": [
+            "about",
+            "for",
+            "of",
+            "with"
+          ],
+          "answer": "for",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Are you familiar ___ this accounting software?",
+          "options": [
+            "to",
+            "with",
+            "for",
+            "at"
+          ],
+          "answer": "with",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The train arrived ___ the station right on schedule.",
+          "options": [
+            "to",
+            "at",
+            "in",
+            "on"
+          ],
+          "answer": "at",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She depends ___ her parents for tuition fees.",
+          "options": [
+            "in",
+            "at",
+            "on",
+            "of"
+          ],
+          "answer": "on",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "He was accused ___ stealing confidential files.",
+          "options": [
+            "for",
+            "with",
+            "of",
+            "about"
+          ],
+          "answer": "of",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The book consists ___ twelve chapters.",
+          "options": [
+            "in",
+            "of",
+            "with",
+            "from"
+          ],
+          "answer": "of",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "I am looking forward ___ hearing from you soon.",
+          "options": [
+            "at",
+            "for",
+            "to",
+            "in"
+          ],
+          "answer": "to",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She is capable ___ solving complex math problems.",
+          "options": [
+            "of",
+            "for",
+            "with",
+            "in"
+          ],
+          "answer": "of",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The flight was cancelled due ___ severe weather.",
+          "options": [
+            "for",
+            "to",
+            "of",
+            "from"
+          ],
+          "answer": "to",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "He succeeded ___ passing the bar exam on his first try.",
+          "options": [
+            "at",
+            "on",
+            "in",
+            "for"
+          ],
+          "answer": "in",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "This region is famous ___ its ancient temples.",
+          "options": [
+            "with",
+            "for",
+            "of",
+            "at"
+          ],
+          "answer": "for",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Please concentrate ___ your own work.",
+          "options": [
+            "at",
+            "in",
+            "on",
+            "to"
+          ],
+          "answer": "on",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She is married ___ a software engineer.",
+          "options": [
+            "with",
+            "to",
+            "for",
+            "by"
+          ],
+          "answer": "to",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The new policy will take effect ___ January 1st.",
+          "options": [
+            "at",
+            "in",
+            "on",
+            "by"
+          ],
+          "answer": "on",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "He insisted ___ paying for the entire meal.",
+          "options": [
+            "on",
+            "in",
+            "at",
+            "to"
+          ],
+          "answer": "on",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "We need to protect endangered species ___ extinction.",
+          "options": [
+            "of",
+            "from",
+            "with",
+            "against"
+          ],
+          "answer": "from",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The difference ___ the two designs is barely noticeable.",
+          "options": [
+            "among",
+            "between",
+            "from",
+            "with"
+          ],
+          "answer": "between",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She is responsible ___ managing the marketing budget.",
+          "options": [
+            "to",
+            "with",
+            "for",
+            "of"
+          ],
+          "answer": "for",
+          "tags": [
+            "prepositions",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "___ the heavy rain, the outdoor concert went ahead.",
+          "options": [
+            "Although",
+            "Despite",
+            "Because",
+            "However"
+          ],
+          "answer": "Despite",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She studied very hard; ___, she passed with distinction.",
+          "options": [
+            "nevertheless",
+            "consequently",
+            "however",
+            "although"
+          ],
+          "answer": "consequently",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "___ he was tired, he stayed up to finish the assignment.",
+          "options": [
+            "Despite",
+            "In spite of",
+            "Although",
+            "Because of"
+          ],
+          "answer": "Although",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "I like classical music, ___ my brother prefers rock.",
+          "options": [
+            "whereas",
+            "therefore",
+            "moreover",
+            "because"
+          ],
+          "answer": "whereas",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "We took a taxi ___ miss the opening ceremony.",
+          "options": [
+            "so as to",
+            "in order not to",
+            "so that",
+            "for not"
+          ],
+          "answer": "in order not to",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The hotel was expensive; ___, the service was disappointing.",
+          "options": [
+            "moreover",
+            "therefore",
+            "however",
+            "consequently"
+          ],
+          "answer": "however",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "___ her lack of experience, she performed remarkably well.",
+          "options": [
+            "Although",
+            "Even though",
+            "In spite of",
+            "Because"
+          ],
+          "answer": "In spite of",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "You can pay either in cash ___ by credit card.",
+          "options": [
+            "and",
+            "or",
+            "nor",
+            "but"
+          ],
+          "answer": "or",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Neither the manager ___ the assistants were aware of the issue.",
+          "options": [
+            "or",
+            "and",
+            "nor",
+            "but"
+          ],
+          "answer": "nor",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "He speaks not only French ___ also Spanish.",
+          "options": [
+            "and",
+            "but",
+            "or",
+            "nor"
+          ],
+          "answer": "but",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The project failed ___ poor communication among team members.",
+          "options": [
+            "because",
+            "due to",
+            "although",
+            "since"
+          ],
+          "answer": "due to",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "___ you finish early, we can grab dinner together.",
+          "options": [
+            "Unless",
+            "Provided that",
+            "Despite",
+            "Whereas"
+          ],
+          "answer": "Provided that",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Electric cars reduce emissions; ___, they require charging infrastructure.",
+          "options": [
+            "in addition",
+            "on the other hand",
+            "as a result",
+            "similarly"
+          ],
+          "answer": "on the other hand",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She brought a jacket ___ it got chilly in the evening.",
+          "options": [
+            "in case",
+            "unless",
+            "although",
+            "so that"
+          ],
+          "answer": "in case",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "___ the high cost, solar panels save money in the long run.",
+          "options": [
+            "Notwithstanding",
+            "Because",
+            "Since",
+            "Therefore"
+          ],
+          "answer": "Notwithstanding",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "He turned down the offer ___ the salary was quite generous.",
+          "options": [
+            "despite",
+            "even though",
+            "because of",
+            "in case"
+          ],
+          "answer": "even though",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The software is fast; ___, it is very easy to learn.",
+          "options": [
+            "however",
+            "furthermore",
+            "otherwise",
+            "instead"
+          ],
+          "answer": "furthermore",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Write down the address ___ you forget it.",
+          "options": [
+            "so that",
+            "lest",
+            "in order to",
+            "because of"
+          ],
+          "answer": "lest",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "___ had the bell rung than the students rushed out.",
+          "options": [
+            "Hardly",
+            "No sooner",
+            "Scarcely",
+            "Not only"
+          ],
+          "answer": "No sooner",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Not only ___ the marathon, but he also set a personal record.",
+          "options": [
+            "he finished",
+            "did he finish",
+            "finished he",
+            "he did finish"
+          ],
+          "answer": "did he finish",
+          "tags": [
+            "connectors",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Solar and wind power are examples of ___ energy.",
+          "options": [
+            "renewable",
+            "fossil",
+            "finite",
+            "disposable"
+          ],
+          "answer": "renewable",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Factories must reduce their carbon ___ to slow global warming.",
+          "options": [
+            "emissions",
+            "absorptions",
+            "rotations",
+            "infections"
+          ],
+          "answer": "emissions",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Many coastal cities are ___ to rising sea levels.",
+          "options": [
+            "immune",
+            "vulnerable",
+            "indifferent",
+            "resistant"
+          ],
+          "answer": "vulnerable",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Deforestation threatens the ___ of thousands of forest species.",
+          "options": [
+            "habitat",
+            "furniture",
+            "altitude",
+            "gravity"
+          ],
+          "answer": "habitat",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "AI algorithms can ___ large datasets in seconds.",
+          "options": [
+            "process",
+            "hesitate",
+            "evaporate",
+            "postpone"
+          ],
+          "answer": "process",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Users should enable two-factor ___ to protect their accounts.",
+          "options": [
+            "authentication",
+            "decoration",
+            "transportation",
+            "punctuation"
+          ],
+          "answer": "authentication",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The new smartphone battery has a much longer ___.",
+          "options": [
+            "lifespan",
+            "landscape",
+            "headline",
+            "shortcut"
+          ],
+          "answer": "lifespan",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Public transport helps ___ traffic congestion in big cities.",
+          "options": [
+            "aggravate",
+            "alleviate",
+            "ignore",
+            "multiply"
+          ],
+          "answer": "alleviate",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Recycling plastic bottles helps ___ natural resources.",
+          "options": [
+            "conserve",
+            "consume",
+            "destroy",
+            "abandon"
+          ],
+          "answer": "conserve",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Cloud computing allows teams to ___ on documents in real time.",
+          "options": [
+            "collaborate",
+            "collide",
+            "collapse",
+            "complicate"
+          ],
+          "answer": "collaborate",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Scientists are warning about the ___ consequences of ocean acidification.",
+          "options": [
+            "irreversible",
+            "irrelevant",
+            "invisible",
+            "informal"
+          ],
+          "answer": "irreversible",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Cybersecurity experts discovered a critical ___ in the browser.",
+          "options": [
+            "vulnerability",
+            "hospitality",
+            "popularity",
+            "punctuality"
+          ],
+          "answer": "vulnerability",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The government launched a campaign to promote ___ agriculture.",
+          "options": [
+            "sustainable",
+            "temporary",
+            "fragile",
+            "arbitrary"
+          ],
+          "answer": "sustainable",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Automation may ___ certain repetitive jobs in manufacturing.",
+          "options": [
+            "displace",
+            "display",
+            "dispute",
+            "dispose"
+          ],
+          "answer": "displace",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Air pollution can have a ___ effect on respiratory health.",
+          "options": [
+            "detrimental",
+            "beneficial",
+            "trivial",
+            "cheerful"
+          ],
+          "answer": "detrimental",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Software updates often include patches to ___ known bugs.",
+          "options": [
+            "rectify",
+            "magnify",
+            "testify",
+            "justify"
+          ],
+          "answer": "rectify",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Wildfires have caused widespread ___ across the region.",
+          "options": [
+            "devastation",
+            "celebration",
+            "hesitation",
+            "negotiation"
+          ],
+          "answer": "devastation",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Modern sensors can ___ subtle changes in air quality.",
+          "options": [
+            "detect",
+            "detest",
+            "detach",
+            "dictate"
+          ],
+          "answer": "detect",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Switching to LED bulbs significantly lowers electricity ___.",
+          "options": [
+            "consumption",
+            "assumption",
+            "resumption",
+            "presumption"
+          ],
+          "answer": "consumption",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The startup developed an ___ solution for filtering wastewater.",
+          "options": [
+            "innovative",
+            "imitative",
+            "inactive",
+            "indecisive"
+          ],
+          "answer": "innovative",
+          "tags": [
+            "vocab-environment-tech",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She received a full ___ to study engineering at university.",
+          "options": [
+            "scholarship",
+            "membership",
+            "ownership",
+            "leadership"
+          ],
+          "answer": "scholarship",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Good time management is essential for meeting tight ___.",
+          "options": [
+            "deadlines",
+            "headlines",
+            "airlines",
+            "outlines"
+          ],
+          "answer": "deadlines",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Many graduates struggle to find jobs that match their ___.",
+          "options": [
+            "qualifications",
+            "celebrations",
+            "decorations",
+            "migrations"
+          ],
+          "answer": "qualifications",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The internship gave him valuable ___ experience in marketing.",
+          "options": [
+            "hands-on",
+            "short-term",
+            "outdated",
+            "theoretical"
+          ],
+          "answer": "hands-on",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Employers value candidates who show ___ and problem-solving skills.",
+          "options": [
+            "initiative",
+            "hesitation",
+            "indifference",
+            "reluctance"
+          ],
+          "answer": "initiative",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Universities should encourage critical ___ rather than rote memorization.",
+          "options": [
+            "thinking",
+            "blinking",
+            "shrinking",
+            "sinking"
+          ],
+          "answer": "thinking",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "He was ___ to senior manager after five years of hard work.",
+          "options": [
+            "promoted",
+            "demoted",
+            "dismissed",
+            "resigned"
+          ],
+          "answer": "promoted",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Online courses offer greater ___ for working adults.",
+          "options": [
+            "flexibility",
+            "hostility",
+            "rigidity",
+            "fragility"
+          ],
+          "answer": "flexibility",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The professor asked students to ___ their sources properly.",
+          "options": [
+            "cite",
+            "site",
+            "sight",
+            "sigh"
+          ],
+          "answer": "cite",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "A balanced workload helps prevent employee ___.",
+          "options": [
+            "burnout",
+            "turnout",
+            "checkout",
+            "breakout"
+          ],
+          "answer": "burnout",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The curriculum was ___ to include data science modules.",
+          "options": [
+            "revised",
+            "revived",
+            "reversed",
+            "revolved"
+          ],
+          "answer": "revised",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Effective ___ between departments improves productivity.",
+          "options": [
+            "coordination",
+            "isolation",
+            "hesitation",
+            "speculation"
+          ],
+          "answer": "coordination",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She decided to ___ a career in renewable energy.",
+          "options": [
+            "pursue",
+            "persuade",
+            "persecute",
+            "prosecute"
+          ],
+          "answer": "pursue",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Attendance at the safety workshop is ___ for all new staff.",
+          "options": [
+            "mandatory",
+            "optional",
+            "casual",
+            "trivial"
+          ],
+          "answer": "mandatory",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Peer ___ helps researchers verify the quality of academic papers.",
+          "options": [
+            "review",
+            "preview",
+            "interview",
+            "overview"
+          ],
+          "answer": "review",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "He had to ___ from his position due to health reasons.",
+          "options": [
+            "resign",
+            "assign",
+            "design",
+            "sign"
+          ],
+          "answer": "resign",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Vocational training equips students with ___ trade skills.",
+          "options": [
+            "practical",
+            "imaginary",
+            "abstract",
+            "obsolete"
+          ],
+          "answer": "practical",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The company offers a competitive ___ package and health insurance.",
+          "options": [
+            "compensation",
+            "conversation",
+            "conservation",
+            "condensation"
+          ],
+          "answer": "compensation",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Lifelong learning enables workers to ___ to rapid industry changes.",
+          "options": [
+            "adapt",
+            "adopt",
+            "adept",
+            "admit"
+          ],
+          "answer": "adapt",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Her thesis made a significant ___ to linguistic research.",
+          "options": [
+            "contribution",
+            "distribution",
+            "attribution",
+            "substitution"
+          ],
+          "answer": "contribution",
+          "tags": [
+            "vocab-education-work",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "We need to ___ a decision before the end of the week.",
+          "options": [
+            "make",
+            "do",
+            "take",
+            "give"
+          ],
+          "answer": "make",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She ___ a lot of effort into organizing the charity event.",
+          "options": [
+            "put",
+            "did",
+            "made",
+            "took"
+          ],
+          "answer": "put",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Could you ___ me a favor and proofread this email?",
+          "options": [
+            "make",
+            "do",
+            "give",
+            "have"
+          ],
+          "answer": "do",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The new policy had a positive ___ on local businesses.",
+          "options": [
+            "impact",
+            "contact",
+            "compact",
+            "extract"
+          ],
+          "answer": "impact",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "He ___ advantage of the free workshop to learn Python.",
+          "options": [
+            "made",
+            "did",
+            "took",
+            "had"
+          ],
+          "answer": "took",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "It is important to ___ attention to detail when editing.",
+          "options": [
+            "pay",
+            "give",
+            "make",
+            "take"
+          ],
+          "answer": "pay",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The committee ___ an agreement after hours of negotiation.",
+          "options": [
+            "reached",
+            "arrived",
+            "achieved",
+            "succeeded"
+          ],
+          "answer": "reached",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Please ___ in mind that the deadline cannot be extended.",
+          "options": [
+            "keep",
+            "hold",
+            "stay",
+            "take"
+          ],
+          "answer": "keep",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She ___ a valid point about the cost of maintenance.",
+          "options": [
+            "did",
+            "raised",
+            "grew",
+            "lifted"
+          ],
+          "answer": "raised",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Regular exercise ___ a crucial role in preventing heart disease.",
+          "options": [
+            "plays",
+            "acts",
+            "does",
+            "makes"
+          ],
+          "answer": "plays",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "I am afraid I have ___ track of time while reading.",
+          "options": [
+            "missed",
+            "lost",
+            "dropped",
+            "failed"
+          ],
+          "answer": "lost",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The research team ___ an experiment to test the hypothesis.",
+          "options": [
+            "conducted",
+            "produced",
+            "manufactured",
+            "invented"
+          ],
+          "answer": "conducted",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "We should ___ measures to reduce single-use plastics.",
+          "options": [
+            "take",
+            "do",
+            "make",
+            "give"
+          ],
+          "answer": "take",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "His explanation didn't ___ any sense to the audience.",
+          "options": [
+            "do",
+            "make",
+            "have",
+            "take"
+          ],
+          "answer": "make",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Let's ___ a break after finishing this section.",
+          "options": [
+            "take",
+            "make",
+            "do",
+            "give"
+          ],
+          "answer": "take",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The sudden storm ___ a halt to the construction work.",
+          "options": [
+            "brought",
+            "took",
+            "made",
+            "gave"
+          ],
+          "answer": "brought",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "She ___ pride in delivering high-quality designs.",
+          "options": [
+            "takes",
+            "makes",
+            "does",
+            "gives"
+          ],
+          "answer": "takes",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Heavy traffic ___ a serious threat to urban air quality.",
+          "options": [
+            "poses",
+            "puts",
+            "places",
+            "sets"
+          ],
+          "answer": "poses",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "We must ___ into account the opinions of local residents.",
+          "options": [
+            "take",
+            "make",
+            "do",
+            "put"
+          ],
+          "answer": "take",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "He ___ a living by translating technical manuals.",
+          "options": [
+            "earns",
+            "gains",
+            "wins",
+            "collects"
+          ],
+          "answer": "earns",
+          "tags": [
+            "collocations-idioms",
+            "quiz"
+          ]
+        }
+      ]
+    }
+  ]
+}

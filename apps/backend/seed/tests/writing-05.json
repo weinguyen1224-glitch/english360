@@ -1,0 +1,28 @@
+{
+  "slug": "writing-05",
+  "title": "Urban Development & Digital Media",
+  "skill": "writing",
+  "level": "C1",
+  "durationMin": 60,
+  "sections": [
+    {
+      "title": "Writing Task 1 & Task 2",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "essay",
+          "taskType": "task1",
+          "prompt": "The maps below show the transformation of the Riverside district between 2000 and 2024. Summarize the major developments and compare the two layouts.",
+          "tags": ["writing-task1", "maps", "urban"]
+        },
+        {
+          "type": "essay",
+          "taskType": "task2",
+          "prompt": "Online news platforms have largely replaced printed newspapers. Is this a positive or negative development for society?",
+          "tags": ["writing-task2", "media", "opinion"]
+        }
+      ]
+    }
+  ]
+}

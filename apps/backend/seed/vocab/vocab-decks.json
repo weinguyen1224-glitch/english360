@@ -1,0 +1,1682 @@
+[
+  {
+    "slug": "environment-climate",
+    "title": "Environment & Climate Change",
+    "topic": "Environment",
+    "description": "Từ vựng trọng tâm về môi trường, biến đổi khí hậu và năng lượng sạch.",
+    "cards": [
+      {
+        "word": "sustainable",
+        "ipa": "/səˈsteɪnəbl/",
+        "pos": "adj",
+        "meaningVi": "bền vững",
+        "example": "Cities need sustainable transport systems.",
+        "cefr": "B2"
+      },
+      {
+        "word": "emission",
+        "ipa": "/ɪˈmɪʃn/",
+        "pos": "n",
+        "meaningVi": "khí thải",
+        "example": "Carbon emissions must be reduced by 2030.",
+        "cefr": "B2"
+      },
+      {
+        "word": "renewable",
+        "ipa": "/rɪˈnjuːəbl/",
+        "pos": "adj",
+        "meaningVi": "có thể tái tạo",
+        "example": "Solar power is a clean renewable source.",
+        "cefr": "B2"
+      },
+      {
+        "word": "conservation",
+        "ipa": "/ˌkɒnsəˈveɪʃn/",
+        "pos": "n",
+        "meaningVi": "sự bảo tồn",
+        "example": "Wildlife conservation protects rare species.",
+        "cefr": "B2"
+      },
+      {
+        "word": "deforestation",
+        "ipa": "/ˌdiːˌfɒrɪˈsteɪʃn/",
+        "pos": "n",
+        "meaningVi": "nạn phá rừng",
+        "example": "Deforestation destroys forest habitats.",
+        "cefr": "C1"
+      },
+      {
+        "word": "biodiversity",
+        "ipa": "/ˌbaɪəʊdaɪˈvɜːsəti/",
+        "pos": "n",
+        "meaningVi": "đa dạng sinh học",
+        "example": "Coral reefs support rich marine biodiversity.",
+        "cefr": "C1"
+      },
+      {
+        "word": "pollutant",
+        "ipa": "/pəˈluːtənt/",
+        "pos": "n",
+        "meaningVi": "chất gây ô nhiễm",
+        "example": "Factories must filter harmful pollutants.",
+        "cefr": "C1"
+      },
+      {
+        "word": "ecosystem",
+        "ipa": "/ˈiːkəʊsɪstəm/",
+        "pos": "n",
+        "meaningVi": "hệ sinh thái",
+        "example": "Plastic waste harms coastal ecosystems.",
+        "cefr": "B2"
+      },
+      {
+        "word": "drought",
+        "ipa": "/draʊt/",
+        "pos": "n",
+        "meaningVi": "hạn hán",
+        "example": "Severe droughts affected crop yields.",
+        "cefr": "B2"
+      },
+      {
+        "word": "recycle",
+        "ipa": "/ˌriːˈsaɪkl/",
+        "pos": "v",
+        "meaningVi": "tái chế",
+        "example": "We recycle glass bottles every week.",
+        "cefr": "A2"
+      },
+      {
+        "word": "habitat",
+        "ipa": "/ˈhæbɪtæt/",
+        "pos": "n",
+        "meaningVi": "môi trường sống",
+        "example": "Wetlands are an important bird habitat.",
+        "cefr": "B2"
+      },
+      {
+        "word": "consume",
+        "ipa": "/kənˈsjuːm/",
+        "pos": "v",
+        "meaningVi": "tiêu thụ",
+        "example": "Modern appliances consume less energy.",
+        "cefr": "B1"
+      },
+      {
+        "word": "fossil",
+        "ipa": "/ˈfɒsl/",
+        "pos": "n",
+        "meaningVi": "hóa thạch",
+        "example": "Fossil fuels remain a major energy source.",
+        "cefr": "B2"
+      },
+      {
+        "word": "erosion",
+        "ipa": "/ɪˈrəʊʒn/",
+        "pos": "n",
+        "meaningVi": "xói mòn",
+        "example": "Planting trees prevents soil erosion.",
+        "cefr": "C1"
+      },
+      {
+        "word": "vulnerable",
+        "ipa": "/ˈvʌlnərəbl/",
+        "pos": "adj",
+        "meaningVi": "dễ bị tổn thương",
+        "example": "Low-lying islands are vulnerable to floods.",
+        "cefr": "B2"
+      },
+      {
+        "word": "mitigate",
+        "ipa": "/ˈmɪtɪɡeɪt/",
+        "pos": "v",
+        "meaningVi": "giảm nhẹ",
+        "example": "Green roofs help mitigate urban heat.",
+        "cefr": "C1"
+      },
+      {
+        "word": "disposable",
+        "ipa": "/dɪˈspəʊzəbl/",
+        "pos": "adj",
+        "meaningVi": "dùng một lần",
+        "example": "Avoid disposable plastic cups.",
+        "cefr": "B2"
+      },
+      {
+        "word": "atmosphere",
+        "ipa": "/ˈætməsfɪə(r)/",
+        "pos": "n",
+        "meaningVi": "khí quyển",
+        "example": "Greenhouse gases trap heat in the atmosphere.",
+        "cefr": "B1"
+      },
+      {
+        "word": "preserve",
+        "ipa": "/prɪˈzɜːv/",
+        "pos": "v",
+        "meaningVi": "gìn giữ, bảo vệ",
+        "example": "Laws help preserve national parks.",
+        "cefr": "B2"
+      },
+      {
+        "word": "contaminate",
+        "ipa": "/kənˈtæmɪneɪt/",
+        "pos": "v",
+        "meaningVi": "làm ô nhiễm",
+        "example": "Chemicals can contaminate groundwater.",
+        "cefr": "C1"
+      }
+    ]
+  },
+  {
+    "slug": "education-learning",
+    "title": "Education & Academic Life",
+    "topic": "Education",
+    "description": "Từ vựng về học tập, đại học, nghiên cứu và phương pháp giảng dạy.",
+    "cards": [
+      {
+        "word": "curriculum",
+        "ipa": "/kəˈrɪkjələm/",
+        "pos": "n",
+        "meaningVi": "chương trình học",
+        "example": "Coding was added to the school curriculum.",
+        "cefr": "B2"
+      },
+      {
+        "word": "scholarship",
+        "ipa": "/ˈskɒləʃɪp/",
+        "pos": "n",
+        "meaningVi": "học bổng",
+        "example": "She won a full scholarship to study abroad.",
+        "cefr": "B1"
+      },
+      {
+        "word": "tuition",
+        "ipa": "/tjuˈɪʃn/",
+        "pos": "n",
+        "meaningVi": "học phí",
+        "example": "University tuition fees have risen steadily.",
+        "cefr": "B2"
+      },
+      {
+        "word": "literacy",
+        "ipa": "/ˈlɪtərəsi/",
+        "pos": "n",
+        "meaningVi": "khả năng đọc viết",
+        "example": "Adult literacy rates improved nationwide.",
+        "cefr": "C1"
+      },
+      {
+        "word": "discipline",
+        "ipa": "/ˈdɪsəplɪn/",
+        "pos": "n",
+        "meaningVi": "kỷ luật, ngành học",
+        "example": "Self-discipline is vital for online study.",
+        "cefr": "B2"
+      },
+      {
+        "word": "evaluate",
+        "ipa": "/ɪˈvæljueɪt/",
+        "pos": "v",
+        "meaningVi": "đánh giá",
+        "example": "Teachers evaluate essays using clear criteria.",
+        "cefr": "B2"
+      },
+      {
+        "word": "comprehension",
+        "ipa": "/ˌkɒmprɪˈhenʃn/",
+        "pos": "n",
+        "meaningVi": "sự đọc hiểu",
+        "example": "Reading daily boosts comprehension.",
+        "cefr": "B2"
+      },
+      {
+        "word": "academic",
+        "ipa": "/ˌækəˈdemɪk/",
+        "pos": "adj",
+        "meaningVi": "học thuật",
+        "example": "Academic writing requires formal vocabulary.",
+        "cefr": "B1"
+      },
+      {
+        "word": "graduate",
+        "ipa": "/ˈɡrædʒuət/",
+        "pos": "v",
+        "meaningVi": "tốt nghiệp",
+        "example": "He will graduate with honors in June.",
+        "cefr": "B1"
+      },
+      {
+        "word": "assignment",
+        "ipa": "/əˈsaɪnmənt/",
+        "pos": "n",
+        "meaningVi": "bài tập được giao",
+        "example": "Submit your assignment before midnight.",
+        "cefr": "B1"
+      },
+      {
+        "word": "qualification",
+        "ipa": "/ˌkwɒlɪfɪˈkeɪʃn/",
+        "pos": "n",
+        "meaningVi": "bằng cấp, chứng chỉ",
+        "example": "Teaching requires a recognized qualification.",
+        "cefr": "B2"
+      },
+      {
+        "word": "research",
+        "ipa": "/rɪˈsɜːtʃ/",
+        "pos": "n",
+        "meaningVi": "nghiên cứu",
+        "example": "Their research focuses on memory retention.",
+        "cefr": "B1"
+      },
+      {
+        "word": "mentor",
+        "ipa": "/ˈmentɔː(r)/",
+        "pos": "n",
+        "meaningVi": "người hướng dẫn",
+        "example": "A mentor guides new university students.",
+        "cefr": "B2"
+      },
+      {
+        "word": "acquire",
+        "ipa": "/əˈkwaɪə(r)/",
+        "pos": "v",
+        "meaningVi": "tiếp thu, đạt được",
+        "example": "Children acquire languages naturally.",
+        "cefr": "B2"
+      },
+      {
+        "word": "vocational",
+        "ipa": "/vəʊˈkeɪʃənl/",
+        "pos": "adj",
+        "meaningVi": "hướng nghiệp, nghề",
+        "example": "Vocational courses teach practical trades.",
+        "cefr": "C1"
+      },
+      {
+        "word": "attendance",
+        "ipa": "/əˈtendəns/",
+        "pos": "n",
+        "meaningVi": "sự chuyên cần",
+        "example": "Regular attendance improves exam scores.",
+        "cefr": "B2"
+      },
+      {
+        "word": "memorize",
+        "ipa": "/ˈmeməraɪz/",
+        "pos": "v",
+        "meaningVi": "ghi nhớ",
+        "example": "Don't just memorize words without context.",
+        "cefr": "B1"
+      },
+      {
+        "word": "plagiarism",
+        "ipa": "/ˈpleɪdʒərɪzəm/",
+        "pos": "n",
+        "meaningVi": "đạo văn",
+        "example": "Universities strictly penalize plagiarism.",
+        "cefr": "C1"
+      },
+      {
+        "word": "fluent",
+        "ipa": "/ˈfluːənt/",
+        "pos": "adj",
+        "meaningVi": "trôi chảy",
+        "example": "She is fluent in both English and French.",
+        "cefr": "B1"
+      },
+      {
+        "word": "revise",
+        "ipa": "/rɪˈvaɪz/",
+        "pos": "v",
+        "meaningVi": "ôn tập, sửa lại",
+        "example": "Revise your notes before the mock test.",
+        "cefr": "B1"
+      }
+    ]
+  },
+  {
+    "slug": "technology-innovation",
+    "title": "Technology & Innovation",
+    "topic": "Technology",
+    "description": "Từ vựng về công nghệ thông tin, trí tuệ nhân tạo và chuyển đổi số.",
+    "cards": [
+      {
+        "word": "algorithm",
+        "ipa": "/ˈælɡərɪðəm/",
+        "pos": "n",
+        "meaningVi": "thuật toán",
+        "example": "Search engines rely on complex algorithms.",
+        "cefr": "C1"
+      },
+      {
+        "word": "automation",
+        "ipa": "/ˌɔːtəˈmeɪʃn/",
+        "pos": "n",
+        "meaningVi": "tự động hóa",
+        "example": "Automation increases factory efficiency.",
+        "cefr": "C1"
+      },
+      {
+        "word": "cybersecurity",
+        "ipa": "/ˌsaɪbəsɪˈkjʊərəti/",
+        "pos": "n",
+        "meaningVi": "an ninh mạng",
+        "example": "Banks invest heavily in cybersecurity.",
+        "cefr": "C1"
+      },
+      {
+        "word": "innovative",
+        "ipa": "/ˈɪnəveɪtɪv/",
+        "pos": "adj",
+        "meaningVi": "đổi mới, sáng tạo",
+        "example": "They launched an innovative learning app.",
+        "cefr": "B2"
+      },
+      {
+        "word": "digital",
+        "ipa": "/ˈdɪdʒɪtl/",
+        "pos": "adj",
+        "meaningVi": "kỹ thuật số",
+        "example": "Digital textbooks are easy to update.",
+        "cefr": "A2"
+      },
+      {
+        "word": "device",
+        "ipa": "/dɪˈvaɪs/",
+        "pos": "n",
+        "meaningVi": "thiết bị",
+        "example": "Limit screen time on mobile devices.",
+        "cefr": "A2"
+      },
+      {
+        "word": "network",
+        "ipa": "/ˈnetwɜːk/",
+        "pos": "n",
+        "meaningVi": "mạng lưới",
+        "example": "A fast network supports video calls.",
+        "cefr": "B1"
+      },
+      {
+        "word": "software",
+        "ipa": "/ˈsɒftweə(r)/",
+        "pos": "n",
+        "meaningVi": "phần mềm",
+        "example": "Update your software to fix security bugs.",
+        "cefr": "B1"
+      },
+      {
+        "word": "hardware",
+        "ipa": "/ˈhɑːdweə(r)/",
+        "pos": "n",
+        "meaningVi": "phần cứng",
+        "example": "Upgrading hardware sped up the server.",
+        "cefr": "B2"
+      },
+      {
+        "word": "database",
+        "ipa": "/ˈdeɪtəbeɪs/",
+        "pos": "n",
+        "meaningVi": "cơ sở dữ liệu",
+        "example": "User records are stored in a database.",
+        "cefr": "B2"
+      },
+      {
+        "word": "virtual",
+        "ipa": "/ˈvɜːtʃuəl/",
+        "pos": "adj",
+        "meaningVi": "ảo",
+        "example": "Students attended a virtual workshop.",
+        "cefr": "B2"
+      },
+      {
+        "word": "artificial",
+        "ipa": "/ˌɑːtɪˈfɪʃl/",
+        "pos": "adj",
+        "meaningVi": "nhân tạo",
+        "example": "Artificial intelligence assists grading.",
+        "cefr": "B2"
+      },
+      {
+        "word": "compatible",
+        "ipa": "/kəmˈpætəbl/",
+        "pos": "adj",
+        "meaningVi": "tương thích",
+        "example": "The app is compatible with Android 14.",
+        "cefr": "C1"
+      },
+      {
+        "word": "encrypt",
+        "ipa": "/ɪnˈkrɪpt/",
+        "pos": "v",
+        "meaningVi": "mã hóa",
+        "example": "Always encrypt sensitive user passwords.",
+        "cefr": "C1"
+      },
+      {
+        "word": "upload",
+        "ipa": "/ˌʌpˈləʊd/",
+        "pos": "v",
+        "meaningVi": "tải lên",
+        "example": "Upload your audio file for evaluation.",
+        "cefr": "B1"
+      },
+      {
+        "word": "privacy",
+        "ipa": "/ˈprɪvəsi/",
+        "pos": "n",
+        "meaningVi": "quyền riêng tư",
+        "example": "Protect user privacy on social media.",
+        "cefr": "B2"
+      },
+      {
+        "word": "interface",
+        "ipa": "/ˈɪntəfeɪs/",
+        "pos": "n",
+        "meaningVi": "giao diện",
+        "example": "A clean interface helps new learners.",
+        "cefr": "C1"
+      },
+      {
+        "word": "wireless",
+        "ipa": "/ˈwaɪələs/",
+        "pos": "adj",
+        "meaningVi": "không dây",
+        "example": "Wireless headphones are convenient.",
+        "cefr": "B1"
+      },
+      {
+        "word": "breakthrough",
+        "ipa": "/ˈbreɪkθruː/",
+        "pos": "n",
+        "meaningVi": "bước đột phá",
+        "example": "Battery tech saw a major breakthrough.",
+        "cefr": "C1"
+      },
+      {
+        "word": "reliable",
+        "ipa": "/rɪˈlaɪəbl/",
+        "pos": "adj",
+        "meaningVi": "đáng tin cậy",
+        "example": "We need a reliable internet connection.",
+        "cefr": "B1"
+      }
+    ]
+  },
+  {
+    "slug": "health-lifestyle",
+    "title": "Health & Modern Lifestyle",
+    "topic": "Health",
+    "description": "Từ vựng về sức khỏe thể chất, tinh thần, dinh dưỡng và thói quen sống.",
+    "cards": [
+      {
+        "word": "nutrition",
+        "ipa": "/njuˈtrɪʃn/",
+        "pos": "n",
+        "meaningVi": "dinh dưỡng",
+        "example": "Good nutrition supports brain function.",
+        "cefr": "B2"
+      },
+      {
+        "word": "obesity",
+        "ipa": "/əʊˈbiːsəti/",
+        "pos": "n",
+        "meaningVi": "béo phì",
+        "example": "Sugary drinks contribute to obesity.",
+        "cefr": "B2"
+      },
+      {
+        "word": "mental",
+        "ipa": "/ˈmentl/",
+        "pos": "adj",
+        "meaningVi": "tinh thần",
+        "example": "Sleep is crucial for mental well-being.",
+        "cefr": "B1"
+      },
+      {
+        "word": "symptom",
+        "ipa": "/ˈsɪmptəm/",
+        "pos": "n",
+        "meaningVi": "triệu chứng",
+        "example": "Fever is a common symptom of flu.",
+        "cefr": "B2"
+      },
+      {
+        "word": "treatment",
+        "ipa": "/ˈtriːtmənt/",
+        "pos": "n",
+        "meaningVi": "điều trị",
+        "example": "Early treatment speeds up recovery.",
+        "cefr": "B1"
+      },
+      {
+        "word": "preventive",
+        "ipa": "/prɪˈventɪv/",
+        "pos": "adj",
+        "meaningVi": "phòng ngừa",
+        "example": "Preventive care lowers hospital costs.",
+        "cefr": "C1"
+      },
+      {
+        "word": "immune",
+        "ipa": "/ɪˈmjuːn/",
+        "pos": "adj",
+        "meaningVi": "miễn dịch",
+        "example": "Vitamins strengthen the immune system.",
+        "cefr": "B2"
+      },
+      {
+        "word": "sedentary",
+        "ipa": "/ˈsedntri/",
+        "pos": "adj",
+        "meaningVi": "ít vận động",
+        "example": "A sedentary lifestyle harms posture.",
+        "cefr": "C1"
+      },
+      {
+        "word": "balanced",
+        "ipa": "/ˈbælənst/",
+        "pos": "adj",
+        "meaningVi": "cân bằng",
+        "example": "Eat a balanced diet with fresh greens.",
+        "cefr": "B2"
+      },
+      {
+        "word": "stress",
+        "ipa": "/stres/",
+        "pos": "n",
+        "meaningVi": "căng thẳng",
+        "example": "Meditation helps manage daily stress.",
+        "cefr": "B1"
+      },
+      {
+        "word": "fatigue",
+        "ipa": "/fəˈtiːɡ/",
+        "pos": "n",
+        "meaningVi": "sự mệt mỏi",
+        "example": "Lack of sleep causes chronic fatigue.",
+        "cefr": "C1"
+      },
+      {
+        "word": "vaccine",
+        "ipa": "/ˈvæksiːn/",
+        "pos": "n",
+        "meaningVi": "vắc-xin",
+        "example": "Vaccines prevent infectious diseases.",
+        "cefr": "B2"
+      },
+      {
+        "word": "hygiene",
+        "ipa": "/ˈhaɪdʒiːn/",
+        "pos": "n",
+        "meaningVi": "vệ sinh",
+        "example": "Hand hygiene reduces infection risk.",
+        "cefr": "B2"
+      },
+      {
+        "word": "recovery",
+        "ipa": "/rɪˈkʌvəri/",
+        "pos": "n",
+        "meaningVi": "sự hồi phục",
+        "example": "Rest is essential for full recovery.",
+        "cefr": "B2"
+      },
+      {
+        "word": "chronic",
+        "ipa": "/ˈkrɒnɪk/",
+        "pos": "adj",
+        "meaningVi": "mãn tính",
+        "example": "Exercise helps manage chronic pain.",
+        "cefr": "C1"
+      },
+      {
+        "word": "therapy",
+        "ipa": "/ˈθerəpi/",
+        "pos": "n",
+        "meaningVi": "liệu pháp",
+        "example": "Physical therapy restored his mobility.",
+        "cefr": "B2"
+      },
+      {
+        "word": "nutrient",
+        "ipa": "/ˈnjuːtriənt/",
+        "pos": "n",
+        "meaningVi": "chất dinh dưỡng",
+        "example": "Vegetables provide essential nutrients.",
+        "cefr": "B2"
+      },
+      {
+        "word": "habit",
+        "ipa": "/ˈhæbɪt/",
+        "pos": "n",
+        "meaningVi": "thói quen",
+        "example": "Building a reading habit takes time.",
+        "cefr": "A2"
+      },
+      {
+        "word": "fitness",
+        "ipa": "/ˈfɪtnəs/",
+        "pos": "n",
+        "meaningVi": "thể lực",
+        "example": "Cycling improves cardiovascular fitness.",
+        "cefr": "B1"
+      },
+      {
+        "word": "clinic",
+        "ipa": "/ˈklɪnɪk/",
+        "pos": "n",
+        "meaningVi": "phòng khám",
+        "example": "She visited the local dental clinic.",
+        "cefr": "B1"
+      }
+    ]
+  },
+  {
+    "slug": "work-career",
+    "title": "Work, Career & Economy",
+    "topic": "Work",
+    "description": "Từ vựng về nghề nghiệp, tuyển dụng, môi trường công sở và kinh tế.",
+    "cards": [
+      {
+        "word": "colleague",
+        "ipa": "/ˈkɒliːɡ/",
+        "pos": "n",
+        "meaningVi": "đồng nghiệp",
+        "example": "She collaborated with her colleagues.",
+        "cefr": "A2"
+      },
+      {
+        "word": "promotion",
+        "ipa": "/prəˈməʊʃn/",
+        "pos": "n",
+        "meaningVi": "thăng chức",
+        "example": "He earned a promotion to team lead.",
+        "cefr": "B1"
+      },
+      {
+        "word": "deadline",
+        "ipa": "/ˈdedlaɪn/",
+        "pos": "n",
+        "meaningVi": "hạn chót",
+        "example": "We met the project deadline on time.",
+        "cefr": "B1"
+      },
+      {
+        "word": "productivity",
+        "ipa": "/ˌprɒdʌkˈtɪvəti/",
+        "pos": "n",
+        "meaningVi": "năng suất",
+        "example": "Flexible hours can boost productivity.",
+        "cefr": "C1"
+      },
+      {
+        "word": "entrepreneur",
+        "ipa": "/ˌɒntrəprəˈnɜː(r)/",
+        "pos": "n",
+        "meaningVi": "doanh nhân khởi nghiệp",
+        "example": "Young entrepreneurs drive innovation.",
+        "cefr": "B2"
+      },
+      {
+        "word": "unemployment",
+        "ipa": "/ˌʌnɪmˈplɔɪmənt/",
+        "pos": "n",
+        "meaningVi": "thất nghiệp",
+        "example": "Training programs reduce unemployment.",
+        "cefr": "B2"
+      },
+      {
+        "word": "salary",
+        "ipa": "/ˈsæləri/",
+        "pos": "n",
+        "meaningVi": "tiền lương",
+        "example": "The job offers a competitive salary.",
+        "cefr": "A2"
+      },
+      {
+        "word": "resign",
+        "ipa": "/rɪˈzaɪn/",
+        "pos": "v",
+        "meaningVi": "từ chức",
+        "example": "He decided to resign for family reasons.",
+        "cefr": "B2"
+      },
+      {
+        "word": "recruit",
+        "ipa": "/rɪˈkruːt/",
+        "pos": "v",
+        "meaningVi": "tuyển dụng",
+        "example": "Tech firms recruit skilled engineers.",
+        "cefr": "B2"
+      },
+      {
+        "word": "negotiate",
+        "ipa": "/nɪˈɡəʊʃieɪt/",
+        "pos": "v",
+        "meaningVi": "đàm phán",
+        "example": "They negotiated a fair contract.",
+        "cefr": "B2"
+      },
+      {
+        "word": "efficiency",
+        "ipa": "/ɪˈfɪʃnsi/",
+        "pos": "n",
+        "meaningVi": "hiệu quả",
+        "example": "New tools improved office efficiency.",
+        "cefr": "B2"
+      },
+      {
+        "word": "investment",
+        "ipa": "/ɪnˈvestmənt/",
+        "pos": "n",
+        "meaningVi": "sự đầu tư",
+        "example": "Education is a long-term investment.",
+        "cefr": "B2"
+      },
+      {
+        "word": "budget",
+        "ipa": "/ˈbʌdʒɪt/",
+        "pos": "n",
+        "meaningVi": "ngân sách",
+        "example": "Keep travel expenses within budget.",
+        "cefr": "B1"
+      },
+      {
+        "word": "consumer",
+        "ipa": "/kənˈsjuːmə(r)/",
+        "pos": "n",
+        "meaningVi": "người tiêu dùng",
+        "example": "Consumers prefer eco-friendly packaging.",
+        "cefr": "B2"
+      },
+      {
+        "word": "inflation",
+        "ipa": "/ɪnˈfleɪʃn/",
+        "pos": "n",
+        "meaningVi": "lạm phát",
+        "example": "Inflation raises the cost of living.",
+        "cefr": "C1"
+      },
+      {
+        "word": "collaborate",
+        "ipa": "/kəˈlæbəreɪt/",
+        "pos": "v",
+        "meaningVi": "hợp tác",
+        "example": "Teams collaborate across time zones.",
+        "cefr": "B2"
+      },
+      {
+        "word": "remote",
+        "ipa": "/rɪˈməʊt/",
+        "pos": "adj",
+        "meaningVi": "từ xa",
+        "example": "Remote work saves commuting time.",
+        "cefr": "B2"
+      },
+      {
+        "word": "burnout",
+        "ipa": "/ˈbɜːnaʊt/",
+        "pos": "n",
+        "meaningVi": "kiệt sức nghề nghiệp",
+        "example": "Overwork often leads to burnout.",
+        "cefr": "C1"
+      },
+      {
+        "word": "internship",
+        "ipa": "/ˈɪntɜːnʃɪp/",
+        "pos": "n",
+        "meaningVi": "kỳ thực tập",
+        "example": "An internship builds practical skills.",
+        "cefr": "B2"
+      },
+      {
+        "word": "profit",
+        "ipa": "/ˈprɒfɪt/",
+        "pos": "n",
+        "meaningVi": "lợi nhuận",
+        "example": "The company reported steady profit growth.",
+        "cefr": "B1"
+      }
+    ]
+  },
+  {
+    "slug": "cities-transport",
+    "title": "Cities, Housing & Transport",
+    "topic": "Urban",
+    "description": "Từ vựng về đô thị hóa, giao thông công cộng và quy hoạch thành phố.",
+    "cards": [
+      {
+        "word": "urbanization",
+        "ipa": "/ˌɜːbənaɪˈzeɪʃn/",
+        "pos": "n",
+        "meaningVi": "đô thị hóa",
+        "example": "Rapid urbanization strains infrastructure.",
+        "cefr": "C1"
+      },
+      {
+        "word": "commute",
+        "ipa": "/kəˈmjuːt/",
+        "pos": "v",
+        "meaningVi": "đi làm/học hằng ngày",
+        "example": "Millions commute by subway daily.",
+        "cefr": "B2"
+      },
+      {
+        "word": "congestion",
+        "ipa": "/kənˈdʒestʃən/",
+        "pos": "n",
+        "meaningVi": "tắc nghẽn giao thông",
+        "example": "Bus lanes ease traffic congestion.",
+        "cefr": "C1"
+      },
+      {
+        "word": "infrastructure",
+        "ipa": "/ˈɪnfrəstrʌktʃə(r)/",
+        "pos": "n",
+        "meaningVi": "cơ sở hạ tầng",
+        "example": "Cities need resilient infrastructure.",
+        "cefr": "C1"
+      },
+      {
+        "word": "pedestrian",
+        "ipa": "/pəˈdestriən/",
+        "pos": "n",
+        "meaningVi": "người đi bộ",
+        "example": "Pedestrian zones make streets safer.",
+        "cefr": "B2"
+      },
+      {
+        "word": "suburb",
+        "ipa": "/ˈsʌbɜːb/",
+        "pos": "n",
+        "meaningVi": "vùng ngoại ô",
+        "example": "Many families live in quiet suburbs.",
+        "cefr": "B1"
+      },
+      {
+        "word": "affordable",
+        "ipa": "/əˈfɔːdəbl/",
+        "pos": "adj",
+        "meaningVi": "giá cả phải chăng",
+        "example": "Affordable housing is a top priority.",
+        "cefr": "B2"
+      },
+      {
+        "word": "resident",
+        "ipa": "/ˈrezɪdənt/",
+        "pos": "n",
+        "meaningVi": "cư dân",
+        "example": "Local residents welcomed the new park.",
+        "cefr": "B2"
+      },
+      {
+        "word": "metropolis",
+        "ipa": "/məˈtrɒpəlɪs/",
+        "pos": "n",
+        "meaningVi": "đô thị lớn",
+        "example": "Tokyo is a bustling metropolis.",
+        "cefr": "C1"
+      },
+      {
+        "word": "facility",
+        "ipa": "/fəˈsɪləti/",
+        "pos": "n",
+        "meaningVi": "cơ sở vật chất",
+        "example": "Sports facilities are open to everyone.",
+        "cefr": "B2"
+      },
+      {
+        "word": "density",
+        "ipa": "/ˈdensəti/",
+        "pos": "n",
+        "meaningVi": "mật độ",
+        "example": "High population density raises rent.",
+        "cefr": "C1"
+      },
+      {
+        "word": "transit",
+        "ipa": "/ˈtrænzɪt/",
+        "pos": "n",
+        "meaningVi": "vận chuyển công cộng",
+        "example": "Public transit cuts carbon emissions.",
+        "cefr": "B2"
+      },
+      {
+        "word": "skyscraper",
+        "ipa": "/ˈskaɪskreɪpə(r)/",
+        "pos": "n",
+        "meaningVi": "tòa nhà chọc trời",
+        "example": "Glass skyscrapers dominate the skyline.",
+        "cefr": "B2"
+      },
+      {
+        "word": "renovate",
+        "ipa": "/ˈrenəveɪt/",
+        "pos": "v",
+        "meaningVi": "cải tạo",
+        "example": "They renovated the historic station.",
+        "cefr": "B2"
+      },
+      {
+        "word": "municipality",
+        "ipa": "/mjuːˌnɪsɪˈpæləti/",
+        "pos": "n",
+        "meaningVi": "chính quyền đô thị",
+        "example": "The municipality funded bike lanes.",
+        "cefr": "C1"
+      },
+      {
+        "word": "noise",
+        "ipa": "/nɔɪz/",
+        "pos": "n",
+        "meaningVi": "tiếng ồn",
+        "example": "Trees help block highway noise.",
+        "cefr": "A2"
+      },
+      {
+        "word": "avenue",
+        "ipa": "/ˈævənjuː/",
+        "pos": "n",
+        "meaningVi": "đại lộ",
+        "example": "Cafes line the tree-shaded avenue.",
+        "cefr": "B1"
+      },
+      {
+        "word": "route",
+        "ipa": "/ruːt/",
+        "pos": "n",
+        "meaningVi": "tuyến đường",
+        "example": "Check the fastest bus route.",
+        "cefr": "B1"
+      },
+      {
+        "word": "crowded",
+        "ipa": "/ˈkraʊdɪd/",
+        "pos": "adj",
+        "meaningVi": "đông đúc",
+        "example": "Trains are crowded at rush hour.",
+        "cefr": "A2"
+      },
+      {
+        "word": "expand",
+        "ipa": "/ɪkˈspænd/",
+        "pos": "v",
+        "meaningVi": "mở rộng",
+        "example": "The metro network will expand next year.",
+        "cefr": "B2"
+      }
+    ]
+  },
+  {
+    "slug": "media-communication",
+    "title": "Media & Communication",
+    "topic": "Media",
+    "description": "Từ vựng về truyền thông, báo chí, mạng xã hội và giao tiếp.",
+    "cards": [
+      {
+        "word": "journalism",
+        "ipa": "/ˈdʒɜːnəlɪzəm/",
+        "pos": "n",
+        "meaningVi": "báo chí",
+        "example": "Investigative journalism uncovers truth.",
+        "cefr": "B2"
+      },
+      {
+        "word": "broadcast",
+        "ipa": "/ˈbrɔːdkɑːst/",
+        "pos": "v",
+        "meaningVi": "phát sóng",
+        "example": "The final was broadcast live worldwide.",
+        "cefr": "B2"
+      },
+      {
+        "word": "headline",
+        "ipa": "/ˈhedlaɪn/",
+        "pos": "n",
+        "meaningVi": "tiêu đề báo",
+        "example": "Read beyond sensational headlines.",
+        "cefr": "B1"
+      },
+      {
+        "word": "misinformation",
+        "ipa": "/ˌmɪsɪnfəˈmeɪʃn/",
+        "pos": "n",
+        "meaningVi": "thông tin sai lệch",
+        "example": "Verify facts to stop misinformation.",
+        "cefr": "C1"
+      },
+      {
+        "word": "audience",
+        "ipa": "/ˈɔːdiəns/",
+        "pos": "n",
+        "meaningVi": "khán giả",
+        "example": "Speakers adapt tone to their audience.",
+        "cefr": "B1"
+      },
+      {
+        "word": "persuade",
+        "ipa": "/pəˈsweɪd/",
+        "pos": "v",
+        "meaningVi": "thuyết phục",
+        "example": "Ads aim to persuade shoppers.",
+        "cefr": "B1"
+      },
+      {
+        "word": "editorial",
+        "ipa": "/ˌedɪˈtɔːriəl/",
+        "pos": "n",
+        "meaningVi": "bài xã luận",
+        "example": "The editorial discussed climate policy.",
+        "cefr": "C1"
+      },
+      {
+        "word": "platform",
+        "ipa": "/ˈplætfɔːm/",
+        "pos": "n",
+        "meaningVi": "nền tảng",
+        "example": "Video platforms attract young viewers.",
+        "cefr": "B2"
+      },
+      {
+        "word": "commentary",
+        "ipa": "/ˈkɒməntri/",
+        "pos": "n",
+        "meaningVi": "bài bình luận",
+        "example": "Live sports commentary adds excitement.",
+        "cefr": "C1"
+      },
+      {
+        "word": "publish",
+        "ipa": "/ˈpʌblɪʃ/",
+        "pos": "v",
+        "meaningVi": "xuất bản",
+        "example": "The journal publishes monthly studies.",
+        "cefr": "B1"
+      },
+      {
+        "word": "credible",
+        "ipa": "/ˈkredəbl/",
+        "pos": "adj",
+        "meaningVi": "đáng tin cậy",
+        "example": "Always cite credible academic sources.",
+        "cefr": "C1"
+      },
+      {
+        "word": "bias",
+        "ipa": "/ˈbaɪəs/",
+        "pos": "n",
+        "meaningVi": "thiên kiến",
+        "example": "Good reporting avoids political bias.",
+        "cefr": "C1"
+      },
+      {
+        "word": "interact",
+        "ipa": "/ˌɪntərˈækt/",
+        "pos": "v",
+        "meaningVi": "tương tác",
+        "example": "Learners interact in group discussions.",
+        "cefr": "B2"
+      },
+      {
+        "word": "subscribe",
+        "ipa": "/səbˈskraɪb/",
+        "pos": "v",
+        "meaningVi": "đăng ký theo dõi",
+        "example": "Millions subscribe to science podcasts.",
+        "cefr": "B2"
+      },
+      {
+        "word": "viral",
+        "ipa": "/ˈvaɪrəl/",
+        "pos": "adj",
+        "meaningVi": "lan truyền nhanh",
+        "example": "The educational clip went viral.",
+        "cefr": "B2"
+      },
+      {
+        "word": "coverage",
+        "ipa": "/ˈkʌvərɪdʒ/",
+        "pos": "n",
+        "meaningVi": "sự đưa tin",
+        "example": "Media coverage raised public awareness.",
+        "cefr": "B2"
+      },
+      {
+        "word": "censor",
+        "ipa": "/ˈsensə(r)/",
+        "pos": "v",
+        "meaningVi": "kiểm duyệt",
+        "example": "Some sites censor harmful content.",
+        "cefr": "C1"
+      },
+      {
+        "word": "clarify",
+        "ipa": "/ˈklærəfaɪ/",
+        "pos": "v",
+        "meaningVi": "làm rõ",
+        "example": "Examples help clarify complex ideas.",
+        "cefr": "B2"
+      },
+      {
+        "word": "debate",
+        "ipa": "/dɪˈbeɪt/",
+        "pos": "n",
+        "meaningVi": "cuộc tranh luận",
+        "example": "Online privacy sparked a fierce debate.",
+        "cefr": "B2"
+      },
+      {
+        "word": "express",
+        "ipa": "/ɪkˈspres/",
+        "pos": "v",
+        "meaningVi": "diễn đạt",
+        "example": "Learn idioms to express ideas naturally.",
+        "cefr": "B1"
+      }
+    ]
+  },
+  {
+    "slug": "culture-travel",
+    "title": "Culture, Heritage & Travel",
+    "topic": "Culture",
+    "description": "Từ vựng về văn hóa, di sản, du lịch bền vững và phong tục.",
+    "cards": [
+      {
+        "word": "heritage",
+        "ipa": "/ˈherɪtɪdʒ/",
+        "pos": "n",
+        "meaningVi": "di sản",
+        "example": "Hoi An is a UNESCO heritage site.",
+        "cefr": "B2"
+      },
+      {
+        "word": "tradition",
+        "ipa": "/trəˈdɪʃn/",
+        "pos": "n",
+        "meaningVi": "truyền thống",
+        "example": "Tet preserves cherished family traditions.",
+        "cefr": "B1"
+      },
+      {
+        "word": "destination",
+        "ipa": "/ˌdestɪˈneɪʃn/",
+        "pos": "n",
+        "meaningVi": "điểm đến",
+        "example": "Da Lat is a popular summer destination.",
+        "cefr": "B1"
+      },
+      {
+        "word": "hospitality",
+        "ipa": "/ˌhɒspɪˈtæləti/",
+        "pos": "n",
+        "meaningVi": "lòng hiếu khách",
+        "example": "Visitors praised local hospitality.",
+        "cefr": "B2"
+      },
+      {
+        "word": "cuisine",
+        "ipa": "/kwɪˈziːn/",
+        "pos": "n",
+        "meaningVi": "ẩm thực",
+        "example": "Vietnamese cuisine uses fresh herbs.",
+        "cefr": "B2"
+      },
+      {
+        "word": "custom",
+        "ipa": "/ˈkʌstəm/",
+        "pos": "n",
+        "meaningVi": "phong tục",
+        "example": "Respect local customs when traveling.",
+        "cefr": "B1"
+      },
+      {
+        "word": "diverse",
+        "ipa": "/daɪˈvɜːs/",
+        "pos": "adj",
+        "meaningVi": "đa dạng",
+        "example": "London has a culturally diverse population.",
+        "cefr": "B2"
+      },
+      {
+        "word": "landmark",
+        "ipa": "/ˈlændmɑːk/",
+        "pos": "n",
+        "meaningVi": "địa danh nổi tiếng",
+        "example": "The bridge became a city landmark.",
+        "cefr": "B2"
+      },
+      {
+        "word": "itinerary",
+        "ipa": "/aɪˈtɪnərəri/",
+        "pos": "n",
+        "meaningVi": "lịch trình",
+        "example": "We planned a five-day travel itinerary.",
+        "cefr": "C1"
+      },
+      {
+        "word": "authentic",
+        "ipa": "/ɔːˈθentɪk/",
+        "pos": "adj",
+        "meaningVi": "chính gốc, đích thực",
+        "example": "Tourists seek authentic local food.",
+        "cefr": "C1"
+      },
+      {
+        "word": "souvenir",
+        "ipa": "/ˌsuːvəˈnɪə(r)/",
+        "pos": "n",
+        "meaningVi": "quà lưu niệm",
+        "example": "She bought handmade pottery as a souvenir.",
+        "cefr": "B1"
+      },
+      {
+        "word": "festival",
+        "ipa": "/ˈfestɪvl/",
+        "pos": "n",
+        "meaningVi": "lễ hội",
+        "example": "Lantern festivals light up the river.",
+        "cefr": "A2"
+      },
+      {
+        "word": "architecture",
+        "ipa": "/ˈɑːkɪtektʃə(r)/",
+        "pos": "n",
+        "meaningVi": "kiến trúc",
+        "example": "Ancient temples show unique architecture.",
+        "cefr": "B1"
+      },
+      {
+        "word": "ecotourism",
+        "ipa": "/ˈiːkəʊtʊərɪzəm/",
+        "pos": "n",
+        "meaningVi": "du lịch sinh thái",
+        "example": "Ecotourism supports forest conservation.",
+        "cefr": "C1"
+      },
+      {
+        "word": "monument",
+        "ipa": "/ˈmɒnjumənt/",
+        "pos": "n",
+        "meaningVi": "tượng đài, di tích",
+        "example": "The monument honors national heroes.",
+        "cefr": "B2"
+      },
+      {
+        "word": "explore",
+        "ipa": "/ɪkˈsplɔː(r)/",
+        "pos": "v",
+        "meaningVi": "khám phá",
+        "example": "We rented bikes to explore the coast.",
+        "cefr": "B1"
+      },
+      {
+        "word": "abroad",
+        "ipa": "/əˈbrɔːd/",
+        "pos": "adv",
+        "meaningVi": "ở nước ngoài",
+        "example": "Studying abroad broadens horizons.",
+        "cefr": "B1"
+      },
+      {
+        "word": "ceremony",
+        "ipa": "/ˈserəməni/",
+        "pos": "n",
+        "meaningVi": "nghi lễ",
+        "example": "The opening ceremony starts at noon.",
+        "cefr": "B1"
+      },
+      {
+        "word": "globalization",
+        "ipa": "/ˌɡləʊbəlaɪˈzeɪʃn/",
+        "pos": "n",
+        "meaningVi": "toàn cầu hóa",
+        "example": "Globalization connects distant cultures.",
+        "cefr": "C1"
+      },
+      {
+        "word": "identity",
+        "ipa": "/aɪˈdentəti/",
+        "pos": "n",
+        "meaningVi": "bản sắc",
+        "example": "Language shapes cultural identity.",
+        "cefr": "B2"
+      }
+    ]
+  },
+  {
+    "slug": "science-research",
+    "title": "Science & Academic Research",
+    "topic": "Science",
+    "description": "Từ vựng về phương pháp khoa học, thí nghiệm và phân tích dữ liệu.",
+    "cards": [
+      {
+        "word": "hypothesis",
+        "ipa": "/haɪˈpɒθəsɪs/",
+        "pos": "n",
+        "meaningVi": "giả thuyết",
+        "example": "Experiments test the initial hypothesis.",
+        "cefr": "C1"
+      },
+      {
+        "word": "evidence",
+        "ipa": "/ˈevɪdəns/",
+        "pos": "n",
+        "meaningVi": "bằng chứng",
+        "example": "Data provides strong evidence for the claim.",
+        "cefr": "B2"
+      },
+      {
+        "word": "experiment",
+        "ipa": "/ɪkˈsperɪmənt/",
+        "pos": "n",
+        "meaningVi": "thí nghiệm",
+        "example": "The chemistry experiment succeeded.",
+        "cefr": "B1"
+      },
+      {
+        "word": "analyze",
+        "ipa": "/ˈænəlaɪz/",
+        "pos": "v",
+        "meaningVi": "phân tích",
+        "example": "Researchers analyze survey responses.",
+        "cefr": "B2"
+      },
+      {
+        "word": "theory",
+        "ipa": "/ˈθɪəri/",
+        "pos": "n",
+        "meaningVi": "lý thuyết",
+        "example": "Einstein's theory changed modern physics.",
+        "cefr": "B1"
+      },
+      {
+        "word": "observe",
+        "ipa": "/əbˈzɜːv/",
+        "pos": "v",
+        "meaningVi": "quan sát",
+        "example": "Astronomers observe distant galaxies.",
+        "cefr": "B2"
+      },
+      {
+        "word": "phenomenon",
+        "ipa": "/fəˈnɒmɪnən/",
+        "pos": "n",
+        "meaningVi": "hiện tượng",
+        "example": "Aurora borealis is a natural phenomenon.",
+        "cefr": "C1"
+      },
+      {
+        "word": "significant",
+        "ipa": "/sɪɡˈnɪfɪkənt/",
+        "pos": "adj",
+        "meaningVi": "đáng kể",
+        "example": "There was a significant drop in errors.",
+        "cefr": "B2"
+      },
+      {
+        "word": "variable",
+        "ipa": "/ˈveəriəbl/",
+        "pos": "n",
+        "meaningVi": "biến số",
+        "example": "Control one variable at a time.",
+        "cefr": "C1"
+      },
+      {
+        "word": "conclusion",
+        "ipa": "/kənˈkluːʒn/",
+        "pos": "n",
+        "meaningVi": "kết luận",
+        "example": "Draw a clear conclusion from the chart.",
+        "cefr": "B1"
+      },
+      {
+        "word": "accurate",
+        "ipa": "/ˈækjərət/",
+        "pos": "adj",
+        "meaningVi": "chính xác",
+        "example": "Calibrated sensors give accurate readings.",
+        "cefr": "B2"
+      },
+      {
+        "word": "discover",
+        "ipa": "/dɪˈskʌvə(r)/",
+        "pos": "v",
+        "meaningVi": "khám phá ra",
+        "example": "Scientists discovered a new exoplanet.",
+        "cefr": "B1"
+      },
+      {
+        "word": "laboratory",
+        "ipa": "/ləˈbɒrətri/",
+        "pos": "n",
+        "meaningVi": "phòng thí nghiệm",
+        "example": "Wear goggles inside the laboratory.",
+        "cefr": "B1"
+      },
+      {
+        "word": "measure",
+        "ipa": "/ˈmeʒə(r)/",
+        "pos": "v",
+        "meaningVi": "đo lường",
+        "example": "Thermometers measure temperature.",
+        "cefr": "B1"
+      },
+      {
+        "word": "correlation",
+        "ipa": "/ˌkɒrəˈleɪʃn/",
+        "pos": "n",
+        "meaningVi": "sự tương quan",
+        "example": "Study found a correlation between sleep and memory.",
+        "cefr": "C1"
+      },
+      {
+        "word": "statistic",
+        "ipa": "/stəˈtɪstɪk/",
+        "pos": "n",
+        "meaningVi": "số liệu thống kê",
+        "example": "Official statistics show steady growth.",
+        "cefr": "B2"
+      },
+      {
+        "word": "demonstrate",
+        "ipa": "/ˈdemənstreɪt/",
+        "pos": "v",
+        "meaningVi": "chứng minh",
+        "example": "Results demonstrate the drug's safety.",
+        "cefr": "B2"
+      },
+      {
+        "word": "formula",
+        "ipa": "/ˈfɔːmjələ/",
+        "pos": "n",
+        "meaningVi": "công thức",
+        "example": "Apply the formula to calculate area.",
+        "cefr": "B2"
+      },
+      {
+        "word": "methodology",
+        "ipa": "/ˌmeθəˈdɒlədʒi/",
+        "pos": "n",
+        "meaningVi": "phương pháp luận",
+        "example": "Explain your research methodology clearly.",
+        "cefr": "C1"
+      },
+      {
+        "word": "verify",
+        "ipa": "/ˈverɪfaɪ/",
+        "pos": "v",
+        "meaningVi": "xác minh",
+        "example": "Peer review helps verify findings.",
+        "cefr": "C1"
+      }
+    ]
+  },
+  {
+    "slug": "society-law",
+    "title": "Society, Law & Community",
+    "topic": "Society",
+    "description": "Từ vựng về xã hội, pháp luật, bình đẳng và trách nhiệm công dân.",
+    "cards": [
+      {
+        "word": "regulation",
+        "ipa": "/ˌreɡjuˈleɪʃn/",
+        "pos": "n",
+        "meaningVi": "quy định",
+        "example": "Safety regulations protect workers.",
+        "cefr": "B2"
+      },
+      {
+        "word": "equality",
+        "ipa": "/iˈkwɒləti/",
+        "pos": "n",
+        "meaningVi": "bình đẳng",
+        "example": "Education promotes social equality.",
+        "cefr": "B2"
+      },
+      {
+        "word": "citizen",
+        "ipa": "/ˈsɪtɪzn/",
+        "pos": "n",
+        "meaningVi": "công dân",
+        "example": "Every citizen has the right to vote.",
+        "cefr": "B2"
+      },
+      {
+        "word": "charity",
+        "ipa": "/ˈtʃærəti/",
+        "pos": "n",
+        "meaningVi": "tổ chức từ thiện",
+        "example": "She volunteers at a local charity.",
+        "cefr": "B1"
+      },
+      {
+        "word": "volunteer",
+        "ipa": "/ˌvɒlənˈtɪə(r)/",
+        "pos": "v",
+        "meaningVi": "tình nguyện",
+        "example": "Students volunteer to clean beaches.",
+        "cefr": "B1"
+      },
+      {
+        "word": "policy",
+        "ipa": "/ˈpɒləsi/",
+        "pos": "n",
+        "meaningVi": "chính sách",
+        "example": "The school updated its attendance policy.",
+        "cefr": "B2"
+      },
+      {
+        "word": "penalty",
+        "ipa": "/ˈpenəlti/",
+        "pos": "n",
+        "meaningVi": "hình phạt",
+        "example": "Littering carries a heavy penalty.",
+        "cefr": "B2"
+      },
+      {
+        "word": "welfare",
+        "ipa": "/ˈwelfeə(r)/",
+        "pos": "n",
+        "meaningVi": "phúc lợi",
+        "example": "Programs support child welfare.",
+        "cefr": "C1"
+      },
+      {
+        "word": "community",
+        "ipa": "/kəˈmjuːnəti/",
+        "pos": "n",
+        "meaningVi": "cộng đồng",
+        "example": "Community gardens unite neighbors.",
+        "cefr": "B1"
+      },
+      {
+        "word": "justice",
+        "ipa": "/ˈdʒʌstɪs/",
+        "pos": "n",
+        "meaningVi": "công lý",
+        "example": "An independent court ensures justice.",
+        "cefr": "B2"
+      },
+      {
+        "word": "poverty",
+        "ipa": "/ˈpɒvəti/",
+        "pos": "n",
+        "meaningVi": "nghèo đói",
+        "example": "Job creation reduces poverty.",
+        "cefr": "B2"
+      },
+      {
+        "word": "responsibility",
+        "ipa": "/rɪˌspɒnsəˈbɪləti/",
+        "pos": "n",
+        "meaningVi": "trách nhiệm",
+        "example": "Sorting waste is a shared responsibility.",
+        "cefr": "B2"
+      },
+      {
+        "word": "legislation",
+        "ipa": "/ˌledʒɪsˈleɪʃn/",
+        "pos": "n",
+        "meaningVi": "luật pháp",
+        "example": "New legislation bans toxic dyes.",
+        "cefr": "C1"
+      },
+      {
+        "word": "integrate",
+        "ipa": "/ˈɪntɪɡreɪt/",
+        "pos": "v",
+        "meaningVi": "hòa nhập",
+        "example": "Language classes help newcomers integrate.",
+        "cefr": "C1"
+      },
+      {
+        "word": "conflict",
+        "ipa": "/ˈkɒnflɪkt/",
+        "pos": "n",
+        "meaningVi": "xung đột",
+        "example": "Dialogue resolves workplace conflict.",
+        "cefr": "B2"
+      },
+      {
+        "word": "ethics",
+        "ipa": "/ˈeθɪks/",
+        "pos": "n",
+        "meaningVi": "đạo đức",
+        "example": "AI ethics is a growing field.",
+        "cefr": "C1"
+      },
+      {
+        "word": "minority",
+        "ipa": "/maɪˈnɒrəti/",
+        "pos": "n",
+        "meaningVi": "thiểu số",
+        "example": "Protect the rights of minority groups.",
+        "cefr": "B2"
+      },
+      {
+        "word": "majority",
+        "ipa": "/məˈdʒɒrəti/",
+        "pos": "n",
+        "meaningVi": "đa số",
+        "example": "The majority voted for the proposal.",
+        "cefr": "B2"
+      },
+      {
+        "word": "cohesion",
+        "ipa": "/kəʊˈhiːʒn/",
+        "pos": "n",
+        "meaningVi": "sự gắn kết",
+        "example": "Sports events build social cohesion.",
+        "cefr": "C1"
+      },
+      {
+        "word": "enforce",
+        "ipa": "/ɪnˈfɔːs/",
+        "pos": "v",
+        "meaningVi": "thực thi",
+        "example": "Police enforce speed limits on highways.",
+        "cefr": "C1"
+      }
+    ]
+  }
+]

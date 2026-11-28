@@ -1,0 +1,28 @@
+{
+  "slug": "writing-01",
+  "title": "Public Transport & Remote Work",
+  "skill": "writing",
+  "level": "B2",
+  "durationMin": 60,
+  "sections": [
+    {
+      "title": "Writing Task 1 & Task 2",
+      "passage": null,
+      "audioUrl": null,
+      "questions": [
+        {
+          "type": "essay",
+          "taskType": "task1",
+          "prompt": "The bar chart below shows the percentage of commuters using public transport, private cars, and bicycles in three cities in 2010 and 2020. Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+          "tags": ["writing-task1", "transport", "bar-chart"]
+        },
+        {
+          "type": "essay",
+          "taskType": "task2",
+          "prompt": "Many companies now allow employees to work from home several days a week. Do the advantages of remote work outweigh the disadvantages for both workers and employers?",
+          "tags": ["writing-task2", "work", "advantages-disadvantages"]
+        }
+      ]
+    }
+  ]
+}

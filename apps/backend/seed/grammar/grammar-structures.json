@@ -1,0 +1,772 @@
+[
+  {
+    "slug": "present-simple",
+    "title": "Present Simple (Hiện tại đơn)",
+    "group": "Thì (Tenses)",
+    "formula": "S + V(s/es) | S + do/does + not + V",
+    "usage": "Diễn tả thói quen, sự thật hiển nhiên, lịch trình cố định.",
+    "examples": [
+      "Water boils at 100°C.",
+      "She commutes to work by train."
+    ],
+    "commonMistakes": [
+      "Quên thêm -s/-es với ngôi thứ 3 số ít.",
+      "Dùng 'am/is/are' chung với động từ thường ở câu khẳng định."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Present Simple trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Present Simple.",
+      "Làm sao tránh lỗi sai phổ biến với Present Simple?"
+    ]
+  },
+  {
+    "slug": "present-continuous",
+    "title": "Present Continuous (Hiện tại tiếp diễn)",
+    "group": "Thì (Tenses)",
+    "formula": "S + am/is/are + V-ing",
+    "usage": "Diễn tả hành động đang diễn ra tại thời điểm nói hoặc kế hoạch gần.",
+    "examples": [
+      "They are preparing for the IELTS exam.",
+      "I am meeting my tutor tomorrow."
+    ],
+    "commonMistakes": [
+      "Dùng với động từ chỉ trạng thái (know, believe, want).",
+      "Quên bỏ 'e' câm trước khi thêm -ing (make -> making)."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Present Continuous trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Present Continuous.",
+      "Làm sao tránh lỗi sai phổ biến với Present Continuous?"
+    ]
+  },
+  {
+    "slug": "present-perfect",
+    "title": "Present Perfect (Hiện tại hoàn thành)",
+    "group": "Thì (Tenses)",
+    "formula": "S + have/has + V3/ed",
+    "usage": "Hành động bắt đầu trong quá khứ kéo dài đến hiện tại, hoặc trải nghiệm không rõ thời điểm.",
+    "examples": [
+      "I have lived in Hanoi for five years.",
+      "She has just submitted her essay."
+    ],
+    "commonMistakes": [
+      "Dùng với mốc thời gian xác định trong quá khứ (yesterday, in 2020).",
+      "Nhầm lẫn giữa 'since' (mốc) và 'for' (khoảng)."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Present Perfect trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Present Perfect.",
+      "Làm sao tránh lỗi sai phổ biến với Present Perfect?"
+    ]
+  },
+  {
+    "slug": "present-perfect-continuous",
+    "title": "Present Perfect Continuous (Hiện tại hoàn thành tiếp diễn)",
+    "group": "Thì (Tenses)",
+    "formula": "S + have/has + been + V-ing",
+    "usage": "Nhấn mạnh tính liên tục và thời lượng của hành động từ quá khứ đến hiện tại.",
+    "examples": [
+      "He has been studying English since morning.",
+      "It has been raining all afternoon."
+    ],
+    "commonMistakes": [
+      "Dùng với động từ trạng thái thay vì Present Perfect.",
+      "Quên 'been' trong cấu trúc."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Present Perfect Continuous trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Present Perfect Continuous.",
+      "Làm sao tránh lỗi sai phổ biến với Present Perfect Continuous?"
+    ]
+  },
+  {
+    "slug": "past-simple",
+    "title": "Past Simple (Quá khứ đơn)",
+    "group": "Thì (Tenses)",
+    "formula": "S + V2/ed | S + did + not + V",
+    "usage": "Hành động đã xảy ra và chấm dứt hoàn toàn tại một thời điểm xác định trong quá khứ.",
+    "examples": [
+      "We visited the museum last Sunday.",
+      "She didn't attend the lecture."
+    ],
+    "commonMistakes": [
+      "Chia V2 sau 'did/didn't'.",
+      "Nhầm động từ bất quy tắc (go -> went, không phải goed)."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Past Simple trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Past Simple.",
+      "Làm sao tránh lỗi sai phổ biến với Past Simple?"
+    ]
+  },
+  {
+    "slug": "past-continuous",
+    "title": "Past Continuous (Quá khứ tiếp diễn)",
+    "group": "Thì (Tenses)",
+    "formula": "S + was/were + V-ing",
+    "usage": "Hành động đang diễn ra tại một thời điểm trong quá khứ hoặc bị hành động khác xen vào.",
+    "examples": [
+      "I was reading when the phone rang.",
+      "At 9 p.m. yesterday, they were watching a film."
+    ],
+    "commonMistakes": [
+      "Dùng Past Continuous cho hành động ngắn xen vào thay vì Past Simple.",
+      "Nhầm 'was' và 'were' với chủ ngữ số nhiều."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Past Continuous trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Past Continuous.",
+      "Làm sao tránh lỗi sai phổ biến với Past Continuous?"
+    ]
+  },
+  {
+    "slug": "past-perfect",
+    "title": "Past Perfect (Quá khứ hoàn thành)",
+    "group": "Thì (Tenses)",
+    "formula": "S + had + V3/ed",
+    "usage": "Hành động xảy ra trước một hành động hoặc mốc thời gian khác trong quá khứ.",
+    "examples": [
+      "By the time we arrived, the bus had left.",
+      "She realized she had forgotten her passport."
+    ],
+    "commonMistakes": [
+      "Dùng Past Perfect khi chỉ có 1 hành động quá khứ đơn lẻ.",
+      "Đảo ngược thứ tự hai hành động trước/sau."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Past Perfect trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Past Perfect.",
+      "Làm sao tránh lỗi sai phổ biến với Past Perfect?"
+    ]
+  },
+  {
+    "slug": "past-perfect-continuous",
+    "title": "Past Perfect Continuous (Quá khứ hoàn thành tiếp diễn)",
+    "group": "Thì (Tenses)",
+    "formula": "S + had + been + V-ing",
+    "usage": "Nhấn mạnh quá trình kéo dài trước một thời điểm trong quá khứ.",
+    "examples": [
+      "They had been waiting for an hour before the train arrived.",
+      "He was tired because he had been running."
+    ],
+    "commonMistakes": [
+      "Nhầm với Past Continuous khi thiếu yếu tố kéo dài trước mốc quá khứ."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Past Perfect Continuous trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Past Perfect Continuous.",
+      "Làm sao tránh lỗi sai phổ biến với Past Perfect Continuous?"
+    ]
+  },
+  {
+    "slug": "future-simple",
+    "title": "Future Simple (Tương lai đơn)",
+    "group": "Thì (Tenses)",
+    "formula": "S + will + V",
+    "usage": "Quyết định tức thời, dự đoán không có căn cứ rõ ràng, lời hứa.",
+    "examples": [
+      "I will help you check this paragraph.",
+      "Perhaps it will rain later."
+    ],
+    "commonMistakes": [
+      "Dùng 'will' trong mệnh đề thời gian (when, as soon as) thay vì Hiện tại đơn."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Future Simple trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Future Simple.",
+      "Làm sao tránh lỗi sai phổ biến với Future Simple?"
+    ]
+  },
+  {
+    "slug": "be-going-to",
+    "title": "Near Future (Tương lai gần)",
+    "group": "Thì (Tenses)",
+    "formula": "S + am/is/are + going to + V",
+    "usage": "Dự định đã có kế hoạch trước hoặc dự đoán dựa trên dấu hiệu hiện tại.",
+    "examples": [
+      "Look at those clouds; it is going to rain.",
+      "She is going to take IELTS next month."
+    ],
+    "commonMistakes": [
+      "Quên động từ 'to be' trước 'going to'."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Near Future trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Near Future.",
+      "Làm sao tránh lỗi sai phổ biến với Near Future?"
+    ]
+  },
+  {
+    "slug": "future-continuous",
+    "title": "Future Continuous (Tương lai tiếp diễn)",
+    "group": "Thì (Tenses)",
+    "formula": "S + will + be + V-ing",
+    "usage": "Hành động sẽ đang diễn ra tại một thời điểm xác định trong tương lai.",
+    "examples": [
+      "This time next week, I will be flying to Sydney.",
+      "At 8 p.m. tonight, we will be having dinner."
+    ],
+    "commonMistakes": [
+      "Quên 'be' hoặc chia V-ing sai."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Future Continuous trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Future Continuous.",
+      "Làm sao tránh lỗi sai phổ biến với Future Continuous?"
+    ]
+  },
+  {
+    "slug": "future-perfect",
+    "title": "Future Perfect (Tương lai hoàn thành)",
+    "group": "Thì (Tenses)",
+    "formula": "S + will + have + V3/ed",
+    "usage": "Hành động sẽ hoàn tất trước một mốc thời gian trong tương lai.",
+    "examples": [
+      "By 2030, cities will have adopted cleaner transport.",
+      "She will have finished the report by Friday."
+    ],
+    "commonMistakes": [
+      "Nhầm 'by + mốc thời gian' dùng Future Simple thay vì Future Perfect."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Future Perfect trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Future Perfect.",
+      "Làm sao tránh lỗi sai phổ biến với Future Perfect?"
+    ]
+  },
+  {
+    "slug": "zero-conditional",
+    "title": "Zero Conditional (Câu điều kiện loại 0)",
+    "group": "Câu điều kiện (Conditionals)",
+    "formula": "If + S + V(s/es), S + V(s/es)",
+    "usage": "Diễn tả sự thật hiển nhiên, quy luật tự nhiên hoặc thói quen luôn đúng.",
+    "examples": [
+      "If you heat ice, it melts.",
+      "If plants lack water, they die."
+    ],
+    "commonMistakes": [
+      "Dùng 'will' ở mệnh đề chính cho quy luật khoa học."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Zero Conditional trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Zero Conditional.",
+      "Làm sao tránh lỗi sai phổ biến với Zero Conditional?"
+    ]
+  },
+  {
+    "slug": "first-conditional",
+    "title": "First Conditional (Câu điều kiện loại 1)",
+    "group": "Câu điều kiện (Conditionals)",
+    "formula": "If + S + V(s/es), S + will/can/may + V",
+    "usage": "Điều kiện có thật và có khả năng xảy ra ở hiện tại hoặc tương lai.",
+    "examples": [
+      "If you practice daily, your band score will rise.",
+      "If it rains, we will stay indoors."
+    ],
+    "commonMistakes": [
+      "Chia 'will' ngay trong mệnh đề 'If'."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng First Conditional trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng First Conditional.",
+      "Làm sao tránh lỗi sai phổ biến với First Conditional?"
+    ]
+  },
+  {
+    "slug": "second-conditional",
+    "title": "Second Conditional (Câu điều kiện loại 2)",
+    "group": "Câu điều kiện (Conditionals)",
+    "formula": "If + S + V2/ed (were), S + would/could + V",
+    "usage": "Giả định không có thật ở hiện tại hoặc ít khả năng xảy ra.",
+    "examples": [
+      "If I were you, I would focus on GRA.",
+      "If we had more time, we could travel more."
+    ],
+    "commonMistakes": [
+      "Dùng 'would' trong mệnh đề 'If'.",
+      "Dùng 'was' thay vì 'were' trong văn phong học thuật."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Second Conditional trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Second Conditional.",
+      "Làm sao tránh lỗi sai phổ biến với Second Conditional?"
+    ]
+  },
+  {
+    "slug": "third-conditional",
+    "title": "Third Conditional (Câu điều kiện loại 3)",
+    "group": "Câu điều kiện (Conditionals)",
+    "formula": "If + S + had + V3/ed, S + would/could + have + V3/ed",
+    "usage": "Giả định trái với sự thật đã xảy ra trong quá khứ (hối tiếc, phê phán).",
+    "examples": [
+      "If he had studied harder, he would have passed.",
+      "She wouldn't have missed the flight if she had left early."
+    ],
+    "commonMistakes": [
+      "Nhầm với loại 2 ở mệnh đề chính (thiếu 'have + V3')."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Third Conditional trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Third Conditional.",
+      "Làm sao tránh lỗi sai phổ biến với Third Conditional?"
+    ]
+  },
+  {
+    "slug": "mixed-conditional",
+    "title": "Mixed Conditional (Câu điều kiện hỗn hợp)",
+    "group": "Câu điều kiện (Conditionals)",
+    "formula": "If + S + had + V3/ed, S + would + V (now)",
+    "usage": "Giả định quá khứ dẫn đến kết quả ở hiện tại.",
+    "examples": [
+      "If I had taken that course, I would have a better job now.",
+      "If he hadn't spent all his money, he wouldn't be broke today."
+    ],
+    "commonMistakes": [
+      "Quên trạng từ chỉ hiện tại (now, today) để phân biệt với loại 3."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Mixed Conditional trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Mixed Conditional.",
+      "Làm sao tránh lỗi sai phổ biến với Mixed Conditional?"
+    ]
+  },
+  {
+    "slug": "unless-provided",
+    "title": "Unless / Provided that / As long as",
+    "group": "Câu điều kiện (Conditionals)",
+    "formula": "Unless + S + V (= If ... not) | Provided that + S + V",
+    "usage": "Thay thế 'If...not' hoặc nhấn mạnh điều kiện bắt buộc.",
+    "examples": [
+      "Unless you revise, you will forget the words.",
+      "You can borrow my book provided that you return it tomorrow."
+    ],
+    "commonMistakes": [
+      "Dùng phủ định sau 'unless' (Unless you don't... -> sai)."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Unless / Provided that / As long as trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Unless / Provided that / As long as.",
+      "Làm sao tránh lỗi sai phổ biến với Unless / Provided that / As long as?"
+    ]
+  },
+  {
+    "slug": "passive-present-past",
+    "title": "Passive Voice: Simple Tenses (Bị động đơn)",
+    "group": "Câu bị động (Passive Voice)",
+    "formula": "S + am/is/are/was/were + V3/ed (+ by O)",
+    "usage": "Nhấn mạnh đối tượng chịu tác động khi tác nhân không quan trọng hoặc không rõ.",
+    "examples": [
+      "English is spoken worldwide.",
+      "The bridge was built in 1995."
+    ],
+    "commonMistakes": [
+      "Dùng bị động với nội động từ (happen, arrive, sleep)."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Passive Voice: Simple Tenses trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Passive Voice: Simple Tenses.",
+      "Làm sao tránh lỗi sai phổ biến với Passive Voice: Simple Tenses?"
+    ]
+  },
+  {
+    "slug": "passive-continuous-perfect",
+    "title": "Passive Voice: Continuous & Perfect",
+    "group": "Câu bị động (Passive Voice)",
+    "formula": "S + is/was + being + V3/ed | S + has/had + been + V3/ed",
+    "usage": "Diễn tả hành động đang được thực hiện hoặc đã được hoàn thành.",
+    "examples": [
+      "The road is being repaired right now.",
+      "Hundreds of trees have been planted."
+    ],
+    "commonMistakes": [
+      "Quên 'being' hoặc 'been' khiến câu mất nghĩa bị động."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Passive Voice: Continuous & Perfect trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Passive Voice: Continuous & Perfect.",
+      "Làm sao tránh lỗi sai phổ biến với Passive Voice: Continuous & Perfect?"
+    ]
+  },
+  {
+    "slug": "passive-modals",
+    "title": "Passive with Modals (Bị động với động từ khuyết thiếu)",
+    "group": "Câu bị động (Passive Voice)",
+    "formula": "S + modal (must/can/should/will) + be + V3/ed",
+    "usage": "Diễn tả nghĩa vụ, khả năng hoặc dự đoán ở dạng bị động.",
+    "examples": [
+      "All essays must be submitted before Friday.",
+      "Plastic waste can be recycled."
+    ],
+    "commonMistakes": [
+      "Chia 'be' thành 'is/are' sau modal verb."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Passive with Modals trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Passive with Modals.",
+      "Làm sao tránh lỗi sai phổ biến với Passive with Modals?"
+    ]
+  },
+  {
+    "slug": "passive-reporting",
+    "title": "Impersonal Passive (Bị động khách quan)",
+    "group": "Câu bị động (Passive Voice)",
+    "formula": "It is said/believed that + S + V | S + is said + to V",
+    "usage": "Cách diễn đạt trang trọng trong IELTS Writing Task 2.",
+    "examples": [
+      "It is widely believed that exercise improves health.",
+      "Urbanization is thought to increase housing costs."
+    ],
+    "commonMistakes": [
+      "Sai thì của động từ nguyên mẫu (to V vs to have V3)."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Impersonal Passive trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Impersonal Passive.",
+      "Làm sao tránh lỗi sai phổ biến với Impersonal Passive?"
+    ]
+  },
+  {
+    "slug": "defining-relative",
+    "title": "Defining Relative Clauses (Mệnh đề quan hệ xác định)",
+    "group": "Mệnh đề quan hệ (Relative Clauses)",
+    "formula": "N + who/which/that + V...",
+    "usage": "Cung cấp thông tin thiết yếu để xác định danh từ đứng trước, không có dấu phẩy.",
+    "examples": [
+      "The student who won the prize is from class 12A.",
+      "This is the book that I recommended."
+    ],
+    "commonMistakes": [
+      "Dùng dấu phẩy ngăn cách mệnh đề xác định.",
+      "Lặp lại đại từ tân ngữ (the book that I bought it -> sai)."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Defining Relative Clauses trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Defining Relative Clauses.",
+      "Làm sao tránh lỗi sai phổ biến với Defining Relative Clauses?"
+    ]
+  },
+  {
+    "slug": "non-defining-relative",
+    "title": "Non-defining Relative Clauses (Mệnh đề quan hệ không xác định)",
+    "group": "Mệnh đề quan hệ (Relative Clauses)",
+    "formula": "N, who/which/whose..., V",
+    "usage": "Bổ sung thông tin phụ, luôn có dấu phẩy và KHÔNG dùng 'that'.",
+    "examples": [
+      "Hanoi, which is the capital of Vietnam, has rich history.",
+      "My tutor, who has 10 years of experience, helped me."
+    ],
+    "commonMistakes": [
+      "Dùng 'that' sau dấu phẩy.",
+      "Lược bỏ đại từ quan hệ làm tân ngữ."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Non-defining Relative Clauses trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Non-defining Relative Clauses.",
+      "Làm sao tránh lỗi sai phổ biến với Non-defining Relative Clauses?"
+    ]
+  },
+  {
+    "slug": "reduced-relative",
+    "title": "Reduced Relative Clauses (Rút gọn mệnh đề quan hệ)",
+    "group": "Mệnh đề quan hệ (Relative Clauses)",
+    "formula": "N + V-ing (chủ động) | N + V3/ed (bị động) | N + to V",
+    "usage": "Rút gọn câu để viết học thuật súc tích hơn trong IELTS Writing.",
+    "examples": [
+      "Students studying abroad face cultural shock.",
+      "The data collected in 2023 shows a clear rise."
+    ],
+    "commonMistakes": [
+      "Nhầm lẫn giữa phân từ chủ động (V-ing) và bị động (V3/ed)."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Reduced Relative Clauses trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Reduced Relative Clauses.",
+      "Làm sao tránh lỗi sai phổ biến với Reduced Relative Clauses?"
+    ]
+  },
+  {
+    "slug": "modals-deduction",
+    "title": "Modals of Deduction (must / might / can't)",
+    "group": "Động từ khuyết thiếu (Modals)",
+    "formula": "S + must/might/can't + V (hiện tại) / have V3 (quá khứ)",
+    "usage": "Suy đoán mức độ chắc chắn ở hiện tại hoặc quá khứ.",
+    "examples": [
+      "She must be tired after working 12 hours.",
+      "He can't have forgotten; I reminded him twice."
+    ],
+    "commonMistakes": [
+      "Dùng 'mustn't' để suy đoán phủ định (phải dùng 'can't')."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Modals of Deduction trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Modals of Deduction.",
+      "Làm sao tránh lỗi sai phổ biến với Modals of Deduction?"
+    ]
+  },
+  {
+    "slug": "modals-obligation",
+    "title": "Obligation & Necessity (must / have to / should)",
+    "group": "Động từ khuyết thiếu (Modals)",
+    "formula": "S + must / have to / should / ought to + V",
+    "usage": "Phân biệt nghĩa vụ nội tại (must), quy định ngoại cảnh (have to) và lời khuyên (should).",
+    "examples": [
+      "Passengers must fasten their seatbelts.",
+      "We don't have to wear uniforms on Fridays."
+    ],
+    "commonMistakes": [
+      "Nhầm 'mustn't' (cấm) với 'don't have to' (không cần thiết)."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Obligation & Necessity trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Obligation & Necessity.",
+      "Làm sao tránh lỗi sai phổ biến với Obligation & Necessity?"
+    ]
+  },
+  {
+    "slug": "used-to-would",
+    "title": "Used to / Be used to / Get used to",
+    "group": "Động từ & Cấu trúc (Verb Patterns)",
+    "formula": "used to + V | be/get used to + V-ing/N",
+    "usage": "Phân biệt thói quen quá khứ (used to V) và việc quen với điều gì (be used to V-ing).",
+    "examples": [
+      "I used to live near the coast.",
+      "She is used to waking up early."
+    ],
+    "commonMistakes": [
+      "Dùng 'used to' với động từ nguyên mẫu sau 'be used to' (is used to wake -> sai)."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Used to / Be used to / Get used to trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Used to / Be used to / Get used to.",
+      "Làm sao tránh lỗi sai phổ biến với Used to / Be used to / Get used to?"
+    ]
+  },
+  {
+    "slug": "gerund-vs-infinitive",
+    "title": "Gerunds vs. To-Infinitives (V-ing và to V)",
+    "group": "Động từ & Cấu trúc (Verb Patterns)",
+    "formula": "V1 + V-ing (enjoy, avoid, suggest) | V1 + to V (decide, hope, refuse)",
+    "usage": "Nhóm động từ đi kèm danh động từ hoặc động từ nguyên mẫu có 'to'.",
+    "examples": [
+      "He avoided mentioning the budget issue.",
+      "They decided to invest in solar power."
+    ],
+    "commonMistakes": [
+      "Dùng 'to V' sau 'suggest', 'enjoy', 'avoid', 'mind'."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Gerunds vs. To-Infinitives trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Gerunds vs. To-Infinitives.",
+      "Làm sao tránh lỗi sai phổ biến với Gerunds vs. To-Infinitives?"
+    ]
+  },
+  {
+    "slug": "inversion-negative",
+    "title": "Negative Inversion (Đảo ngữ phủ định)",
+    "group": "Câu phức & Nhấn mạnh (Advanced)",
+    "formula": "Never / Rarely / Not only / Little + trợ động từ + S + V",
+    "usage": "Nhấn mạnh ý trong Writing Task 2 band 7.0+.",
+    "examples": [
+      "Not only does public transport cut emissions, but it also saves money.",
+      "Rarely have cities grown so rapidly."
+    ],
+    "commonMistakes": [
+      "Quên đảo trợ động từ lên trước chủ ngữ sau trạng từ phủ định."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Negative Inversion trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Negative Inversion.",
+      "Làm sao tránh lỗi sai phổ biến với Negative Inversion?"
+    ]
+  },
+  {
+    "slug": "cleft-sentences",
+    "title": "Cleft Sentences (Câu chẻ nhấn mạnh)",
+    "group": "Câu phức & Nhấn mạnh (Advanced)",
+    "formula": "It is/was + [thành phần nhấn mạnh] + that/who + ...",
+    "usage": "Nhấn mạnh chủ thể, thời gian hoặc nguyên nhân trong câu.",
+    "examples": [
+      "It is education that drives long-term economic growth.",
+      "It was in 2020 that remote work surged."
+    ],
+    "commonMistakes": [
+      "Dùng 'which' thay cho 'that' trong cấu trúc 'It is... that...'."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Cleft Sentences trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Cleft Sentences.",
+      "Làm sao tránh lỗi sai phổ biến với Cleft Sentences?"
+    ]
+  },
+  {
+    "slug": "participle-clauses",
+    "title": "Participle Clauses (Mệnh đề phân từ)",
+    "group": "Câu phức & Nhấn mạnh (Advanced)",
+    "formula": "V-ing..., S + V | Having + V3..., S + V",
+    "usage": "Nối hai mệnh đề cùng chủ ngữ một cách mạch lạc.",
+    "examples": [
+      "Having analyzed the chart, we can see a sharp decline.",
+      "Faced with rising costs, companies reduced staff."
+    ],
+    "commonMistakes": [
+      "Dangling participle: hai mệnh đề khác chủ ngữ nhưng vẫn rút gọn."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Participle Clauses trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Participle Clauses.",
+      "Làm sao tránh lỗi sai phổ biến với Participle Clauses?"
+    ]
+  },
+  {
+    "slug": "comparatives-superlatives",
+    "title": "Comparatives & Superlatives (So sánh hơn & nhất)",
+    "group": "So sánh (Comparisons)",
+    "formula": "adj-er / more + adj + than | the + adj-est / most + adj",
+    "usage": "Mô tả số liệu trong IELTS Writing Task 1.",
+    "examples": [
+      "Solar output was significantly higher than coal in 2024.",
+      "Tokyo had the highest population density."
+    ],
+    "commonMistakes": [
+      "Dùng 'more' chung với tính từ đuôi '-er' (more higher -> sai)."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Comparatives & Superlatives trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Comparatives & Superlatives.",
+      "Làm sao tránh lỗi sai phổ biến với Comparatives & Superlatives?"
+    ]
+  },
+  {
+    "slug": "double-comparatives",
+    "title": "Double Comparatives (So sánh kép)",
+    "group": "So sánh (Comparisons)",
+    "formula": "The + comparative + S + V, the + comparative + S + V",
+    "usage": "Diễn tả mối quan hệ nhân quả tăng tiến.",
+    "examples": [
+      "The more people use public transit, the cleaner the air becomes.",
+      "The earlier we start, the better the results will be."
+    ],
+    "commonMistakes": [
+      "Quên mạo từ 'the' ở một trong hai vế."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Double Comparatives trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Double Comparatives.",
+      "Làm sao tránh lỗi sai phổ biến với Double Comparatives?"
+    ]
+  },
+  {
+    "slug": "concession-clauses",
+    "title": "Concession (Although / Even though vs. Despite / In spite of)",
+    "group": "Liên từ & Mệnh đề (Connectors)",
+    "formula": "Although/Even though + S + V | Despite/In spite of + N/V-ing",
+    "usage": "Diễn tả sự tương phản trong câu phức.",
+    "examples": [
+      "Although the cost is high, solar energy is sustainable.",
+      "Despite the high cost, solar energy is sustainable."
+    ],
+    "commonMistakes": [
+      "Dùng 'Despite of' (thừa 'of') hoặc 'Although + cụm danh từ'."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Concession trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Concession.",
+      "Làm sao tránh lỗi sai phổ biến với Concession?"
+    ]
+  },
+  {
+    "slug": "cause-effect-connectors",
+    "title": "Cause & Effect (Because / Since vs. Because of / Due to)",
+    "group": "Liên từ & Mệnh đề (Connectors)",
+    "formula": "Because/Since + S + V | Because of / Due to + N/V-ing",
+    "usage": "Diễn tả nguyên nhân - kết quả chính xác về mặt ngữ pháp.",
+    "examples": [
+      "The flight was delayed because the fog was thick.",
+      "The flight was delayed due to thick fog."
+    ],
+    "commonMistakes": [
+      "Dùng 'because' trước cụm danh từ hoặc 'due to' trước mệnh đề."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Cause & Effect trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Cause & Effect.",
+      "Làm sao tránh lỗi sai phổ biến với Cause & Effect?"
+    ]
+  },
+  {
+    "slug": "reported-speech",
+    "title": "Reported Speech (Câu tường thuật)",
+    "group": "Câu tường thuật (Reporting)",
+    "formula": "S + said/told (O) + (that) + S + V (lùi thì)",
+    "usage": "Thuật lại lời nói, câu hỏi hoặc mệnh lệnh.",
+    "examples": [
+      "She said that she had completed the survey.",
+      "The tutor advised us to review vocabulary daily."
+    ],
+    "commonMistakes": [
+      "Quên lùi thì hoặc không đổi đại từ, trạng từ thời gian."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Reported Speech trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Reported Speech.",
+      "Làm sao tránh lỗi sai phổ biến với Reported Speech?"
+    ]
+  },
+  {
+    "slug": "subject-verb-agreement",
+    "title": "Subject-Verb Agreement (Hòa hợp chủ - vị)",
+    "group": "Cấu trúc câu (Sentence Structure)",
+    "formula": "Each/Every + N(số ít) + V(số ít) | The number of + N(nhiều) + V(số ít)",
+    "usage": "Tránh lỗi ngữ pháp phổ biến nhất trong Writing Task 1 & 2.",
+    "examples": [
+      "A number of students are attending the seminar.",
+      "The number of electric cars has doubled."
+    ],
+    "commonMistakes": [
+      "Nhầm giữa 'A number of' (chia số nhiều) và 'The number of' (chia số ít)."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Subject-Verb Agreement trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Subject-Verb Agreement.",
+      "Làm sao tránh lỗi sai phổ biến với Subject-Verb Agreement?"
+    ]
+  },
+  {
+    "slug": "articles-a-an-the",
+    "title": "Articles (a / an / the / zero article)",
+    "group": "Mạo từ & Danh từ (Determiners)",
+    "formula": "a/an (không xác định, số ít) | the (xác định/duy nhất) | Ø (khái niệm chung)",
+    "usage": "Sử dụng đúng mạo từ cho danh từ đếm được và không đếm được.",
+    "examples": [
+      "Education plays a vital role in society.",
+      "The pollution in this river is alarming."
+    ],
+    "commonMistakes": [
+      "Dùng 'the' trước danh từ số nhiều/không đếm được mang nghĩa chung chung."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Articles trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Articles.",
+      "Làm sao tránh lỗi sai phổ biến với Articles?"
+    ]
+  },
+  {
+    "slug": "wish-if-only",
+    "title": "Wish & If only (Câu ước)",
+    "group": "Giả định (Subjunctive)",
+    "formula": "S + wish + S + V2/were (hiện tại) | had + V3 (quá khứ)",
+    "usage": "Diễn tả mong muốn trái với hiện tại hoặc nuối tiếc quá khứ.",
+    "examples": [
+      "I wish I had more time to practice speaking.",
+      "If only we had booked the tickets earlier."
+    ],
+    "commonMistakes": [
+      "Dùng 'will' sau 'wish' cho mong muốn ở hiện tại."
+    ],
+    "suggestedQuestions": [
+      "Khi nào nên dùng Wish & If only trong IELTS Writing/Speaking?",
+      "Cho thêm 3 ví dụ nâng cao (band 7.5+) sử dụng Wish & If only.",
+      "Làm sao tránh lỗi sai phổ biến với Wish & If only?"
+    ]
+  }
+]
