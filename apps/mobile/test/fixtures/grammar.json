@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "present-simple",
+    "title": "Present Simple",
+    "category": "Thì động từ",
+    "level": "Cơ bản",
+    "formula": "S + V(s/es)",
+    "usage": "Diễn tả thói quen, sự thật hiển nhiên và lịch trình cố định.",
+    "examples": ["She works in a hospital.", "The sun rises in the east."],
+    "mistakes": ["She work every day. → She works every day.", "I am go to school. → I go to school."]
+  },
+  {
+    "slug": "present-continuous",
+    "title": "Present Continuous",
+    "category": "Thì động từ",
+    "level": "Cơ bản",
+    "formula": "S + am/is/are + V-ing",
+    "usage": "Diễn tả hành động đang xảy ra hoặc tình huống tạm thời.",
+    "examples": ["They are studying now.", "I am staying with my aunt this week."],
+    "mistakes": ["He is play football. → He is playing football.", "She are reading. → She is reading."]
+  },
+  {
+    "slug": "present-perfect",
+    "title": "Present Perfect",
+    "category": "Thì động từ",
+    "level": "Trung cấp",
+    "formula": "S + have/has + V3",
+    "usage": "Nói về trải nghiệm hoặc hành động quá khứ còn liên quan đến hiện tại.",
+    "examples": ["I have visited Da Nang twice.", "She has just finished her work."],
+    "mistakes": ["I have went there. → I have gone there.", "He have eaten. → He has eaten."]
+  },
+  {
+    "slug": "passive-voice",
+    "title": "Passive Voice",
+    "category": "Câu bị động",
+    "level": "Trung cấp",
+    "formula": "S + be + V3 (+ by agent)",
+    "usage": "Nhấn mạnh đối tượng chịu tác động thay vì người thực hiện.",
+    "examples": ["The room is cleaned every day.", "The bridge was built in 1990."],
+    "mistakes": ["The cake was make by Lan. → The cake was made by Lan.", "The letter sent yesterday. → The letter was sent yesterday."]
+  },
+  {
+    "slug": "first-conditional",
+    "title": "First Conditional",
+    "category": "Câu điều kiện",
+    "level": "Trung cấp",
+    "formula": "If + present simple, will + V",
+    "usage": "Diễn tả điều kiện có thể xảy ra ở hiện tại hoặc tương lai.",
+    "examples": ["If it rains, we will stay home.", "You will pass if you study."],
+    "mistakes": ["If it will rain, we will stay home. → If it rains, we will stay home.", "If you study, you pass. → If you study, you will pass."]
+  },
+  {
+    "slug": "comparatives",
+    "title": "Comparatives",
+    "category": "So sánh",
+    "level": "Cơ bản",
+    "formula": "adj-er / more + adjective + than",
+    "usage": "So sánh đặc điểm của hai người hoặc sự vật.",
+    "examples": ["This book is cheaper than that one.", "English is more useful than I expected."],
+    "mistakes": ["more easier → easier", "She is taller me. → She is taller than me."]
+  }
+]

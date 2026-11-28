@@ -1,0 +1,23 @@
+[
+  {
+    "id": "travel-basics",
+    "title": "Du lịch cơ bản",
+    "topic": "Travel",
+    "dueToday": 3,
+    "cards": [
+      {"front": "itinerary", "back": "lịch trình", "example": "We planned our itinerary before the trip."},
+      {"front": "accommodation", "back": "chỗ ở", "example": "The accommodation was close to the station."},
+      {"front": "sightseeing", "back": "tham quan", "example": "We went sightseeing around the old town."}
+    ]
+  },
+  {
+    "id": "work-english",
+    "title": "Tiếng Anh công sở",
+    "topic": "Work",
+    "dueToday": 2,
+    "cards": [
+      {"front": "deadline", "back": "hạn chót", "example": "The deadline for this project is Friday."},
+      {"front": "collaborate", "back": "cộng tác", "example": "Our teams collaborate on new ideas."}
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+[
+  {"role": "assistant", "content": "Chào bạn! Mình là gia sư tiếng Anh. Hôm nay bạn muốn học gì?"},
+  {"role": "user", "content": "Khi nào dùng present perfect?"},
+  {"role": "assistant", "content": "Present perfect dùng cho trải nghiệm hoặc việc bắt đầu trong quá khứ còn liên quan đến hiện tại. Cấu trúc: **S + have/has + V3**.\n\nVí dụ: *I have visited London twice.*"}
+]

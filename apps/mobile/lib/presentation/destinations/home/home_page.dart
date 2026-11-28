@@ -389,7 +389,7 @@ class _ShortcutsGrid extends StatelessWidget {
         'Chat AI',
         'Gia sư tiếng Anh',
         Icons.chat_bubble_outline,
-        () => context.router.navigate(const ChatRoute()),
+        () => context.router.navigate(ChatRoute()),
       ),
     ];
 
