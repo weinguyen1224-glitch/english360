@@ -1,6 +1,12 @@
+---
+status: draft
+owner: Duy
+last-reviewed: 2026-11-28
+---
+
 # English360 Backend: ERD và luồng chức năng
 
-Sinh từ `apps/backend/src/modules/*/entities` và `*/services` (nhánh `feature/full`). Mọi bảng có `id uuid` + `createdAt/updatedAt` (BaseEntity), không vẽ lại.
+Sinh từ `apps/backend/src/modules/*/entities` và `*/services` (nhánh `feature/full`). 22 bảng. Mọi bảng kế thừa BaseEntity (`id uuid`, `ma` unique, `stt`, `createdAt`, `updatedAt`, `deletedAt` soft delete), không vẽ lại. Đường nét đứt = quan hệ logic, không FK.
 
 ## 1. ERD
 
@@ -24,7 +30,7 @@ erDiagram
     attempt ||--o{ attempt_answer : "trả lời"
     test_question ||--o{ attempt_answer : ""
     test_question ||--o{ question_explanation : "cache giải thích"
-    test_question ||--o{ question_hint : "cache gợi ý 3 cấp"
+    test_question ||..o{ question_hint : "logic, không FK (cả practice_question)"
 
     practice_session ||--o{ practice_item : "gồm"
     practice_question ||--o{ practice_item : ""
@@ -112,7 +118,7 @@ erDiagram
     }
     question_hint {
         uuid questionId FK "UK(questionId,level,lang)"
-        int level "1..3"
+        int level "1..2"
         text hint
         string sourceHash
     }
@@ -238,7 +244,7 @@ flowchart TD
     B -- không --> C[Tạo attempt, deadlineAt = now + durationMin]
     C --> D[PUT /attempts/:id/answers: lưu từng câu]
     D --> D2[Speaking: POST .../audio, chấm ngay từng câu bằng Azure + LLM, lưu grading]
-    D --> H[POST /questions/:id/hint level 1..3: cache question_hint, chặn lộ đáp án]
+    D --> H[POST /questions/:id/hint level 1..2: cache question_hint, chặn lộ đáp án]
     D --> S[POST /attempts/:id/submit]
     S --> CL{claimForGrading: in_progress → grading}
     CL -- đã có request khác giữ --> W[409 đang chấm]
@@ -303,7 +309,7 @@ sequenceDiagram
         end
         P-->>M: correct, answer, explanation
         opt cần gợi ý
-            M->>P: POST .../hint level 1..3
+            M->>P: POST .../hint level 1..2
         end
     end
     M->>P: POST .../retry: phiên mới chỉ gồm câu sai, retryOfId
