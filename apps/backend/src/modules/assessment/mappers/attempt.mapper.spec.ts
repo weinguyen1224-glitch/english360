@@ -32,8 +32,8 @@ const attempt = (status: AttemptEntity["status"]): AttemptEntity =>
   }) as AttemptEntity;
 
 const answers = [
-  { questionId: "q1", value: "B", correct: true, grading: null },
-  { questionId: "q2", value: null, correct: false, grading: null },
+  { questionId: "q1", value: "B", correct: true, grading: null, hintLevel: 2 },
+  { questionId: "q2", value: null, correct: false, grading: null, hintLevel: null },
 ] as AttemptAnswerEntity[];
 
 describe("toAttemptDto", () => {
@@ -41,8 +41,8 @@ describe("toAttemptDto", () => {
     const dto = toAttemptDto(attempt("in_progress"), test, answers);
     expect(JSON.stringify(dto)).not.toContain('"answer":["');
     expect(dto.items).toEqual([
-      { questionId: "q1", value: "B", correct: null, answer: null, grading: null },
-      { questionId: "q2", value: null, correct: null, answer: null, grading: null },
+      { questionId: "q1", value: "B", correct: null, answer: null, grading: null, hintLevel: 2 },
+      { questionId: "q2", value: null, correct: null, answer: null, grading: null, hintLevel: null },
     ]);
     expect(dto).toMatchObject({ status: "in_progress", band: null, title: "Urban Farming" });
   });

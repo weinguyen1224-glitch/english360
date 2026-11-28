@@ -31,6 +31,7 @@ export function toItemDto(item: PracticeItemEntity): PracticeItemDto {
     timedOut: answered && item.timedOut,
     answer: answered ? q.answer : null,
     answeredAt: item.answeredAt,
+    hintLevel: item.hintLevel ?? null,
   };
 }
 

@@ -11,6 +11,7 @@ import type {
   PracticeTopicDto,
 } from "@modules/practice/dto/practice.dto";
 import type { PracticeItemEntity } from "@modules/practice/entities/practice-item.entity";
+import type { PracticeQuestionEntity } from "@modules/practice/entities/practice-question.entity";
 import type { PracticeSessionEntity } from "@modules/practice/entities/practice-session.entity";
 import {
   scoreOf,
@@ -170,6 +171,37 @@ export class PracticeService {
       wrong.map((i) => i.questionId),
     );
     return this.get(userId, newId);
+  }
+
+  /**
+   * Gợi ý (H5) cho câu đang làm của phiên (câu chưa trả lời đầu tiên, còn giờ): ghi nhận mức gợi ý,
+   * trả câu hỏi và ngôn ngữ của phiên. `now` chỉ để test.
+   */
+  async useHint(
+    userId: string,
+    sessionId: string,
+    questionId: string,
+    level: number,
+    now?: Date,
+  ): Promise<{ question: PracticeQuestionEntity; lang: AttemptExplainLang }> {
+    const session = await this.findSession(userId, sessionId);
+    const item = this.nextItem(session, questionId);
+    const deadline = itemDeadline(
+      session.secondsPerQuestion,
+      session.startedAt,
+      session.items,
+      item.position,
+    );
+    if (deadline !== null && (now ?? new Date()) > deadline) {
+      throw new ConflictException(t("errors.practice.timeUp"));
+    }
+    if (!(await this.sessions.markHint(session.id, questionId, level))) {
+      throw new ConflictException(t("errors.practice.alreadyAnswered"));
+    }
+    return {
+      question: item.question,
+      lang: session.explainLang as AttemptExplainLang,
+    };
   }
 
   /** Câu `questionId` phải thuộc phiên, chưa trả lời, và là câu chưa trả lời đầu tiên (làm theo thứ tự). */

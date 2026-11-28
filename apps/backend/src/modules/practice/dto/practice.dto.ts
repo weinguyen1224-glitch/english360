@@ -102,6 +102,9 @@ export class PracticeItemDto {
   answer: string[] | null;
   @ApiProperty({ type: Date, nullable: true })
   answeredAt: Date | null;
+  /** Mức gợi ý cao nhất đã dùng (1 | 2), null = không dùng gợi ý. */
+  @ApiProperty({ type: Number, nullable: true })
+  hintLevel: number | null;
 }
 
 export class PracticeSessionDto {

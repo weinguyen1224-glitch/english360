@@ -61,6 +61,7 @@ const session = (over: Partial<PracticeSessionEntity> = {}): PracticeSessionEnti
   }) as unknown as PracticeSessionEntity;
 
 function setup(current: PracticeSessionEntity | null = session()) {
+  const markHint = jest.fn((_s: string, _q: string, _l: number) => Promise.resolve(true));
   const findOwned = jest.fn((_id: string, _u: string) => Promise.resolve(current));
   const createWithItems = jest.fn((_s: NewSession, _ids: readonly string[]) =>
     Promise.resolve("s1"),
@@ -87,14 +88,14 @@ function setup(current: PracticeSessionEntity | null = session()) {
     ]),
   );
   const service = new PracticeService(
-    { findOwned, createWithItems, recordAnswer } as unknown as PracticeSessionRepository,
+    { findOwned, createWithItems, recordAnswer, markHint } as unknown as PracticeSessionRepository,
     { pickBankIds, findTopics, saveGenerated } as unknown as PracticeQuestionRepository,
     { findWeakTags } as unknown as StatsRepository,
     { explainWithin } as unknown as PracticeExplainService,
     { generate } as unknown as QuizGeneratorService,
   );
   return {
-    service, findOwned, createWithItems, recordAnswer, pickBankIds,
+    service, findOwned, createWithItems, recordAnswer, markHint, pickBankIds,
     saveGenerated, findWeakTags, explainWithin, generate,
   };
 }
@@ -281,5 +282,32 @@ describe("PracticeService.retry", () => {
   it("400 when there is nothing to retry", async () => {
     const { service } = setup();
     await expect(service.retry("u1", "s1", T0)).rejects.toBeInstanceOf(BadRequestException);
+  });
+});
+
+describe("PracticeService.useHint", () => {
+  it("records the hint on the current question and returns it with the session language", async () => {
+    const { service, markHint } = setup();
+    const res = await service.useHint("u1", "s1", "q1", 2, at(5));
+    expect(markHint).toHaveBeenCalledWith("s1", "q1", 2);
+    expect(res).toMatchObject({ question: { id: "q1" }, lang: "vi" });
+  });
+
+  it("409 for a later question (only the current one)", async () => {
+    const { service, markHint } = setup();
+    await expect(service.useHint("u1", "s1", "q2", 1, at(5))).rejects.toThrow(/order/);
+    expect(markHint).not.toHaveBeenCalled();
+  });
+
+  it("409 once the time for the question is up", async () => {
+    const { service, markHint } = setup();
+    await expect(service.useHint("u1", "s1", "q1", 1, at(60))).rejects.toThrow(/Time is up/);
+    expect(markHint).not.toHaveBeenCalled();
+  });
+
+  it("409 when the question was answered meanwhile", async () => {
+    const { service, markHint } = setup();
+    markHint.mockResolvedValue(false);
+    await expect(service.useHint("u1", "s1", "q1", 1, at(5))).rejects.toBeInstanceOf(ConflictException);
   });
 });

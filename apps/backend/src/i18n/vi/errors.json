@@ -82,6 +82,11 @@
     "noMistakes": "Phiên này không có câu nào sai để luyện lại",
     "aiQuizInvalid": "AI chưa sinh được câu hỏi hợp lệ, thử lại sau",
     "answerInOrder": "Hãy trả lời các câu theo thứ tự (còn câu trước chưa trả lời)",
-    "aiBusy": "Đang sinh câu hỏi AI cho bạn, đợi xong rồi thử lại"
+    "aiBusy": "Đang sinh câu hỏi AI cho bạn, đợi xong rồi thử lại",
+    "timeUp": "Đã hết giờ cho câu này"
+  },
+  "hint": {
+    "contextRequired": "Gửi đúng một trong attemptId hoặc sessionId",
+    "objectiveOnly": "Chỉ có gợi ý cho câu Reading/Listening (mcq, fill, tfng, matching)"
   }
 }
