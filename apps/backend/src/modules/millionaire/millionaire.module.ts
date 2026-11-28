@@ -1,14 +1,13 @@
-import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { MillionaireEntity } from '@modules/millionaire/entities/millionaire.entity';
-import { MillionaireRepository } from '@modules/millionaire/repositories/millionaire.repository';
-import { MillionaireService } from '@modules/millionaire/services/millionaire.service';
-import { MillionaireController } from '@modules/millionaire/controllers/millionaire.controller';
+import { AiModule } from "@modules/ai/ai.module";
+import { MillionaireController } from "@modules/millionaire/controllers/millionaire.controller";
+import { MillionaireGameEntity } from "@modules/millionaire/entities/millionaire-game.entity";
+import { MillionaireService } from "@modules/millionaire/services/millionaire.service";
+import { Module } from "@nestjs/common";
+import { TypeOrmModule } from "@nestjs/typeorm";
 
 @Module({
-  imports: [TypeOrmModule.forFeature([MillionaireEntity])],
+  imports: [TypeOrmModule.forFeature([MillionaireGameEntity]), AiModule],
   controllers: [MillionaireController],
-  providers: [MillionaireService, MillionaireRepository],
-  exports: [MillionaireService, MillionaireRepository],
+  providers: [MillionaireService],
 })
 export class MillionaireModule {}
