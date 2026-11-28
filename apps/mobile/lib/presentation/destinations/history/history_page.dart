@@ -64,7 +64,7 @@ class _HistoryPageState extends State<HistoryPage> {
       }
     }
     if (!mounted) return;
-    await context.router.push(const PracticeSetupRoute());
+    await context.router.push(PracticeSetupRoute());
   }
 
   void _openAttemptResult(AttemptItem item) {
@@ -243,8 +243,7 @@ class _HistoryPageState extends State<HistoryPage> {
   }
 
   String _attemptSubtitle(AttemptItem item) {
-    final skillLabel =
-        item.skill[0].toUpperCase() + item.skill.substring(1);
+    final skillLabel = item.skill[0].toUpperCase() + item.skill.substring(1);
     final scorePart = (item.correctCount != null && item.totalCount != null)
         ? ' · ${item.correctCount}/${item.totalCount} câu'
         : '';
@@ -263,7 +262,8 @@ class _BandTrendCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final spots = <FlSpot>[
-      for (var i = 0; i < points.length; i++) FlSpot(i.toDouble(), points[i].band),
+      for (var i = 0; i < points.length; i++)
+        FlSpot(i.toDouble(), points[i].band),
     ];
 
     return Card(
@@ -295,9 +295,9 @@ class _BandTrendCard extends StatelessWidget {
                               showTitles: true,
                               reservedSize: 28,
                               interval: 3,
-                              getTitlesWidget: (v, _) =>
-                                  Text(v.toInt().toString(),
-                                      style: theme.textTheme.labelSmall),
+                              getTitlesWidget: (v, _) => Text(
+                                  v.toInt().toString(),
+                                  style: theme.textTheme.labelSmall),
                             ),
                           ),
                           bottomTitles: AxisTitles(
@@ -310,9 +310,8 @@ class _BandTrendCard extends StatelessWidget {
                                   return const SizedBox.shrink();
                                 }
                                 final d = points[idx].date;
-                                final short = d.length >= 10
-                                    ? d.substring(5)
-                                    : d;
+                                final short =
+                                    d.length >= 10 ? d.substring(5) : d;
                                 return Padding(
                                   padding: const EdgeInsets.only(top: 6),
                                   child: Text(short,
@@ -381,11 +380,11 @@ class _SkillRadarCard extends StatelessWidget {
                       BorderSide(color: theme.colorScheme.outlineVariant),
                   gridBorderData:
                       BorderSide(color: theme.colorScheme.outlineVariant),
-                  radarBorderData:
-                      BorderSide(color: theme.colorScheme.outline),
+                  radarBorderData: BorderSide(color: theme.colorScheme.outline),
                   titlePositionPercentageOffset: 0.18,
                   getTitle: (index, _) => RadarChartTitle(
-                    text: '${titles[index]}\n${values[index].toStringAsFixed(1)}',
+                    text:
+                        '${titles[index]}\n${values[index].toStringAsFixed(1)}',
                   ),
                   dataSets: [
                     RadarDataSet(
@@ -442,8 +441,8 @@ class _WeaknessCard extends StatelessWidget {
                 (w) => ListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(w.label),
-                  subtitle: Text(
-                      'Độ chính xác: ${(w.accuracy * 100).round()}%'),
+                  subtitle:
+                      Text('Độ chính xác: ${(w.accuracy * 100).round()}%'),
                   trailing: OutlinedButton(
                     onPressed: () => onPracticeNow(w.tag),
                     child: const Text('Luyện ngay'),
