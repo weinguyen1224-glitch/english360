@@ -1,14 +1,17 @@
-import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
-import { ChatEntity } from '@modules/chat/entities/chat.entity';
-import { ChatRepository } from '@modules/chat/repositories/chat.repository';
-import { ChatService } from '@modules/chat/services/chat.service';
-import { ChatController } from '@modules/chat/controllers/chat.controller';
+import { AiModule } from "@modules/ai/ai.module";
+import { ChatController } from "@modules/chat/controllers/chat.controller";
+import { ChatMessageEntity } from "@modules/chat/entities/chat-message.entity";
+import { ConversationEntity } from "@modules/chat/entities/conversation.entity";
+import { ChatService } from "@modules/chat/services/chat.service";
+import { Module } from "@nestjs/common";
+import { TypeOrmModule } from "@nestjs/typeorm";
 
 @Module({
-  imports: [TypeOrmModule.forFeature([ChatEntity])],
+  imports: [
+    TypeOrmModule.forFeature([ConversationEntity, ChatMessageEntity]),
+    AiModule,
+  ],
   controllers: [ChatController],
-  providers: [ChatService, ChatRepository],
-  exports: [ChatService, ChatRepository],
+  providers: [ChatService],
 })
 export class ChatModule {}
