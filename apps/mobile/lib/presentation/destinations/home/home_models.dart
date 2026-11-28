@@ -1,3 +1,5 @@
+import 'package:flutter_template/presentation/destinations/home/stats_parsing.dart';
+
 class DailyTodaySummary {
   final String date;
   final int wordsCount;
@@ -46,16 +48,16 @@ class SkillBands {
   });
 
   factory SkillBands.fromJson(Map<String, dynamic> json) {
-    final skills = json['skills'] is Map<String, dynamic>
-        ? json['skills'] as Map<String, dynamic>
-        : json;
+    final b = parseSkillBands(json);
+    final overall = (json['overallBand'] as num?)?.toDouble() ??
+        computeOverallBand(b.values);
     return SkillBands(
-      overallBand: (json['overallBand'] as num?)?.toDouble() ?? 0.0,
-      cefr: (json['cefr'] ?? 'B1').toString(),
-      reading: (skills['reading'] as num?)?.toDouble() ?? 0.0,
-      listening: (skills['listening'] as num?)?.toDouble() ?? 0.0,
-      writing: (skills['writing'] as num?)?.toDouble() ?? 0.0,
-      speaking: (skills['speaking'] as num?)?.toDouble() ?? 0.0,
+      overallBand: overall,
+      cefr: (json['cefr'] ?? cefrOf(overall)).toString(),
+      reading: b['reading']!,
+      listening: b['listening']!,
+      writing: b['writing']!,
+      speaking: b['speaking']!,
     );
   }
 }

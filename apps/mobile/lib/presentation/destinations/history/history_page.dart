@@ -309,9 +309,16 @@ class _BandTrendCard extends StatelessWidget {
                                 if (idx < 0 || idx >= points.length) {
                                   return const SizedBox.shrink();
                                 }
+                                // Tối đa ~5 nhãn để không đè nhau; luôn hiện điểm cuối.
+                                final step = (points.length / 5).ceil();
+                                if (idx % step != 0 && idx != points.length - 1) {
+                                  return const SizedBox.shrink();
+                                }
                                 final d = points[idx].date;
-                                final short =
-                                    d.length >= 10 ? d.substring(5) : d;
+                                final t = DateTime.tryParse(d)?.toLocal();
+                                final short = t != null
+                                    ? '${t.day.toString().padLeft(2, '0')}/${t.month.toString().padLeft(2, '0')}'
+                                    : (d.length >= 10 ? d.substring(5, 10) : d);
                                 return Padding(
                                   padding: const EdgeInsets.only(top: 6),
                                   child: Text(short,
