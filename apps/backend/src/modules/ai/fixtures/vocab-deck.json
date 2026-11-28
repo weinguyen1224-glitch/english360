@@ -1,0 +1,9 @@
+{
+  "cards": [
+    { "word": "layover", "ipa": "/ˈleɪəʊvə(r)/", "pos": "n", "meaningVi": "điểm dừng quá cảnh", "example": "We had a three-hour layover in Singapore.", "cefr": "B2" },
+    { "word": "wanderlust", "ipa": "/ˈwɒndəlʌst/", "pos": "n", "meaningVi": "niềm đam mê xê dịch", "example": "Her wanderlust took her to over thirty countries.", "cefr": "C1" },
+    { "word": "backpacker", "ipa": "/ˈbækpækə(r)/", "pos": "n", "meaningVi": "khách du lịch ba lô", "example": "The hostel was full of young backpackers.", "cefr": "B1" },
+    { "word": "excursion", "ipa": "/ɪkˈskɜːʃn/", "pos": "n", "meaningVi": "chuyến tham quan ngắn", "example": "The hotel offers a day excursion to the islands.", "cefr": "B2" },
+    { "word": "accommodation", "ipa": "/əˌkɒməˈdeɪʃn/", "pos": "n", "meaningVi": "chỗ ở", "example": "Accommodation in the city centre is expensive.", "cefr": "B1" }
+  ]
+}
