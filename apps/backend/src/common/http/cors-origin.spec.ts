@@ -30,6 +30,12 @@ describe("corsOriginMatcher", () => {
     expect(match(origin)).toBe(false);
   });
 
+  it('a standalone "*" entry allows every origin (dev/test machines)', () => {
+    const all = corsOriginMatcher(["https://english360-api.onrender.com", "*"]);
+    expect(all("http://localhost:5050")).toBe(true);
+    expect(all("https://anything.example")).toBe(true);
+  });
+
   it("ignores wildcard hosts (only the port may be *)", () => {
     expect(corsOriginMatcher(["https://*.example.com"])("https://a.example.com")).toBe(false);
   });
