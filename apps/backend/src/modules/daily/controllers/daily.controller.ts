@@ -1,4 +1,10 @@
 import { CurrentAccount } from "@common/decorators/account.decorator";
+import {
+  DailyCompleteDto,
+  DailyQueryDto,
+  DailyTodayDto,
+} from "@modules/daily/dto/daily.dto";
+import { DailyService } from "@modules/daily/services/daily.service";
 import type { UserEntity } from "@modules/user/entities/user.entity";
 import {
   Controller,
@@ -9,12 +15,6 @@ import {
   Query,
 } from "@nestjs/common";
 import { ApiOperation, ApiTags } from "@nestjs/swagger";
-import {
-  DailyCompleteDto,
-  DailyQueryDto,
-  DailyTodayDto,
-} from "@modules/daily/dto/daily.dto";
-import { DailyService } from "@modules/daily/services/daily.service";
 
 type Account = Pick<UserEntity, "id">;
 
@@ -36,7 +36,7 @@ export class DailyController {
   getToday(
     @CurrentAccount() account: Account,
     @Query() query: DailyQueryDto,
-  ): DailyTodayDto {
+  ): Promise<DailyTodayDto> {
     return this.dailyService.getToday(account.id, query);
   }
 
@@ -47,7 +47,7 @@ export class DailyController {
     description:
       "Tăng streak; gọi lần 2 trong ngày trả lại streak cũ, không tăng thêm.",
   })
-  complete(@CurrentAccount() account: Account): DailyCompleteDto {
+  complete(@CurrentAccount() account: Account): Promise<DailyCompleteDto> {
     return this.dailyService.complete(account.id);
   }
 }

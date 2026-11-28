@@ -1,4 +1,3 @@
-import { Injectable } from "@nestjs/common";
 import { previousDay, todayInVn } from "@modules/daily/common/vn-date";
 import {
   DAILY_DEFAULT_COUNT,
@@ -6,55 +5,88 @@ import {
   type DailyQueryDto,
   type DailyTodayDto,
 } from "@modules/daily/dto/daily.dto";
-import {
-  DAILY_CARDS,
-  DAILY_QUESTIONS,
-} from "@modules/daily/services/daily.sample";
-
-interface StreakRecord {
-  readonly lastDoneDate: string;
-  readonly streak: number;
-}
+import type { DailyEntity } from "@modules/daily/entities/daily.entity";
+import { DailyRepository } from "@modules/daily/repositories/daily.repository";
+import { VocabService } from "@modules/vocab/services/vocab.service";
+import { Injectable } from "@nestjs/common";
 
 /**
- * Bản hợp đồng API: dữ liệu cứng, streak giữ trong RAM (mất khi restart server).
- * TODO(O3a): lưu bộ bài trong ngày + streak vào DB, chọn từ/câu thật.
+ * Bài học hằng ngày: lần gọi đầu trong ngày chọn bộ từ + câu và lưu lại; các lần sau trả đúng bộ đó.
+ * ponytail: số lượng chốt theo lần gọi đầu; gọi lại với số lớn hơn không bù thêm.
  */
 @Injectable()
 export class DailyService {
-  private readonly streaks = new Map<string, StreakRecord>();
+  constructor(
+    private readonly dailyRepository: DailyRepository,
+    private readonly vocabService: VocabService,
+  ) {}
 
-  getToday(
+  async getToday(
     userId: string,
     query: DailyQueryDto,
     now: Date = new Date(),
-  ): DailyTodayDto {
+  ): Promise<DailyTodayDto> {
     const date = todayInVn(now);
-    const record = this.streaks.get(userId);
-    const done = record?.lastDoneDate === date;
-    const alive = done || record?.lastDoneDate === previousDay(date);
+    const words = query.words ?? DAILY_DEFAULT_COUNT;
+    const questions = query.questions ?? DAILY_DEFAULT_COUNT;
+    const day = await this.ensureDay(userId, date, words, questions);
     return {
       date,
-      words: structuredClone(
-        DAILY_CARDS.slice(0, query.words ?? DAILY_DEFAULT_COUNT),
-      ),
-      questions: structuredClone(
-        DAILY_QUESTIONS.slice(0, query.questions ?? DAILY_DEFAULT_COUNT),
-      ),
-      done,
-      streak: alive && record ? record.streak : 0,
+      words: day.words.slice(0, words),
+      questions: day.questions.slice(0, questions),
+      done: day.done,
+      streak: day.done ? day.streak : await this.yesterdayStreak(userId, date),
     };
   }
 
   /** Idempotent trong ngày: gọi lại không tăng streak. */
-  complete(userId: string, now: Date = new Date()): DailyCompleteDto {
+  async complete(
+    userId: string,
+    now: Date = new Date(),
+  ): Promise<DailyCompleteDto> {
     const date = todayInVn(now);
-    const record = this.streaks.get(userId);
-    if (record?.lastDoneDate === date) return { streak: record.streak };
+    const day = await this.ensureDay(
+      userId,
+      date,
+      DAILY_DEFAULT_COUNT,
+      DAILY_DEFAULT_COUNT,
+    );
+    if (day.done) return { streak: day.streak };
+    const streak = (await this.yesterdayStreak(userId, date)) + 1;
+    if (await this.dailyRepository.markDone(day.id, streak)) return { streak };
+    // Request song song đã hoàn thành trước: trả streak nó đã ghi.
+    const saved = await this.dailyRepository.findDay(userId, date);
+    return { streak: saved?.streak ?? streak };
+  }
 
-    const streak =
-      record?.lastDoneDate === previousDay(date) ? record.streak + 1 : 1;
-    this.streaks.set(userId, { lastDoneDate: date, streak });
-    return { streak };
+  private async ensureDay(
+    userId: string,
+    date: string,
+    words: number,
+    questions: number,
+  ): Promise<DailyEntity> {
+    const found = await this.dailyRepository.findDay(userId, date);
+    if (found) return found;
+    const [fresh, qs] = await Promise.all([
+      this.vocabService.pickNew(userId, words),
+      this.dailyRepository.pickBankQuestions(questions),
+    ]);
+    // Ôn hết thẻ mới thì bù bằng thẻ bất kỳ (có thể lặp với thẻ đã ôn).
+    const cards =
+      fresh.length < words
+        ? [
+            ...fresh,
+            ...(await this.vocabService.pickAny(userId, words)).filter(
+              (c) => !fresh.some((f) => f.id === c.id),
+            ),
+          ].slice(0, words)
+        : fresh;
+    return this.dailyRepository.createIfAbsent(userId, date, cards, qs);
+  }
+
+  /** Streak còn sống nếu hôm qua đã hoàn thành, không thì 0. */
+  private async yesterdayStreak(userId: string, date: string): Promise<number> {
+    const prev = await this.dailyRepository.findDay(userId, previousDay(date));
+    return prev?.done ? prev.streak : 0;
   }
 }
