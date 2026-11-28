@@ -1,9 +1,11 @@
+import { AiModule } from "@modules/ai/ai.module";
 import { AttemptController } from "@modules/assessment/controllers/attempt.controller";
 import { QuestionController } from "@modules/assessment/controllers/question.controller";
 import { TestController } from "@modules/assessment/controllers/test.controller";
 import { AttemptAnswerEntity } from "@modules/assessment/entities/attempt-answer.entity";
 import { AttemptEntity } from "@modules/assessment/entities/attempt.entity";
 import { QuestionExplanationEntity } from "@modules/assessment/entities/question-explanation.entity";
+import { QuestionHintEntity } from "@modules/assessment/entities/question-hint.entity";
 import { QuestionEntity } from "@modules/assessment/entities/question.entity";
 import { SectionEntity } from "@modules/assessment/entities/section.entity";
 import { TestEntity } from "@modules/assessment/entities/test.entity";
@@ -12,8 +14,8 @@ import { QuestionExplanationRepository } from "@modules/assessment/repositories/
 import { TestRepository } from "@modules/assessment/repositories/test.repository";
 import { AttemptService } from "@modules/assessment/services/attempt.service";
 import { QuestionExplainService } from "@modules/assessment/services/question-explain.service";
+import { QuestionHintService } from "@modules/assessment/services/question-hint.service";
 import { TestService } from "@modules/assessment/services/test.service";
-import { AiModule } from "@modules/ai/ai.module";
 import { Module } from "@nestjs/common";
 import { TypeOrmModule } from "@nestjs/typeorm";
 
@@ -26,6 +28,7 @@ import { TypeOrmModule } from "@nestjs/typeorm";
       AttemptEntity,
       AttemptAnswerEntity,
       QuestionExplanationEntity,
+      QuestionHintEntity,
     ]),
     AiModule,
   ],
@@ -37,6 +40,7 @@ import { TypeOrmModule } from "@nestjs/typeorm";
     AttemptRepository,
     QuestionExplainService,
     QuestionExplanationRepository,
+    QuestionHintService,
   ],
   exports: [
     TestService,

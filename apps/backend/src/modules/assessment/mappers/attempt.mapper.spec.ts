@@ -41,10 +41,28 @@ describe("toAttemptDto", () => {
     const dto = toAttemptDto(attempt("in_progress"), test, answers);
     expect(JSON.stringify(dto)).not.toContain('"answer":["');
     expect(dto.items).toEqual([
-      { questionId: "q1", value: "B", correct: null, answer: null, grading: null },
-      { questionId: "q2", value: null, correct: null, answer: null, grading: null },
+      {
+        questionId: "q1",
+        value: "B",
+        correct: null,
+        answer: null,
+        grading: null,
+        hintLevel: null,
+      },
+      {
+        questionId: "q2",
+        value: null,
+        correct: null,
+        answer: null,
+        grading: null,
+        hintLevel: null,
+      },
     ]);
-    expect(dto).toMatchObject({ status: "in_progress", band: null, title: "Urban Farming" });
+    expect(dto).toMatchObject({
+      status: "in_progress",
+      band: null,
+      title: "Urban Farming",
+    });
   });
 
   it("bài đã nộp: kèm đáp án đúng, correct, điểm và CEFR", () => {

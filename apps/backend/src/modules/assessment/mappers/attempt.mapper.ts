@@ -31,6 +31,7 @@ export function toAttemptDto(
       correct: submitted ? (a?.correct ?? null) : null,
       answer: submitted ? (q.answer ?? null) : null,
       grading: a?.grading ?? null,
+      hintLevel: a?.hintLevel ?? null,
     };
   });
   return {

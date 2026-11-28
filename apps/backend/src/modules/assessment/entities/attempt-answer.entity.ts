@@ -37,4 +37,8 @@ export class AttemptAnswerEntity extends BaseEntity {
 
   @Column({ type: "jsonb", nullable: true })
   grading: AnswerGrading | null;
+
+  /** Mức gợi ý cao nhất đã xin (H5); null = chưa xin. */
+  @Column({ type: "smallint", nullable: true })
+  hintLevel: number | null;
 }

@@ -79,6 +79,20 @@ export class PracticeSessionRepository extends BaseRepository<PracticeSessionEnt
     });
   }
 
+  /** Giữ mức gợi ý cao nhất đã xin cho một câu (H5). */
+  async recordHint(
+    sessionId: string,
+    questionId: string,
+    level: number,
+  ): Promise<void> {
+    await this.dataSource
+      .createQueryBuilder()
+      .update(PracticeItemEntity)
+      .set({ hintLevel: () => `GREATEST(COALESCE("hintLevel", 0), ${level})` })
+      .where({ sessionId, questionId })
+      .execute();
+  }
+
   /**
    * Ghi câu trả lời nếu câu chưa được trả lời (service đã bắt làm theo thứ tự). Phiên hết câu thì
    * ghi finishedAt. Trả recorded = false nếu một request khác đã trả lời câu này trước.

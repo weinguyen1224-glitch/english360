@@ -1,4 +1,5 @@
 import { CurrentAccount } from "@common/decorators/account.decorator";
+import { HintDto, PracticeHintDto } from "@modules/assessment/dto/hint.dto";
 import {
   CreatePracticeSessionDto,
   PracticeAnswerDto,
@@ -6,6 +7,7 @@ import {
   PracticeSessionDto,
   PracticeTopicDto,
 } from "@modules/practice/dto/practice.dto";
+import { PracticeHintService } from "@modules/practice/services/practice-hint.service";
 import { PracticeService } from "@modules/practice/services/practice.service";
 import type { UserEntity } from "@modules/user/entities/user.entity";
 import {
@@ -35,7 +37,10 @@ const CREATE_THROTTLE = { long: { ttl: 60_000, limit: 10 } };
 @ApiTags("practice")
 @Controller("practice")
 export class PracticeController {
-  constructor(private readonly practiceService: PracticeService) {}
+  constructor(
+    private readonly practiceService: PracticeService,
+    private readonly hintService: PracticeHintService,
+  ) {}
 
   @Get("topics")
   @ApiOperation({
@@ -98,6 +103,24 @@ export class PracticeController {
     @Body() dto: PracticeAnswerDto,
   ): Promise<PracticeAnswerResultDto> {
     return this.practiceService.answer(account.id, id, dto);
+  }
+
+  @Post("sessions/:id/hint")
+  @HttpCode(HttpStatus.OK)
+  @Throttle({ long: { ttl: 60_000, limit: 20 } })
+  @ApiOperation({
+    summary: "Gợi ý khi bị kẹt (H5)",
+    description:
+      'level 1: chiến lược chung; level 2: chỉ ra phần liên quan. Không chứa đáp án. explainLang mặc định "vi". Ghi `hintLevel` (mức cao nhất) vào item.',
+  })
+  @ApiBadRequestResponse({ description: "Câu không thuộc phiên" })
+  @ApiNotFoundResponse({ description: "Không có phiên này" })
+  hint(
+    @CurrentAccount() account: UserEntity,
+    @Param("id", ParseUUIDPipe) id: string,
+    @Body() dto: PracticeHintDto,
+  ): Promise<HintDto> {
+    return this.hintService.hint(account.id, id, dto);
   }
 
   @Post("sessions/:id/retry")

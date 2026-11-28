@@ -1,4 +1,6 @@
 import { AiModule } from "@modules/ai/ai.module";
+import { QuestionHintEntity } from "@modules/assessment/entities/question-hint.entity";
+import { QuestionHintService } from "@modules/assessment/services/question-hint.service";
 import { PracticeController } from "@modules/practice/controllers/practice.controller";
 import { PracticeItemEntity } from "@modules/practice/entities/practice-item.entity";
 import { PracticeQuestionEntity } from "@modules/practice/entities/practice-question.entity";
@@ -6,6 +8,7 @@ import { PracticeSessionEntity } from "@modules/practice/entities/practice-sessi
 import { PracticeQuestionRepository } from "@modules/practice/repositories/practice-question.repository";
 import { PracticeSessionRepository } from "@modules/practice/repositories/practice-session.repository";
 import { PracticeExplainService } from "@modules/practice/services/practice-explain.service";
+import { PracticeHintService } from "@modules/practice/services/practice-hint.service";
 import { PracticeService } from "@modules/practice/services/practice.service";
 import { QuizGeneratorService } from "@modules/practice/services/quiz-generator.service";
 import { StatsModule } from "@modules/stats/stats.module";
@@ -18,6 +21,7 @@ import { TypeOrmModule } from "@nestjs/typeorm";
       PracticeQuestionEntity,
       PracticeSessionEntity,
       PracticeItemEntity,
+      QuestionHintEntity,
     ]),
     AiModule,
     StatsModule,
@@ -26,6 +30,9 @@ import { TypeOrmModule } from "@nestjs/typeorm";
   providers: [
     PracticeService,
     PracticeExplainService,
+    PracticeHintService,
+    // Chỉ cần DataSource + LlmService; không import cả AssessmentModule.
+    QuestionHintService,
     QuizGeneratorService,
     PracticeQuestionRepository,
     PracticeSessionRepository,

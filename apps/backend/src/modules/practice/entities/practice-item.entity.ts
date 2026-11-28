@@ -45,4 +45,8 @@ export class PracticeItemEntity extends BaseEntity {
 
   @Column({ type: "timestamptz", nullable: true })
   answeredAt: Date | null;
+
+  /** Mức gợi ý cao nhất đã xin (H5); null = chưa xin. */
+  @Column({ type: "smallint", nullable: true })
+  hintLevel: number | null;
 }
