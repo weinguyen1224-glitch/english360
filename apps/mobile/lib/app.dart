@@ -10,6 +10,7 @@ import 'package:flutter_template/foundation/logger/logger.dart';
 import 'package:flutter_template/interactor/di/interactor_module.dart';
 import 'package:flutter_template/navigation/di/navigation_module.dart';
 import 'package:flutter_template/presentation/di/presentation_module.dart';
+import 'package:flutter_template/presentation/destinations/settings/settings_store.dart';
 import 'package:flutter_template/presentation/intl/translations/translation_loader.dart';
 import 'package:flutter_template/presentation/template_app.dart';
 import 'package:flutter_template/repository/di/repository_module.dart';
@@ -69,6 +70,8 @@ Future initialiseApp({bool test = false}) async {
 
 Future _initSharedPreferences() async {
   final sharedPreferences = await SharedPreferences.getInstance();
+  animationsEnabledNotifier.value =
+      sharedPreferences.getBool(UserSettingsStore.keyAnimationsEnabled) ?? true;
   GetIt.instance.registerSingleton(sharedPreferences);
 }
 

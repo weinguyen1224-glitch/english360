@@ -36,12 +36,19 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     _settings = _store.load();
   }
 
-  Future<void> _updateSettings(UserSettings next) async {
+  Future<void> _updateSettings(
+    UserSettings next, {
+    bool syncToServer = true,
+  }) async {
     setState(() {
       _settings = next;
       _saving = true;
     });
     await _store.save(next);
+    if (!syncToServer) {
+      if (mounted) setState(() => _saving = false);
+      return;
+    }
     String? notice;
     try {
       final synced = await _remote.syncToServer(next);
@@ -237,6 +244,19 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     ),
                   ),
                 ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: SwitchListTile(
+              secondary: const Icon(Icons.animation_outlined),
+              title: const Text('Hiệu ứng chuyển động'),
+              subtitle: const Text('Bật hiệu ứng khi mở danh sách'),
+              value: _settings.animationsEnabled,
+              onChanged: (enabled) => _updateSettings(
+                _settings.copyWith(animationsEnabled: enabled),
+                syncToServer: false,
               ),
             ),
           ),

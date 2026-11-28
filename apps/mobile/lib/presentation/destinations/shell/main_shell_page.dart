@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_template/presentation/base/animations/tab_entrance_signals.dart';
 import 'package:flutter_template/navigation/base/app_router.dart';
 import 'package:flutter_template/repository/auth/auth_repository.dart';
 import 'package:get_it/get_it.dart';
@@ -43,7 +44,12 @@ class _MainShellPageState extends State<MainShellPage> {
       ],
       bottomNavigationBuilder: (_, tabsRouter) => NavigationBar(
         selectedIndex: tabsRouter.activeIndex,
-        onDestinationSelected: tabsRouter.setActiveIndex,
+        onDestinationSelected: (index) {
+          if (index != tabsRouter.activeIndex) {
+            TabEntranceSignals.notifySelection(index);
+          }
+          tabsRouter.setActiveIndex(index);
+        },
         destinations: const [
           NavigationDestination(
               icon: Icon(Icons.home_outlined),

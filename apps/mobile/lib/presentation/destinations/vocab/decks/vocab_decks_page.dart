@@ -1,6 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_template/presentation/base/animations/staggered_entrance.dart';
+import 'package:flutter_template/presentation/base/animations/tab_entrance_signals.dart';
 import 'package:flutter_template/navigation/base/app_router.dart';
+import 'package:flutter_template/presentation/destinations/settings/settings_store.dart';
 import 'package:flutter_template/presentation/destinations/vocab/vocab_service.dart';
 import 'package:flutter_template/presentation/destinations/vocab/widgets/state_views.dart';
 
@@ -18,11 +21,23 @@ class _VocabDecksPageState extends State<VocabDecksPage> {
   int _due = 0;
   String? _error;
   bool _loading = true;
+  int _entranceCycle = 0;
 
   @override
   void initState() {
     super.initState();
+    TabEntranceSignals.vocabulary.addListener(_onTabEntrance);
     _load();
+  }
+
+  void _onTabEntrance() {
+    if (mounted) setState(() => _entranceCycle++);
+  }
+
+  @override
+  void dispose() {
+    TabEntranceSignals.vocabulary.removeListener(_onTabEntrance);
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -77,11 +92,17 @@ class _VocabDecksPageState extends State<VocabDecksPage> {
         icon: const Icon(Icons.auto_awesome),
         label: const Text('Tạo bộ bằng AI'),
       ),
-      body: RefreshIndicator(onRefresh: _load, child: _body()),
+      body: ValueListenableBuilder<bool>(
+        valueListenable: animationsEnabledNotifier,
+        builder: (context, animationsEnabled, _) => RefreshIndicator(
+          onRefresh: _load,
+          child: _body(animationsEnabled),
+        ),
+      ),
     );
   }
 
-  Widget _body() {
+  Widget _body(bool animationsEnabled) {
     if (_loading && _decks == null) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -96,27 +117,39 @@ class _VocabDecksPageState extends State<VocabDecksPage> {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
       children: [
-        _DueHeader(
-          due: _due,
-          deckCount: decks.length,
-          onReview: _due == 0 ? null : () => _study('due'),
+        _stagger(
+          child: _DueHeader(
+            due: _due,
+            deckCount: decks.length,
+            onReview: _due == 0 ? null : () => _study('due'),
+          ),
+          index: 0,
+          enabled: animationsEnabled,
         ),
         const SizedBox(height: 12),
         Row(
           children: [
             Expanded(
-              child: _QuickTile(
-                icon: Icons.wb_sunny_outlined,
-                title: 'Bài học hôm nay',
-                onTap: () => context.router.push(const DailyRoute()),
+              child: _stagger(
+                child: _QuickTile(
+                  icon: Icons.wb_sunny_outlined,
+                  title: 'Bài học hôm nay',
+                  onTap: () => context.router.push(const DailyRoute()),
+                ),
+                index: 1,
+                enabled: animationsEnabled,
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: _QuickTile(
-                icon: Icons.menu_book_outlined,
-                title: 'Ngữ pháp',
-                onTap: () => context.router.push(const GrammarListRoute()),
+              child: _stagger(
+                child: _QuickTile(
+                  icon: Icons.menu_book_outlined,
+                  title: 'Ngữ pháp',
+                  onTap: () => context.router.push(const GrammarListRoute()),
+                ),
+                index: 2,
+                enabled: animationsEnabled,
               ),
             ),
           ],
@@ -151,11 +184,35 @@ class _VocabDecksPageState extends State<VocabDecksPage> {
               crossAxisSpacing: 12,
             ),
             children: [
-              for (final d in decks)
-                _DeckTile(deck: d, onTap: () => _openStudy(d)),
+              for (var i = 0; i < decks.length; i++)
+                _stagger(
+                  child: _DeckTile(
+                    deck: decks[i],
+                    onTap: () => _openStudy(decks[i]),
+                  ),
+                  index: 3 + i,
+                  enabled: animationsEnabled,
+                  key: decks[i].id,
+                ),
             ],
           ),
       ],
+    );
+  }
+
+  Widget _stagger({
+    required Widget child,
+    required int index,
+    required bool enabled,
+    String? key,
+  }) {
+    final delayIndex = index < 8 ? index : 8;
+    return StaggeredEntrance(
+      key: ValueKey('$_entranceCycle:${key ?? index}'),
+      enabled: enabled,
+      delay: Duration(milliseconds: delayIndex * 55),
+      beginOffset: const Offset(0, 0.08),
+      child: child,
     );
   }
 }

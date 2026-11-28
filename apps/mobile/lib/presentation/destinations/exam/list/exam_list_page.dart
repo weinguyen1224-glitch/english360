@@ -1,5 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollCacheExtent;
+import 'package:flutter_template/presentation/base/animations/staggered_entrance.dart';
+import 'package:flutter_template/presentation/base/animations/tab_entrance_signals.dart';
+import 'package:flutter_template/presentation/destinations/settings/settings_store.dart';
 import 'package:flutter_template/presentation/base/theme/color/color_palette.dart';
 import 'package:flutter_template/navigation/base/app_router.dart';
 import 'package:flutter_template/services/exam/exam_models.dart';
@@ -25,6 +29,9 @@ const _skillMeta = {
   'speaking': (label: 'Speaking', icon: Icons.mic_rounded, color: Warm.mustard),
 };
 
+const _listCacheExtent = 900.0;
+const _loadMoreThreshold = 900.0;
+
 @RoutePage()
 class ExamListPage extends StatefulWidget {
   const ExamListPage({super.key});
@@ -44,6 +51,7 @@ class _ExamListPageState extends State<ExamListPage> {
   bool _hasMore = true;
   bool _loading = false;
   String? _error;
+  int _entranceCycle = 0;
 
   /// Tăng mỗi lần đổi bộ lọc để bỏ response cũ về muộn.
   int _gen = 0;
@@ -51,14 +59,20 @@ class _ExamListPageState extends State<ExamListPage> {
   @override
   void initState() {
     super.initState();
+    TabEntranceSignals.exam.addListener(_onTabEntrance);
     _scroll.addListener(() {
-      if (_scroll.position.extentAfter < 400) _loadMore();
+      if (_scroll.position.extentAfter < _loadMoreThreshold) _loadMore();
     });
     _refresh();
   }
 
+  void _onTabEntrance() {
+    if (mounted) setState(() => _entranceCycle++);
+  }
+
   @override
   void dispose() {
+    TabEntranceSignals.exam.removeListener(_onTabEntrance);
     _scroll.dispose();
     super.dispose();
   }
@@ -114,17 +128,21 @@ class _ExamListPageState extends State<ExamListPage> {
       appBar: AppBar(title: const Text('Luyện thi')),
       body: RefreshIndicator(
         onRefresh: _refresh,
-        child: CustomScrollView(
-          controller: _scroll,
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-              sliver: SliverToBoxAdapter(child: _practiceCards()),
-            ),
-            SliverToBoxAdapter(child: _filters()),
-            ..._listSlivers(),
-          ],
+        child: ValueListenableBuilder<bool>(
+          valueListenable: animationsEnabledNotifier,
+          builder: (context, animationsEnabled, _) => CustomScrollView(
+            controller: _scroll,
+            scrollCacheExtent: const ScrollCacheExtent.pixels(_listCacheExtent),
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                sliver: SliverToBoxAdapter(child: _practiceCards()),
+              ),
+              SliverToBoxAdapter(child: _filters()),
+              ..._listSlivers(animationsEnabled),
+            ],
+          ),
         ),
       ),
     );
@@ -204,7 +222,7 @@ class _ExamListPageState extends State<ExamListPage> {
     );
   }
 
-  List<Widget> _listSlivers() {
+  List<Widget> _listSlivers(bool animationsEnabled) {
     if (_items.isEmpty) {
       final Widget child;
       if (_error != null) {
@@ -230,18 +248,11 @@ class _ExamListPageState extends State<ExamListPage> {
           separatorBuilder: (_, __) => const SizedBox(height: 10),
           itemBuilder: (context, i) {
             final test = _items[i];
-            return TweenAnimationBuilder<double>(
-              key: ValueKey(test.id),
-              tween: Tween(begin: 0, end: 1),
-              duration: const Duration(milliseconds: 320),
-              curve: Curves.easeOutCubic,
-              builder: (context, value, child) => Opacity(
-                opacity: value,
-                child: Transform.translate(
-                  offset: Offset(0, 12 * (1 - value)),
-                  child: child,
-                ),
-              ),
+            return StaggeredEntrance(
+              key: ValueKey('$_entranceCycle:${test.id}'),
+              enabled: animationsEnabled,
+              delay: Duration(milliseconds: (i < 8 ? i : 8) * 45),
+              beginOffset: const Offset(-0.08, 0),
               child: _TestTile(test: test, onTap: () => _open(test)),
             );
           },

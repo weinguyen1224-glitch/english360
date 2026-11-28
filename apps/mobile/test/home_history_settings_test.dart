@@ -234,6 +234,7 @@ void main() {
         dailyQuestions: 10,
         reminderHour: 21,
         reminderMinute: 30,
+        animationsEnabled: false,
       );
       await store.save(updated);
 
@@ -244,6 +245,8 @@ void main() {
       expect(reloaded.dailyQuestions, 10);
       expect(reloaded.reminderHour, 21);
       expect(reloaded.reminderMinute, 30);
+      expect(reloaded.animationsEnabled, isFalse);
+      expect(animationsEnabledNotifier.value, isFalse);
     });
 
     testWidgets('updates explainLang and syncs PATCH /users/me',
@@ -277,6 +280,19 @@ void main() {
       expect(reqs.single.method, 'PATCH');
       expect(reqs.single.path, 'users/me');
       expect((reqs.single.data as Map)['explainLang'], 'en');
+
+      final animationSwitch = find.byType(SwitchListTile);
+      await tester.scrollUntilVisible(
+        find.text('Hiệu ứng chuyển động'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(animationSwitch);
+      await tester.pumpAndSettle();
+
+      expect(prefs.getBool(UserSettingsStore.keyAnimationsEnabled), isFalse);
+      expect(animationsEnabledNotifier.value, isFalse);
+      expect(reqs, hasLength(1));
     });
   });
 }
