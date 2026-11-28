@@ -1,18 +1,19 @@
-import { NestFactory, Reflector } from "@nestjs/core";
-import { AppModule } from "./app.module";
-import {
-  INestApplication,
-  ClassSerializerInterceptor,
-  ValidationPipe,
-  InternalServerErrorException,
-} from "@nestjs/common";
-import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
-import { HttpExceptionsFilter } from "./config/exception/http-exception.filter";
-import { ConfigService } from "@nestjs/config";
-import helmet from "helmet";
-import { resolve } from "path";
 import { i18nExceptionFactory } from "@common/i18n/validation-exception.factory";
 import { ResponseTransformInterceptor } from "@common/interceptors/response-transform.intercetor";
+import {
+  ClassSerializerInterceptor,
+  INestApplication,
+  InternalServerErrorException,
+  ValidationPipe,
+} from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
+import { NestFactory, Reflector } from "@nestjs/core";
+import type { NestExpressApplication } from "@nestjs/platform-express";
+import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
+import helmet from "helmet";
+import { resolve } from "path";
+import { AppModule } from "./app.module";
+import { HttpExceptionsFilter } from "./config/exception/http-exception.filter";
 
 function setupSwagger(app: INestApplication) {
   const config = new DocumentBuilder()
@@ -49,7 +50,7 @@ function setupSwagger(app: INestApplication) {
 }
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
   const configService = app.get(ConfigService);
   const env = configService.get<string>("server.env");
   const isProd = env !== "development" && env !== "test";
@@ -61,7 +62,8 @@ async function bootstrap() {
   }
   // ponytail: giả định 1 proxy (Cloudflare/nginx) phía trước; đổi số hop nếu khác.
   if (isProd) app.getHttpAdapter().getInstance().set("trust proxy", 1);
-  app.use(helmet());
+  // cross-origin: cho web/player khác origin tải audio /seed.
+  app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
   // dev: reflect origin; prod: chỉ origin trong danh sách
   app.enableCors({
     origin: isProd ? corsOrigins : true,
@@ -77,6 +79,13 @@ async function bootstrap() {
     .get("/docs", (_req: unknown, res: { sendFile(p: string): void }) =>
       res.sendFile(docsHtml),
     );
+
+  // Audio bài nghe (/seed/tests/audio/*.mp3): __dirname = dist|src, seed/ nằm cạnh. Middleware tĩnh chạy trước guard nên không cần JWT.
+  app.useStaticAssets(resolve(__dirname, "..", "seed"), {
+    prefix: "/seed",
+    index: false,
+    maxAge: "7d",
+  });
 
   // SWAGGER_ENABLED=true bật docs ở prod (demo); mặc định tắt.
   if (!isProd || process.env.SWAGGER_ENABLED === "true") setupSwagger(app);

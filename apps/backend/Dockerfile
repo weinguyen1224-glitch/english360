@@ -45,6 +45,8 @@ COPY --from=prod-deps --chown=bun:bun /app/node_modules /app/node_modules
 COPY --from=prod-deps --chown=bun:bun /app/apps/backend/node_modules ./node_modules
 COPY --from=prod-deps --chown=bun:bun /app/apps/backend/package.json ./package.json
 COPY --from=build --chown=bun:bun /app/apps/backend/dist ./dist
+# Audio bài nghe (static /seed) + ngân hàng câu Millionaire, cạnh dist/.
+COPY --chown=bun:bun apps/backend/seed ./seed
 COPY --chown=bun:bun docs/index.html /app/docs/index.html
 
 USER bun
