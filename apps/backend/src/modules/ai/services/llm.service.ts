@@ -109,14 +109,14 @@ export class MockLlmService extends LlmService {
     const file = path.join(MockLlmService.fixturesDir, `${opts.fixture}.json`);
     if (!fs.existsSync(file)) {
       throw new InternalServerErrorException(
-        `Mock fixture not found: ${opts.fixture}.json`,
+        t("errors.ai.mockFixtureMissing", { fixture: opts.fixture }),
       );
     }
     const raw: unknown = JSON.parse(fs.readFileSync(file, "utf8"));
     const { value, errors } = await toValid(opts.schema, raw);
     if (errors) {
       throw new InternalServerErrorException(
-        `Fixture ${opts.fixture}.json sai schema: ${errors}`,
+        t("errors.ai.mockFixtureInvalid", { fixture: opts.fixture, errors }),
       );
     }
     return value;

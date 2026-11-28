@@ -8,6 +8,7 @@ import {
   type BankQuestionSeed,
   parseQuizBank,
 } from "./seeding/parse-quiz-bank";
+import { seedError } from "@modules/assessment/seeding/seed-error";
 
 function loadBankFiles(dir: string): BankQuestionSeed[] {
   if (!fs.existsSync(dir)) return [];
@@ -29,7 +30,7 @@ function loadBankFiles(dir: string): BankQuestionSeed[] {
     }
   }
   if (errors.length > 0) {
-    throw new Error(
+    throw seedError(
       `Seed ngân hàng luyện quiz thất bại, chưa ghi gì vào DB:\n${errors.join("\n")}`,
     );
   }
