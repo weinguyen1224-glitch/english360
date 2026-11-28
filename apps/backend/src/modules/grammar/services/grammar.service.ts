@@ -1,11 +1,11 @@
 import { t } from "@common/i18n/t";
-import { Injectable, NotFoundException } from "@nestjs/common";
 import type {
   GrammarDetailDto,
   GrammarQueryDto,
   GrammarSummaryDto,
 } from "@modules/grammar/dto/grammar.dto";
-import { GRAMMAR_SAMPLE } from "@modules/grammar/services/grammar.sample";
+import { GrammarRepository } from "@modules/grammar/repositories/grammar.repository";
+import { Injectable, NotFoundException } from "@nestjs/common";
 
 /** Bỏ dấu tiếng Việt + chữ thường, mô phỏng unaccent + ILIKE của Postgres. */
 const normalize = (s: string): string =>
@@ -16,40 +16,34 @@ const normalize = (s: string): string =>
     .toLowerCase()
     .trim();
 
-const toSummary = ({
-  slug,
-  title,
-  group,
-}: GrammarDetailDto): GrammarSummaryDto => ({
-  slug,
-  title,
-  group,
-});
-
 const byGroupThenTitle = (a: GrammarSummaryDto, b: GrammarSummaryDto): number =>
   `${a.group}|${a.title}`.localeCompare(`${b.group}|${b.title}`, "vi");
 
 /**
- * Bản hợp đồng API: đọc từ GRAMMAR_SAMPLE trong bộ nhớ.
- * TODO(O4a): thay bằng GrammarRepository + unaccent/ILIKE, dữ liệu từ seed/grammar.
+ * ponytail: tải toàn bộ tóm tắt (~40 dòng) rồi lọc bỏ dấu trong JS, khỏi cần extension unaccent.
+ * Khi lên hàng nghìn cấu trúc thì chuyển sang unaccent + ILIKE (hoặc cột chuẩn hoá có index).
  */
 @Injectable()
 export class GrammarService {
-  search(query: GrammarQueryDto): GrammarSummaryDto[] {
+  constructor(private readonly grammarRepository: GrammarRepository) {}
+
+  async search(query: GrammarQueryDto): Promise<GrammarSummaryDto[]> {
     const q = query.q ? normalize(query.q) : "";
-    return GRAMMAR_SAMPLE.filter((g) => !query.group || g.group === query.group)
+    const rows = await this.grammarRepository.findSummaries();
+    return rows
+      .filter((g) => !query.group || g.group === query.group)
       .filter(
         (g) => !q || normalize(`${g.slug} ${g.title} ${g.group}`).includes(q),
       )
-      .map(toSummary)
+      .map(({ slug, title, group }) => ({ slug, title, group }))
       .sort(byGroupThenTitle);
   }
 
-  findBySlug(slug: string): GrammarDetailDto {
-    const found = GRAMMAR_SAMPLE.find((g) => g.slug === slug);
+  async findBySlug(slug: string): Promise<GrammarDetailDto> {
+    const found = await this.grammarRepository.findDetail(slug);
     if (!found) {
       throw new NotFoundException(t("errors.grammar.notFound", { slug }));
     }
-    return structuredClone(found);
+    return found;
   }
 }
