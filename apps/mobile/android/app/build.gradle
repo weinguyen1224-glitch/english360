@@ -28,6 +28,7 @@ android {
     compileSdkVersion project.properties['flutter.compileSdkVersion'].toInteger()
 
     compileOptions {
+        coreLibraryDesugaringEnabled true
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
@@ -113,6 +114,7 @@ dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.23"
 
     implementation 'androidx.core:core-splashscreen:1.0.0-beta01'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
 
     androidTestUtil "androidx.test:orchestrator:1.4.2"
 }
