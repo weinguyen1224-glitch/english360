@@ -1,3 +1,4 @@
+import { corsOriginOption } from "@common/http/cors-origin";
 import { i18nExceptionFactory } from "@common/i18n/validation-exception.factory";
 import { ResponseTransformInterceptor } from "@common/interceptors/response-transform.intercetor";
 import {
@@ -64,9 +65,9 @@ async function bootstrap() {
   if (isProd) app.getHttpAdapter().getInstance().set("trust proxy", 1);
   // cross-origin: cho web/player khác origin tải audio /seed.
   app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
-  // dev: reflect origin; prod: chỉ origin trong danh sách
+  // dev: reflect origin; prod: chỉ origin trong CORS_ORIGIN (hỗ trợ mẫu cổng, vd http://localhost:*)
   app.enableCors({
-    origin: isProd ? corsOrigins : true,
+    origin: isProd ? corsOriginOption(corsOrigins) : true,
     credentials: true,
   });
   app.enableShutdownHooks();
