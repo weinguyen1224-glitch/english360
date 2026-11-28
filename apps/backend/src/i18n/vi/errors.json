@@ -40,10 +40,26 @@
     "questionNotFound": "Không tìm thấy câu hỏi {id}",
     "explainObjectiveOnly": "Chỉ giải thích được câu Reading/Listening (mcq, fill, tfng, matching)",
     "explainAfterSubmit": "Nộp bài xong mới xem được giải thích của câu này",
-    "explainDuringAttempt": "Bạn đang làm lại đề này; nộp bài xong mới xem được giải thích"
+    "explainDuringAttempt": "Bạn đang làm lại đề này; nộp bài xong mới xem được giải thích",
+    "hintObjectiveOnly": "Chỉ có gợi ý cho câu khách quan (mcq, fill, tfng, matching)"
+  },
+  "chat": {
+    "conversationNotFound": "Không tìm thấy cuộc trò chuyện {id}",
+    "streamFailed": "Gia sư chưa trả lời được, thử lại sau"
+  },
+  "millionaire": {
+    "gameNotFound": "Không tìm thấy ván chơi {id}",
+    "gameOver": "Ván chơi đã kết thúc",
+    "lifelineUsed": "Quyền trợ giúp \"{type}\" đã dùng rồi",
+    "noQuestions": "Ngân hàng câu hỏi bị thiếu hoặc chưa đủ"
   },
   "grammar": {
     "notFound": "Không tìm thấy cấu trúc ngữ pháp \"{slug}\""
+  },
+  "vocab": {
+    "deckNotFound": "Không tìm thấy bộ thẻ {id}",
+    "cardNotFound": "Không tìm thấy thẻ {id}",
+    "aiDeckInvalid": "AI chưa sinh được thẻ hợp lệ, vui lòng thử lại sau"
   },
   "file": {
     "required": "Bắt buộc có file",

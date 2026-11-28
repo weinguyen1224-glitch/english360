@@ -40,10 +40,26 @@
     "questionNotFound": "Question {id} not found",
     "explainObjectiveOnly": "Explanations are only available for Reading/Listening questions (mcq, fill, tfng, matching)",
     "explainAfterSubmit": "Submit a test containing this question to see its explanation",
-    "explainDuringAttempt": "You are retaking this test; submit it to see explanations"
+    "explainDuringAttempt": "You are retaking this test; submit it to see explanations",
+    "hintObjectiveOnly": "Hints are only available for objective questions (mcq, fill, tfng, matching)"
+  },
+  "chat": {
+    "conversationNotFound": "Conversation {id} not found",
+    "streamFailed": "The tutor could not answer right now; try again later"
+  },
+  "millionaire": {
+    "gameNotFound": "Game {id} not found",
+    "gameOver": "This game is already over",
+    "lifelineUsed": "Lifeline \"{type}\" has already been used",
+    "noQuestions": "The question bank is missing or incomplete"
   },
   "grammar": {
     "notFound": "Grammar structure \"{slug}\" not found"
+  },
+  "vocab": {
+    "deckNotFound": "Deck {id} not found",
+    "cardNotFound": "Card {id} not found",
+    "aiDeckInvalid": "The AI could not generate valid flashcards; try again later"
   },
   "file": {
     "required": "File is required",
