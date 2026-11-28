@@ -34,12 +34,12 @@ class _MainShellPageState extends State<MainShellPage> {
   @override
   Widget build(BuildContext context) {
     return AutoTabsScaffold(
-      routes: const [
-        HomeRoute(),
-        ExamListRoute(),
-        VocabDecksRoute(),
+      routes: [
+        const HomeRoute(),
+        const ExamListRoute(),
+        const VocabDecksRoute(),
         ChatRoute(),
-        HistoryRoute(),
+        const HistoryRoute(),
       ],
       bottomNavigationBuilder: (_, tabsRouter) => NavigationBar(
         selectedIndex: tabsRouter.activeIndex,

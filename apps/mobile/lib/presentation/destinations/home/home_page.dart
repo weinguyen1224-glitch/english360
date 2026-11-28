@@ -121,7 +121,8 @@ class _HomePageState extends State<HomePage> {
                 child: Row(
                   children: [
                     Icon(Icons.info_outline,
-                        size: 18, color: theme.colorScheme.onSecondaryContainer),
+                        size: 18,
+                        color: theme.colorScheme.onSecondaryContainer),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -319,7 +320,8 @@ class _SkillBandsCard extends StatelessWidget {
                 _SkillBadge(
                     'Listening', stats.listening, Icons.headphones_outlined),
                 _SkillBadge('Writing', stats.writing, Icons.edit_note_outlined),
-                _SkillBadge('Speaking', stats.speaking, Icons.mic_none_outlined),
+                _SkillBadge(
+                    'Speaking', stats.speaking, Icons.mic_none_outlined),
               ],
             ),
           ],
@@ -377,7 +379,7 @@ class _ShortcutsGrid extends StatelessWidget {
         'Quiz',
         'Luyện trắc nghiệm',
         Icons.bolt_outlined,
-        () => context.router.push(const PracticeSetupRoute()),
+        () => context.router.push(PracticeSetupRoute()),
       ),
       (
         'Flashcard',
@@ -389,10 +391,44 @@ class _ShortcutsGrid extends StatelessWidget {
         'Chat AI',
         'Gia sư tiếng Anh',
         Icons.chat_bubble_outline,
-        () => context.router.navigate(const ChatRoute()),
+        () => context.router.navigate(ChatRoute()),
+      ),
+      (
+        'Ngữ pháp',
+        'Chủ điểm & bài tập',
+        Icons.menu_book_outlined,
+        () => context.router.push(const GrammarListRoute()),
+      ),
+      (
+        'Bài học hôm nay',
+        'Từ mới & câu hỏi',
+        Icons.today_outlined,
+        () => context.router.push(const DailyRoute()),
       ),
     ];
 
+    return Column(children: [
+      _grid(context, items),
+      const SizedBox(height: 10),
+      Card(
+        clipBehavior: Clip.antiAlias,
+        color: const Color(0xFF0D1B4C),
+        child: ListTile(
+          onTap: () => context.router.push(const MillionaireRoute()),
+          leading: const Icon(Icons.emoji_events, color: Color(0xFFFFC107)),
+          title: const Text('Ai là triệu phú',
+              style:
+                  TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+          subtitle: const Text('15 câu hỏi · 3 quyền trợ giúp',
+              style: TextStyle(color: Colors.white70)),
+          trailing: const Icon(Icons.chevron_right, color: Colors.white70),
+        ),
+      ),
+    ]);
+  }
+
+  Widget _grid(BuildContext context,
+      List<(String, String, IconData, VoidCallback)> items) {
     return GridView.count(
       crossAxisCount: 2,
       shrinkWrap: true,
