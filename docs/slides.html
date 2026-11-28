@@ -1,221 +1,544 @@
 <!doctype html>
 <html lang="vi">
-<head>
-<meta charset="utf-8">
-<title>English360 - Thuyết trình</title>
-<style>
-  :root { --bg:#0f172a; --fg:#e2e8f0; --mut:#94a3b8; --acc:#38bdf8; --card:#1e293b; --ok:#4ade80; --warn:#fbbf24; }
-  * { box-sizing:border-box; margin:0; }
-  body { background:#000; font:20px/1.45 system-ui, sans-serif; color:var(--fg); }
-  .slide { width:1280px; height:720px; margin:0 auto; padding:56px 72px; background:var(--bg);
-           display:none; flex-direction:column; gap:20px; position:relative; }
-  .slide.on { display:flex; }
-  h1 { font-size:56px; color:var(--acc); }
-  h2 { font-size:36px; color:var(--acc); border-bottom:2px solid var(--card); padding-bottom:10px; }
-  .who { position:absolute; top:24px; right:40px; color:var(--mut); font-size:16px; }
-  .num { position:absolute; bottom:20px; right:40px; color:var(--mut); font-size:14px; }
-  .grid { display:grid; gap:16px; grid-template-columns:repeat(var(--c,2),1fr); }
-  .card { background:var(--card); border-radius:12px; padding:16px 20px; }
-  .card b { color:var(--acc); }
-  ul { padding-left:22px; } li { margin:6px 0; }
-  table { border-collapse:collapse; width:100%; font-size:17px; }
-  th,td { border:1px solid #334155; padding:6px 10px; text-align:left; }
-  th { background:var(--card); color:var(--acc); }
-  code { background:#334155; padding:1px 6px; border-radius:4px; font-size:.9em; }
-  .flow { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-  .flow span { background:var(--card); border:1px solid var(--acc); border-radius:8px; padding:8px 14px; }
-  .flow i { color:var(--acc); font-style:normal; font-size:24px; }
-  .ok { color:var(--ok); } .warn { color:var(--warn); } .mut { color:var(--mut); }
-  @media print {
-    @page { size:1280px 720px; margin:0; }
-    body { background:none; }
-    .slide { display:flex !important; page-break-after:always; margin:0; }
-  }
-</style>
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <title>English360 - Thuyết trình</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --fg: #e2e8f0;
+        --mut: #94a3b8;
+        --acc: #38bdf8;
+        --card: #1e293b;
+        --ok: #4ade80;
+        --warn: #fbbf24;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        background: #000;
+        font:
+          20px/1.45 system-ui,
+          sans-serif;
+        color: var(--fg);
+      }
+      .slide {
+        width: 1280px;
+        height: 720px;
+        margin: 0 auto;
+        padding: 56px 72px;
+        background: var(--bg);
+        display: none;
+        flex-direction: column;
+        gap: 20px;
+        position: relative;
+      }
+      .slide.on {
+        display: flex;
+      }
+      h1 {
+        font-size: 56px;
+        color: var(--acc);
+      }
+      h2 {
+        font-size: 36px;
+        color: var(--acc);
+        border-bottom: 2px solid var(--card);
+        padding-bottom: 10px;
+      }
+      .who {
+        position: absolute;
+        top: 24px;
+        right: 40px;
+        color: var(--mut);
+        font-size: 16px;
+      }
+      .num {
+        position: absolute;
+        bottom: 20px;
+        right: 40px;
+        color: var(--mut);
+        font-size: 14px;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(var(--c, 2), 1fr);
+      }
+      .card {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 16px 20px;
+      }
+      .card b {
+        color: var(--acc);
+      }
+      ul {
+        padding-left: 22px;
+      }
+      li {
+        margin: 6px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 17px;
+      }
+      th,
+      td {
+        border: 1px solid #334155;
+        padding: 6px 10px;
+        text-align: left;
+      }
+      th {
+        background: var(--card);
+        color: var(--acc);
+      }
+      code {
+        background: #334155;
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+      .flow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .flow span {
+        background: var(--card);
+        border: 1px solid var(--acc);
+        border-radius: 8px;
+        padding: 8px 14px;
+      }
+      .flow i {
+        color: var(--acc);
+        font-style: normal;
+        font-size: 24px;
+      }
+      .ok {
+        color: var(--ok);
+      }
+      .warn {
+        color: var(--warn);
+      }
+      .mut {
+        color: var(--mut);
+      }
+      @media print {
+        @page {
+          size: 1280px 720px;
+          margin: 0;
+        }
+        body {
+          background: none;
+        }
+        .slide {
+          display: flex !important;
+          page-break-after: always;
+          margin: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="slide on">
+      <div style="margin: auto 0">
+        <h1>English360</h1>
+        <p style="font-size: 30px; margin-top: 12px">
+          Ứng dụng luyện thi IELTS có AI chấm điểm và gia sư ảo
+        </p>
+        <p class="mut" style="margin-top: 40px">
+          Trình bày: Nguyễn Tiến Duy · Vương Ngọc Hiệp
+        </p>
+        <p class="mut">Nhóm: Duy · Hiệp · Đăng · Doanh · Thắng</p>
+      </div>
+    </section>
 
-<section class="slide on">
-  <div style="margin:auto 0">
-    <h1>English360</h1>
-    <p style="font-size:30px;margin-top:12px">Ứng dụng luyện thi IELTS có AI chấm điểm và gia sư ảo</p>
-    <p class="mut" style="margin-top:40px">Trình bày: Nguyễn Tiến Duy · Vương Ngọc Hiệp</p>
-    <p class="mut">Nhóm: Duy · Hiệp · Đăng · Doanh · Thắng</p>
-  </div>
-</section>
+    <section class="slide">
+      <div class="who">Duy</div>
+      <h2>Bài toán và mục tiêu</h2>
+      <div class="grid">
+        <div class="card">
+          <b>Vấn đề</b>
+          <ul>
+            <li>Writing/Speaking cần người chấm: đắt, chờ nhiều ngày</li>
+            <li>Đề miễn phí chỉ có đáp án, không giải thích</li>
+            <li>Học từ vựng không có lịch ôn nên nhanh quên</li>
+          </ul>
+        </div>
+        <div class="card">
+          <b>Giải pháp</b>
+          <ul>
+            <li>Thi thử 4 kỹ năng, quy đổi band IELTS</li>
+            <li>
+              AI chấm Writing/Speaking theo rubric (timeout 60s/lần gọi, chưa
+              benchmark)
+            </li>
+            <li>AI giải thích, gợi ý 2 cấp, heuristic hạn chế lộ đáp án</li>
+            <li>Flashcard SM-2, bài học hằng ngày, streak</li>
+            <li>Gia sư chat, game "Ai là triệu phú"</li>
+          </ul>
+        </div>
+      </div>
+      <p class="mut">
+        Đối tượng: người học band 4.0–7.0, Android, 15–30 phút mỗi ngày. Band AI
+        là ước lượng, không phải điểm chính thức.
+      </p>
+    </section>
 
-<section class="slide">
-  <div class="who">Duy</div>
-  <h2>Bài toán và mục tiêu</h2>
-  <div class="grid">
-    <div class="card"><b>Vấn đề</b><ul>
-      <li>Writing/Speaking cần người chấm: đắt, chờ nhiều ngày</li>
-      <li>Đề miễn phí chỉ có đáp án, không giải thích</li>
-      <li>Học từ vựng không có lịch ôn nên nhanh quên</li></ul></div>
-    <div class="card"><b>Giải pháp</b><ul>
-      <li>Thi thử 4 kỹ năng, quy đổi band IELTS</li>
-      <li>AI chấm Writing/Speaking theo rubric, khoảng 1 phút</li>
-      <li>AI giải thích, gợi ý 2 cấp không lộ đáp án</li>
-      <li>Flashcard SM-2, bài học hằng ngày, streak</li>
-      <li>Gia sư chat, game "Ai là triệu phú"</li></ul></div>
-  </div>
-  <p class="mut">Đối tượng: người học band 4.0–7.0, Android, 15–30 phút mỗi ngày. Band AI là ước lượng, không phải điểm chính thức.</p>
-</section>
+    <section class="slide">
+      <div class="who">Duy</div>
+      <h2>Kiến trúc hệ thống</h2>
+      <div class="flow" style="font-size: 22px">
+        <span
+          >Mobile Flutter<br /><small class="mut"
+            >Riverpod · auto_route · Dio</small
+          ></span
+        ><i>⇄</i>
+        <span
+          >NestJS 11<br /><small class="mut"
+            >13 module · ~50 endpoint</small
+          ></span
+        ><i>→</i>
+        <span
+          >PostgreSQL<br /><small class="mut"
+            >22 bảng · 9 migration</small
+          ></span
+        >
+      </div>
+      <div class="flow">
+        <span>NestJS</span><i>→</i><span>LlmService</span><i>→</i
+        ><span>DeepSeek / OpenAI / Groq / Ollama</span>
+        <span style="border-color: var(--mut)"
+          >Azure Speech (STT + phát âm)</span
+        >
+      </div>
+      <div class="grid" style="--c: 3">
+        <div class="card">
+          <b>Ràng buộc DB thay khoá ứng dụng</b><br />UNIQUE/partial index chống
+          trùng bài đang làm, streak; nộp bài dùng UPDATE có điều kiện
+        </div>
+        <div class="card">
+          <b>Cache AI trong DB</b><br /><code>sourceHash</code>: câu hỏi đổi nội
+          dung thì cache tự mất hiệu lực
+        </div>
+        <div class="card">
+          <b>JWT xoay vòng</b><br />Refresh theo <code>jti</code>, thu hồi được
+          từng thiết bị
+        </div>
+      </div>
+      <p class="mut">
+        ERD đầy đủ và flow 9 chức năng: <code>docs/architecture.md</code>
+      </p>
+    </section>
 
-<section class="slide">
-  <div class="who">Duy</div>
-  <h2>Kiến trúc hệ thống</h2>
-  <div class="flow" style="font-size:22px">
-    <span>Mobile Flutter<br><small class="mut">Riverpod · auto_route · Dio</small></span><i>⇄</i>
-    <span>NestJS 11<br><small class="mut">13 module · ~50 endpoint</small></span><i>→</i>
-    <span>PostgreSQL<br><small class="mut">19 bảng · 9 migration</small></span>
-  </div>
-  <div class="flow"><span>NestJS</span><i>→</i><span>LlmService</span><i>→</i><span>DeepSeek / OpenAI / Groq / Ollama</span>
-    <span style="border-color:var(--mut)">Azure Speech (STT + phát âm)</span></div>
-  <div class="grid" style="--c:3">
-    <div class="card"><b>UNIQUE thay khoá ứng dụng</b><br>Chống trùng bản ghi khi gửi song song: nộp bài, streak, review thẻ</div>
-    <div class="card"><b>Cache AI trong DB</b><br><code>sourceHash</code>: câu hỏi đổi nội dung thì cache tự mất hiệu lực</div>
-    <div class="card"><b>JWT xoay vòng</b><br>Refresh theo <code>jti</code>, thu hồi được từng thiết bị</div>
-  </div>
-  <p class="mut">ERD đầy đủ và flow 9 chức năng: <code>docs/architecture.md</code></p>
-</section>
+    <section class="slide">
+      <div class="who">Duy</div>
+      <h2>Lớp AI: một gateway, mỗi chức năng một schema</h2>
+      <div class="flow">
+        <span>Chức năng<br /><small class="mut">prompt + DTO riêng</small></span
+        ><i>→</i>
+        <span
+          >LlmService.generateJson<br /><small class="mut"
+            >validate · retry 1 lần · timeout 60s</small
+          ></span
+        ><i>→</i>
+        <span
+          >OpenAiCompatProvider<br /><small class="mut"
+            >json_object mode</small
+          ></span
+        ><i>→</i><span>LLM</span>
+      </div>
+      <table>
+        <tr>
+          <th>Chức năng</th>
+          <th>Output</th>
+          <th>Temp</th>
+        </tr>
+        <tr>
+          <td>Chấm Writing / Speaking</td>
+          <td>criteria, errors, improvedVersion / feedback</td>
+          <td>0.2</td>
+        </tr>
+        <tr>
+          <td>Giải thích câu</td>
+          <td>explanation</td>
+          <td>0.2</td>
+        </tr>
+        <tr>
+          <td>Gợi ý · Trợ giúp Millionaire</td>
+          <td>hint</td>
+          <td>0.4</td>
+        </tr>
+        <tr>
+          <td>Chat followup</td>
+          <td>suggestions, quiz?</td>
+          <td>0.3</td>
+        </tr>
+        <tr>
+          <td>Sinh quiz · Sinh bộ từ</td>
+          <td>questions[] · cards[]</td>
+          <td>0.8</td>
+        </tr>
+      </table>
+      <p class="mut">
+        <code>LLM_MOCK=true</code>: đọc fixture JSON và validate cùng schema,
+        nên cả nhóm code song song được khi chưa có API key.
+      </p>
+    </section>
 
-<section class="slide">
-  <div class="who">Duy</div>
-  <h2>Lớp AI: một gateway, mỗi chức năng một schema</h2>
-  <div class="flow"><span>Chức năng<br><small class="mut">prompt + DTO riêng</small></span><i>→</i>
-    <span>LlmService.generateJson<br><small class="mut">validate · retry 1 lần · timeout 60s</small></span><i>→</i>
-    <span>OpenAiCompatProvider<br><small class="mut">json_object mode</small></span><i>→</i><span>LLM</span></div>
-  <table>
-    <tr><th>Chức năng</th><th>Output</th><th>Temp</th></tr>
-    <tr><td>Chấm Writing / Speaking</td><td>criteria, errors, improvedVersion / feedback</td><td>0.2</td></tr>
-    <tr><td>Giải thích câu</td><td>explanation</td><td>0.2</td></tr>
-    <tr><td>Gợi ý · Trợ giúp Millionaire</td><td>hint</td><td>0.4</td></tr>
-    <tr><td>Chat followup</td><td>suggestions, quiz?</td><td>0.3</td></tr>
-    <tr><td>Sinh quiz · Sinh bộ từ</td><td>questions[] · cards[]</td><td>0.8</td></tr>
-  </table>
-  <p class="mut"><code>LLM_MOCK=true</code>: đọc fixture JSON và validate cùng schema, nên cả nhóm code song song được khi chưa có API key.</p>
-</section>
+    <section class="slide">
+      <div class="who">Duy</div>
+      <h2>Chấm Writing và Speaking</h2>
+      <div class="grid">
+        <div class="card">
+          <b>Writing</b>
+          <div class="flow" style="margin: 10px 0; font-size: 16px">
+            <span>50–1000 từ</span><i>→</i><span>3 lần song song</span><i>→</i
+            ><span>median</span><i>→</i><span>làm tròn 0.5</span>
+          </div>
+          <ul>
+            <li>Rubric TR/CC/LR/GRA + 2 bài mẫu few-shot</li>
+            <li>
+              <code>locateQuote</code> bỏ lỗi có quote không tìm thấy trong bài
+            </li>
+            <li>Band bài thi = (Task1 + 2·Task2) / 3</li>
+          </ul>
+        </div>
+        <div class="card">
+          <b>Speaking</b>
+          <div class="flow" style="margin: 10px 0; font-size: 16px">
+            <span>WAV ≤130s</span><i>→</i><span>cắt ≤55s</span><i>→</i
+            ><span>Azure</span><i>→</i><span>LLM</span>
+          </div>
+          <ul>
+            <li>Azure: transcript + điểm phát âm, ra band P</li>
+            <li>LLM chấm transcript: FC/LR/GRA</li>
+            <li>Azure lỗi phát âm thì chỉ cảnh báo, không hỏng bài</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <b class="warn">Kiểm định MAE (D6): chưa chạy.</b> Bộ 30 bài band
+        4.0–8.0 đã có, nhưng cần rà nguồn band chuẩn và viết
+        <code>scripts/calibrate.ts</code>. Mục tiêu MAE ≤ 0.5.
+      </div>
+    </section>
 
-<section class="slide">
-  <div class="who">Duy</div>
-  <h2>Chấm Writing và Speaking</h2>
-  <div class="grid">
-    <div class="card"><b>Writing</b>
-      <div class="flow" style="margin:10px 0;font-size:16px"><span>50–1000 từ</span><i>→</i><span>3 lần song song</span><i>→</i><span>median</span><i>→</i><span>làm tròn 0.5</span></div>
-      <ul><li>Rubric TR/CC/LR/GRA + 2 bài mẫu few-shot</li>
-      <li><code>locateQuote</code> bỏ lỗi AI bịa ra</li>
-      <li>Band bài thi = (Task1 + 2·Task2) / 3</li></ul></div>
-    <div class="card"><b>Speaking</b>
-      <div class="flow" style="margin:10px 0;font-size:16px"><span>WAV ≤130s</span><i>→</i><span>cắt ≤55s</span><i>→</i><span>Azure</span><i>→</i><span>LLM</span></div>
-      <ul><li>Azure: transcript + điểm phát âm, ra band P</li>
-      <li>LLM chấm transcript: FC/LR/GRA</li>
-      <li>Azure lỗi phát âm thì chỉ cảnh báo, không hỏng bài</li></ul></div>
-  </div>
-  <div class="card"><b class="warn">Kiểm định MAE (D6): chưa chạy.</b> Bộ 30 bài band 4.0–8.0 đã có, nhưng cần rà nguồn band chuẩn và viết <code>scripts/calibrate.ts</code>. Mục tiêu MAE ≤ 0.5.</div>
-</section>
+    <section class="slide">
+      <div class="who">Hiệp</div>
+      <h2>Thi thử và quy đổi band</h2>
+      <div class="flow">
+        <span>in_progress</span><i>→</i><span>grading</span><i>→</i
+        ><span class="ok">submitted</span>
+        <span class="mut" style="border-color: var(--mut)"
+          >AI lỗi: quay về in_progress</span
+        >
+      </div>
+      <div class="grid">
+        <div class="card">
+          <ul>
+            <li>Mỗi đề 1 bài đang làm. Mở lại thì làm tiếp</li>
+            <li>Bài khách quan quá hạn tự nộp, có khoảng ân hạn</li>
+            <li>
+              <code>claimForGrading</code>: nộp 2 lần cùng lúc chỉ gọi AI 1 lần
+            </li>
+            <li>Speaking chấm ngay từng câu khi nộp audio</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="mut">Reading (Listening lệch nhẹ, vd band 5.0 = 16)</p>
+          <table>
+            <tr>
+              <th>Đúng /40</th>
+              <th>39</th>
+              <th>35</th>
+              <th>30</th>
+              <th>23</th>
+              <th>15</th>
+            </tr>
+            <tr>
+              <td>Band</td>
+              <td>9.0</td>
+              <td>8.0</td>
+              <td>7.0</td>
+              <td>6.0</td>
+              <td>5.0</td>
+            </tr>
+          </table>
+          <p style="margin-top: 12px">
+            CEFR: ≥8.5 C2 · ≥7 C1 · ≥5.5 B2 · ≥4 B1 · ≥3 A2
+          </p>
+        </div>
+      </div>
+    </section>
 
-<section class="slide">
-  <div class="who">Hiệp</div>
-  <h2>Thi thử và quy đổi band</h2>
-  <div class="flow"><span>in_progress</span><i>→</i><span>grading</span><i>→</i><span class="ok">submitted</span>
-    <span class="mut" style="border-color:var(--mut)">AI lỗi: quay về in_progress</span></div>
-  <div class="grid">
-    <div class="card"><ul>
-      <li>Mỗi đề 1 bài đang làm. Mở lại thì làm tiếp</li>
-      <li>Bài khách quan quá hạn tự nộp, có khoảng ân hạn</li>
-      <li><code>claimForGrading</code>: nộp 2 lần cùng lúc chỉ gọi AI 1 lần</li>
-      <li>Speaking chấm ngay từng câu khi nộp audio</li></ul></div>
-    <div class="card">
-      <table><tr><th>Đúng /40</th><th>39</th><th>35</th><th>30</th><th>23</th><th>15</th></tr>
-        <tr><td>Band</td><td>9.0</td><td>8.0</td><td>7.0</td><td>6.0</td><td>5.0</td></tr></table>
-      <p style="margin-top:12px">CEFR: ≥8.5 C2 · ≥7 C1 · ≥5.5 B2 · ≥4 B1 · ≥3 A2</p></div>
-  </div>
-</section>
+    <section class="slide">
+      <div class="who">Hiệp</div>
+      <h2>Luyện quiz, giải thích, gợi ý</h2>
+      <div class="grid" style="--c: 3">
+        <div class="card"><b>bank</b><br />200 câu có sẵn, lọc theo chủ đề</div>
+        <div class="card">
+          <b>ai</b><br />LLM sinh câu kèm lời giải, loại trùng bằng
+          <code>contentHash</code>
+        </div>
+        <div class="card">
+          <b>weak</b><br />Lấy tag người học sai nhiều nhất
+        </div>
+      </div>
+      <div class="flow">
+        <span>Chọn đáp án</span><i>→</i><span>Chấm bằng code</span><i>→</i
+        ><span>Cache giải thích?</span><i>→</i
+        ><span>Không có: AI, chờ ≤15s</span><i>→</i><span>Lưu cache</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <b>Gợi ý 2 cấp</b>
+          <ul>
+            <li>Cấp 1: chiến lược cho dạng câu</li>
+            <li>Cấp 2: chỉ ra đoạn và từ khoá</li>
+            <li>
+              <code>hintLeaksAnswer</code> (heuristic) nghi lộ đáp án thì sinh
+              lại
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <b>Giải thích câu đề thi</b>
+          <ul>
+            <li>Cache theo (câu, ngôn ngữ, hash)</li>
+            <li>Hỏi trùng cùng lúc trong 1 process chỉ gọi AI 1 lần</li>
+            <li>"Luyện lại câu sai" tạo phiên mới chỉ gồm câu sai</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-<section class="slide">
-  <div class="who">Hiệp</div>
-  <h2>Luyện quiz, giải thích, gợi ý</h2>
-  <div class="grid" style="--c:3">
-    <div class="card"><b>bank</b><br>200 câu có sẵn, lọc theo chủ đề</div>
-    <div class="card"><b>ai</b><br>LLM sinh câu kèm lời giải, loại trùng bằng <code>contentHash</code></div>
-    <div class="card"><b>weak</b><br>Lấy tag người học sai nhiều nhất</div>
-  </div>
-  <div class="flow"><span>Chọn đáp án</span><i>→</i><span>Chấm bằng code</span><i>→</i><span>Cache giải thích?</span><i>→</i><span>Không có: AI, chờ ≤15s</span><i>→</i><span>Lưu cache</span></div>
-  <div class="grid">
-    <div class="card"><b>Gợi ý 2 cấp</b><ul>
-      <li>Cấp 1: chiến lược cho dạng câu</li>
-      <li>Cấp 2: chỉ ra đoạn và từ khoá</li>
-      <li><code>hintLeaksAnswer</code> thấy lộ đáp án thì sinh lại</li></ul></div>
-    <div class="card"><b>Giải thích câu đề thi</b><ul>
-      <li>Cache theo (câu, ngôn ngữ, hash)</li>
-      <li>Nhiều người hỏi cùng lúc chỉ gọi AI 1 lần</li>
-      <li>"Luyện lại câu sai" tạo phiên mới chỉ gồm câu sai</li></ul></div>
-  </div>
-</section>
+    <section class="slide">
+      <div class="who">Hiệp</div>
+      <h2>Từ vựng SM-2, bài học hằng ngày, gia sư</h2>
+      <div class="grid">
+        <div class="card">
+          <b>SM-2</b>
+          <p style="font-family: monospace; font-size: 16px; margin: 8px 0">
+            EF' = max(1.3, EF + 0.1 − (5−q)(0.08 + (5−q)·0.02))<br />q&lt;3: ôn
+            lại sau 1 ngày<br />q≥3: 1 → 6 → interval × EF
+          </p>
+          <p>Nhớ tốt liên tục: ôn lại sau 1, 6, 16, 45 ngày</p>
+          <p class="mut">
+            AI sinh bộ từ: heuristic giảm rủi ro prompt injection, lọc trùng từ
+            đã có
+          </p>
+        </div>
+        <div class="card">
+          <b>Daily</b>
+          <ul>
+            <li>Snapshot theo ngày, mở lại vẫn giữ nguyên bộ</li>
+            <li>streak = hôm qua + 1, gọi lại không tăng thêm</li>
+          </ul>
+          <b>Ngữ pháp + Chat</b>
+          <ul>
+            <li>40 chủ điểm. "Hỏi AI" mở chat kèm ngữ cảnh</li>
+            <li>Stream SSE, 20 tin ngữ cảnh, 30 tin/giờ</li>
+            <li>Followup: tối đa 3 gợi ý hỏi tiếp + nút làm quiz</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-<section class="slide">
-  <div class="who">Hiệp</div>
-  <h2>Từ vựng SM-2, bài học hằng ngày, gia sư</h2>
-  <div class="grid">
-    <div class="card"><b>SM-2</b>
-      <p style="font-family:monospace;font-size:16px;margin:8px 0">EF' = max(1.3, EF + 0.1 − (5−q)(0.08 + (5−q)·0.02))<br>q&lt;3: ôn lại sau 1 ngày<br>q≥3: 1 → 6 → interval × EF</p>
-      <p>Nhớ tốt liên tục: ôn lại sau 1, 6, 16, 45 ngày</p>
-      <p class="mut">AI sinh bộ từ: regex chặn prompt injection, không sinh trùng từ đã có</p></div>
-    <div class="card"><b>Daily</b><ul><li>Snapshot theo ngày, mở lại vẫn giữ nguyên bộ</li><li>streak = hôm qua + 1, gọi lại không tăng thêm</li></ul>
-      <b>Ngữ pháp + Chat</b><ul><li>40 chủ điểm. "Hỏi AI" mở chat kèm ngữ cảnh</li>
-      <li>Stream SSE, 20 tin ngữ cảnh, 30 tin/giờ</li>
-      <li>Followup: 3 gợi ý hỏi tiếp + nút làm quiz</li></ul></div>
-  </div>
-</section>
+    <section class="slide">
+      <div class="who">Duy</div>
+      <h2>Ai là triệu phú · Dữ liệu · Kiểm thử</h2>
+      <div class="grid" style="--c: 3">
+        <div class="card">
+          <b>Millionaire</b>
+          <ul>
+            <li>15 câu, 200k → 150 triệu</li>
+            <li>Mốc an toàn câu 5, câu 10</li>
+            <li>50:50 · khán giả · hỏi AI</li>
+          </ul>
+        </div>
+        <div class="card">
+          <b>Dữ liệu seed</b>
+          <ul>
+            <li>21 đề, 68 câu</li>
+            <li>200 câu quiz · 60 câu game</li>
+            <li>10 bộ × 20 từ · 40 chủ điểm ngữ pháp</li>
+          </ul>
+        </div>
+        <div class="card">
+          <b>Kiểm thử</b>
+          <ul>
+            <li>37 file unit test (chưa chạy lại đợt này)</li>
+            <li>tsc, flutter analyze sạch ở lần ghép nối gần nhất</li>
+            <li class="warn">Checklist QA 53 mục: chưa chạy</li>
+          </ul>
+        </div>
+      </div>
+      <p class="mut">
+        Nguồn từng bộ dữ liệu ghi trong <code>seed/SOURCES.md</code>.
+      </p>
+    </section>
 
-<section class="slide">
-  <div class="who">Duy</div>
-  <h2>Ai là triệu phú · Dữ liệu · Kiểm thử</h2>
-  <div class="grid" style="--c:3">
-    <div class="card"><b>Millionaire</b><ul>
-      <li>15 câu, 200k → 150 triệu</li><li>Mốc an toàn câu 5, câu 10</li>
-      <li>50:50 · khán giả · hỏi AI</li></ul></div>
-    <div class="card"><b>Dữ liệu tự biên soạn</b><ul>
-      <li>21 đề, 68 câu</li><li>200 câu quiz · 60 câu game</li>
-      <li>10 bộ × 20 từ · 40 chủ điểm ngữ pháp</li></ul></div>
-    <div class="card"><b>Kiểm thử</b><ul>
-      <li class="ok">37 file unit test</li><li class="ok">tsc, flutter analyze sạch lỗi</li>
-      <li class="warn">Checklist QA 53 mục: chưa chạy</li></ul></div>
-  </div>
-  <p class="mut">Không sao chép đề có bản quyền. Nguồn ghi trong <code>seed/SOURCES.md</code>.</p>
-</section>
+    <section class="slide">
+      <div class="who">Duy</div>
+      <h2>Kết quả và hướng phát triển</h2>
+      <div class="grid">
+        <div class="card">
+          <b class="ok">Đã có trong code</b>
+          <ul>
+            <li>Backend 13 module, mobile 12 nhóm màn hình</li>
+            <li>8 chức năng AI qua một gateway chung</li>
+            <li>Xử lý đồng thời bằng ràng buộc DB</li>
+          </ul>
+          <b class="warn">Còn lại</b>
+          <ul>
+            <li>D6: đo MAE</li>
+            <li>D8: APK (lỗi AGP 9)</li>
+            <li>QA 53 mục, ảnh màn hình, video demo</li>
+          </ul>
+        </div>
+        <div class="card">
+          <b>Hướng phát triển</b>
+          <ul>
+            <li>Dùng MAE để chỉnh prompt chấm</li>
+            <li>Gợi ý video, bài đọc theo tag yếu</li>
+            <li>Thêm ngôn ngữ ngoài vi/en</li>
+            <li>Học offline</li>
+            <li>Trang quản trị duyệt câu do AI sinh</li>
+          </ul>
+        </div>
+      </div>
+      <p style="text-align: center; font-size: 28px; margin-top: auto">
+        Cảm ơn thầy cô và các bạn đã lắng nghe!
+      </p>
+    </section>
 
-<section class="slide">
-  <div class="who">Duy</div>
-  <h2>Kết quả và hướng phát triển</h2>
-  <div class="grid">
-    <div class="card"><b class="ok">Đã xong</b><ul>
-      <li>Backend 13 module, mobile 12 nhóm màn hình</li>
-      <li>8 chức năng AI qua một gateway chung</li>
-      <li>Xử lý đồng thời bằng ràng buộc DB</li></ul>
-      <b class="warn">Còn lại</b><ul>
-      <li>D6: đo MAE</li><li>D8: APK (lỗi AGP 9)</li><li>QA, video demo</li></ul></div>
-    <div class="card"><b>Hướng phát triển</b><ul>
-      <li>Dùng MAE để chỉnh prompt chấm</li>
-      <li>Gợi ý video, bài đọc theo tag yếu</li>
-      <li>Thêm ngôn ngữ ngoài vi/en</li>
-      <li>Học offline</li>
-      <li>Trang quản trị duyệt câu do AI sinh</li></ul></div>
-  </div>
-  <p style="text-align:center;font-size:28px;margin-top:auto">Cảm ơn thầy cô và các bạn đã lắng nghe!</p>
-</section>
-
-<script>
-  const s = [...document.querySelectorAll('.slide')];
-  let i = 0;
-  s.forEach((el, k) => el.insertAdjacentHTML('beforeend', `<div class="num">${k + 1}/${s.length}</div>`));
-  const go = (n) => { s[i].classList.remove('on'); i = Math.max(0, Math.min(s.length - 1, n)); s[i].classList.add('on'); };
-  addEventListener('keydown', (e) => {
-    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) go(i + 1);
-    if (['ArrowLeft', 'PageUp'].includes(e.key)) go(i - 1);
-  });
-  addEventListener('click', (e) => go(i + (e.clientX > innerWidth / 2 ? 1 : -1)));
-</script>
-</body>
+    <script>
+      const s = [...document.querySelectorAll(".slide")];
+      let i = 0;
+      s.forEach((el, k) =>
+        el.insertAdjacentHTML(
+          "beforeend",
+          `<div class="num">${k + 1}/${s.length}</div>`,
+        ),
+      );
+      const go = (n) => {
+        s[i].classList.remove("on");
+        i = Math.max(0, Math.min(s.length - 1, n));
+        s[i].classList.add("on");
+      };
+      addEventListener("keydown", (e) => {
+        if (["ArrowRight", "PageDown", " "].includes(e.key)) go(i + 1);
+        if (["ArrowLeft", "PageUp"].includes(e.key)) go(i - 1);
+      });
+      addEventListener("click", (e) =>
+        go(i + (e.clientX > innerWidth / 2 ? 1 : -1)),
+      );
+    </script>
+  </body>
 </html>
