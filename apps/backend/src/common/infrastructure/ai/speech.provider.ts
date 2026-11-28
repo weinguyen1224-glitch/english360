@@ -89,8 +89,10 @@ export class SpeechProvider {
       "Pronunciation-Assessment": header,
     });
     const best = res.NBest?.[0];
-    if (res.RecognitionStatus !== "Success" || !best)
-      throw new Error(`Azure pronunciation: ${res.RecognitionStatus}`);
+    if (res.RecognitionStatus !== "Success" || !best) {
+      this.logger.warn(`Azure pronunciation: ${res.RecognitionStatus}`);
+      throw new ServiceUnavailableException(t("errors.ai.pronunciationFailed"));
+    }
     const s = { ...best, ...best.PronunciationAssessment };
     return {
       accuracy: s.AccuracyScore ?? 0,

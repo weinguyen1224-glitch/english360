@@ -66,7 +66,9 @@
     "audioTooLong": "Answer must be at most {max} seconds",
     "audioInvalid": "Invalid audio file, WAV PCM (16 kHz mono) required",
     "speechUnavailable": "Speech recognition service is temporarily unavailable",
-    "pronunciationFailed": "Pronunciation could not be scored this time; overall uses FC/LR/GRA only"
+    "pronunciationFailed": "Pronunciation could not be scored this time; overall uses FC/LR/GRA only",
+    "mockFixtureMissing": "Mock fixture not found: {fixture}.json",
+    "mockFixtureInvalid": "Fixture {fixture}.json does not match the schema: {errors}"
   },
   "user": {
     "forbiddenCreate": "You are not allowed to create users",

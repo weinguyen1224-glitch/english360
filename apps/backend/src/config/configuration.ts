@@ -48,6 +48,8 @@ export interface Configuration {
     port: number;
     env: Environment;
     corsOrigins: string[];
+    /** Bật Swagger (/api) ở production, vd bản demo. Dev luôn bật. */
+    swaggerEnabled: boolean;
   };
   i18n: {
     defaultLanguage: string;
@@ -114,6 +116,7 @@ export default (): Configuration => ({
       .map((o) => o.trim())
       .filter(Boolean),
     env: getEnv("NODE_ENV", "development") as Environment,
+    swaggerEnabled: getEnv("SWAGGER_ENABLED", "false") === "true",
   },
   i18n: {
     defaultLanguage: getEnv("I18N_DEFAULT_LANGUAGE", "vi"),

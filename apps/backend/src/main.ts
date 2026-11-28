@@ -81,7 +81,9 @@ async function bootstrap() {
     );
 
   // SWAGGER_ENABLED=true bật docs ở prod (demo); mặc định tắt.
-  if (!isProd || process.env.SWAGGER_ENABLED === "true") setupSwagger(app);
+  if (!isProd || configService.get<boolean>("server.swaggerEnabled")) {
+    setupSwagger(app);
+  }
 
   app.useGlobalFilters(new HttpExceptionsFilter());
   app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));

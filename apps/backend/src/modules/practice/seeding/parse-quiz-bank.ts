@@ -5,6 +5,7 @@ import {
   type PracticeQuestionType,
 } from "@modules/practice/common/constant";
 import { createHash } from "crypto";
+import { seedError } from "@modules/assessment/seeding/seed-error";
 
 export interface BankQuestionSeed {
   /** `ma` ổn định theo vị trí: "bank:<slug>:s<i>:q<j>". */
@@ -92,11 +93,11 @@ export function parseQuizBank(
 ): BankQuestionSeed[] {
   const errors: string[] = [];
   if (!isObj(raw) || typeof raw.slug !== "string" || !raw.slug.trim()) {
-    throw new Error(`${source}: thiếu slug`);
+    throw seedError(`${source}: thiếu slug`);
   }
   const slug = raw.slug.trim();
   if (!Array.isArray(raw.sections) || raw.sections.length === 0) {
-    throw new Error(`${source}: sections phải là mảng không rỗng`);
+    throw seedError(`${source}: sections phải là mảng không rỗng`);
   }
   const out: BankQuestionSeed[] = [];
   raw.sections.forEach((section: unknown, si) => {
@@ -129,7 +130,7 @@ export function parseQuizBank(
     });
   });
   if (errors.length > 0) {
-    throw new Error(`${source} không hợp lệ:\n  - ${errors.join("\n  - ")}`);
+    throw seedError(`${source} không hợp lệ:\n  - ${errors.join("\n  - ")}`);
   }
   return out;
 }

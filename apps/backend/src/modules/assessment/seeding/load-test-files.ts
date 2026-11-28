@@ -1,6 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { parseTestFile, type TestSeed } from "./parse-test-file";
+import { seedError } from "./seed-error";
 
 /** Ngân hàng câu luyện quiz (vd quiz-bank.json của Thắng), không phải đề thi: để module practice (H4) nạp. */
 export const isQuizBankFile = (file: string): boolean =>
@@ -12,7 +13,7 @@ export const isQuizBankFile = (file: string): boolean =>
  */
 export function loadTestFiles(dir: string): TestSeed[] {
   if (!fs.existsSync(dir)) {
-    throw new Error(
+    throw seedError(
       `Không thấy thư mục đề ${dir}. Chạy seed từ apps/backend (bun run seed), image Docker không chứa thư mục seed/.`,
     );
   }
@@ -49,7 +50,7 @@ export function loadTestFiles(dir: string): TestSeed[] {
   }
 
   if (errors.length > 0) {
-    throw new Error(
+    throw seedError(
       `Seed đề thi thất bại, chưa ghi gì vào DB:\n${errors.join("\n")}`,
     );
   }

@@ -66,7 +66,9 @@
     "audioTooLong": "Bài nói tối đa {max} giây",
     "audioInvalid": "File audio không hợp lệ, cần WAV PCM (16 kHz mono)",
     "speechUnavailable": "Dịch vụ nhận dạng giọng nói tạm thời không khả dụng",
-    "pronunciationFailed": "Không chấm được phát âm lần này, điểm tổng chỉ tính FC/LR/GRA"
+    "pronunciationFailed": "Không chấm được phát âm lần này, điểm tổng chỉ tính FC/LR/GRA",
+    "mockFixtureMissing": "Không tìm thấy fixture mock {fixture}.json",
+    "mockFixtureInvalid": "Fixture {fixture}.json sai schema: {errors}"
   },
   "user": {
     "forbiddenCreate": "Bạn không có quyền tạo người dùng",

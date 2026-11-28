@@ -200,21 +200,7 @@ export class AiGradingService {
         t("errors.ai.audioTooShort", { min: MIN_SPOKEN_WORDS, count: words }),
       );
 
-    // Unscripted: reference = transcript của chính đoạn đó. Lỗi riêng phần này thì vẫn trả 3 tiêu chí.
-    const pronP: Promise<PronAssessment | null> = Promise.all(
-      chunks.flatMap((c, i) =>
-        texts[i]
-          ? [this.speech.assessPronunciation(c, wav.sampleRate, texts[i])]
-          : [],
-      ),
-    )
-      .then(mergePron)
-      .catch((e: unknown) => {
-        this.logger.warn(
-          `Chấm phát âm lỗi: ${e instanceof Error ? e.message : "unknown"}`,
-        );
-        return null;
-      });
+    const pronP = this.assessPronunciationSafe(chunks, texts, wav.sampleRate);
     const [pron, { bands, best }] = await Promise.all([
       pronP,
       this.sampleMedian(SPEAKING_LLM_CRITERIA, {
@@ -250,5 +236,31 @@ export class AiGradingService {
       feedback: best.feedback,
       ...(pron ? {} : { warning: t("errors.ai.pronunciationFailed") }),
     };
+  }
+
+  /**
+   * Unscripted: reference = transcript của chính đoạn đó. Lỗi riêng phần phát âm thì trả null
+   * (vẫn chấm 3 tiêu chí còn lại), không làm hỏng cả bài.
+   */
+  private async assessPronunciationSafe(
+    chunks: readonly Buffer[],
+    texts: readonly string[],
+    sampleRate: number,
+  ): Promise<PronAssessment | null> {
+    try {
+      const parts = await Promise.all(
+        chunks.flatMap((c, i) =>
+          texts[i]
+            ? [this.speech.assessPronunciation(c, sampleRate, texts[i])]
+            : [],
+        ),
+      );
+      return mergePron(parts);
+    } catch (e: unknown) {
+      this.logger.warn(
+        `Chấm phát âm lỗi: ${e instanceof Error ? e.message : "unknown"}`,
+      );
+      return null;
+    }
   }
 }
