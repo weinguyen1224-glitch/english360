@@ -79,6 +79,22 @@ export class PracticeSessionRepository extends BaseRepository<PracticeSessionEnt
     });
   }
 
+  /** Ghi nhận mức gợi ý (giữ mức cao nhất) cho câu chưa trả lời; false nếu câu đã được trả lời. */
+  async markHint(
+    sessionId: string,
+    questionId: string,
+    level: number,
+  ): Promise<boolean> {
+    const res: [unknown, number] = await this.dataSource.query(
+      `UPDATE practice_item
+          SET "hintLevel" = GREATEST(COALESCE("hintLevel", 0), $3::smallint),
+              "updatedAt" = now()
+        WHERE "sessionId" = $1 AND "questionId" = $2 AND "answeredAt" IS NULL`,
+      [sessionId, questionId, level],
+    );
+    return res[1] > 0;
+  }
+
   /**
    * Ghi câu trả lời nếu câu chưa được trả lời (service đã bắt làm theo thứ tự). Phiên hết câu thì
    * ghi finishedAt. Trả recorded = false nếu một request khác đã trả lời câu này trước.

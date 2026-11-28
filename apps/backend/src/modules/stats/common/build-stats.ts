@@ -14,6 +14,19 @@ export const WEAK_TAG_MIN_COUNT = 5;
 export const WEAK_TAG_LIMIT = 5;
 /** Tag chung gắn cho mọi câu của một nguồn (vd "quiz" trong quiz-bank.json), không nói lên dạng câu. */
 export const WEAK_TAG_IGNORED: readonly string[] = ["quiz"];
+/**
+ * Loại lỗi mà chấm Writing (AI) gán cho từng lỗi. Mỗi loại thành một tag "writing-<loại>" trong
+ * weakTags; mỗi bài đã chấm tính 1 lượt, "đúng" khi bài không mắc lỗi loại đó.
+ */
+export const WRITING_ERROR_TYPES = [
+  "grammar",
+  "vocabulary",
+  "spelling",
+  "punctuation",
+  "coherence",
+  "task",
+] as const;
+export const WRITING_TAG_PREFIX = "writing-";
 /** Số bài gần nhất đưa vào history (biểu đồ band theo thời gian). */
 export const HISTORY_LIMIT = 100;
 

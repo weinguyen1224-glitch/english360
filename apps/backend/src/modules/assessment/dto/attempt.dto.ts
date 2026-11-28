@@ -105,6 +105,9 @@ export class AttemptItemDto {
     nullable: true,
   })
   grading: Record<string, unknown> | null;
+  /** Mức gợi ý cao nhất đã dùng (1 | 2), null = không dùng gợi ý. */
+  @ApiProperty({ type: Number, nullable: true })
+  hintLevel: number | null;
 }
 
 /** Trạng thái một attempt. Khi `status = in_progress` các trường điểm đều null và items không có đáp án. */

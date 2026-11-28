@@ -82,6 +82,7 @@ const setup = (opts: { test?: TestEntity; current?: AttemptEntity | null } = {})
       Promise.resolve(attempt({ id: "new", userId, testId, startedAt, deadlineAt })),
     ),
     saveAnswer: jest.fn().mockResolvedValue(true),
+    markHint: jest.fn().mockResolvedValue(true),
     claimForGrading: jest.fn().mockResolvedValue(true),
     releaseClaim: jest.fn().mockResolvedValue(undefined),
     finalize: jest.fn((_id: string, _score: FinalScore, _answers: FinalAnswer[]) => {
@@ -369,5 +370,34 @@ describe("AttemptService: chống chạy đua", () => {
     expect(grading.gradeWriting).toHaveBeenCalled();
     expect(attempts.finalize.mock.calls[0][1]).toMatchObject({ submittedAt: minutes(-5) });
     expect(attempts.createAttempt).toHaveBeenCalled();
+  });
+});
+
+describe("AttemptService.useHint", () => {
+  it("ghi nhận mức gợi ý và trả câu kèm section", async () => {
+    const { service, attempts } = setup();
+    const res = await service.useHint("u1", "a1", "q2", 2, minutes(5));
+    expect(attempts.markHint).toHaveBeenCalledWith("a1", "q2", 2);
+    expect(res.question.id).toBe("q2");
+    expect(res.section.position).toBe(1);
+  });
+
+  it("câu speaking/essay → 400, không ghi nhận", async () => {
+    const { service, attempts } = setup();
+    await expect(service.useHint("u1", "a1", "q3", 1, minutes(5))).rejects.toBeInstanceOf(BadRequestException);
+    expect(attempts.markHint).not.toHaveBeenCalled();
+  });
+
+  it("bài đã nộp hoặc quá hạn → 409", async () => {
+    const submitted = setup({ current: attempt({ status: "submitted" }) });
+    await expect(submitted.service.useHint("u1", "a1", "q1", 1, minutes(5))).rejects.toBeInstanceOf(ConflictException);
+    const late = setup();
+    await expect(late.service.useHint("u1", "a1", "q1", 1, minutes(62))).rejects.toBeInstanceOf(ConflictException);
+  });
+
+  it("bài vừa bị nộp trong lúc đó (markHint false) → 409", async () => {
+    const { service, attempts } = setup();
+    attempts.markHint.mockResolvedValue(false);
+    await expect(service.useHint("u1", "a1", "q1", 1, minutes(5))).rejects.toBeInstanceOf(ConflictException);
   });
 });

@@ -3209,6 +3209,62 @@
         ]
       }
     },
+    "/questions/{id}/hint": {
+      "post": {
+        "description": "Gửi đúng một trong attemptId (bài thi đang làm, :id là id câu trong đề) hoặc sessionId (phiên luyện quiz, :id là questionId trong phiên).\n\nlevel 1: gợi ý chung. level 2: chỉ ra đoạn liên quan trong bài; câu không có bài đọc thì nêu quy tắc cần dùng.\n\nGợi ý không bao giờ chứa đáp án. Câu đã dùng gợi ý có hintLevel trong kết quả (GET /attempts/:id, GET /practice/sessions/:id).\n\nChế độ thi thật nên ẩn nút này ở app; server chỉ ghi nhận.",
+        "operationId": "HintController_hint",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuestionHintRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuestionHintDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Thiếu/thừa attemptId và sessionId, câu không thuộc bài, hoặc câu essay/speaking"
+          },
+          "404": {
+            "description": "Không có bài làm/phiên này"
+          },
+          "409": {
+            "description": "Bài đã nộp/hết giờ, hoặc câu đã được trả lời"
+          }
+        },
+        "summary": "Gợi ý cho câu đang làm",
+        "tags": [
+          "questions"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/stats/me": {
       "get": {
         "description": "Tính từ các bài đã nộp. Chưa làm bài nào thì bandBySkill toàn null, history và weakTags rỗng (không trả 404).",
@@ -3624,7 +3680,7 @@
     },
     "/vocab/one": {
       "get": {
-        "description": "Lấy một bản ghi duy nhất theo điều kiện lọc.\n\n**Tự động populate:** Endpoint này tự động load tất cả relations (one-to-many và many-to-one).\n\n**Query Parameters:**\n- \\\"filter\\\": Bộ lọc JSON (bắt buộc)\n- \\\"select\\\": Chọn fields (tùy chọn)\n- \\\"populate\\\": Load relations (tùy chọn, mặc định auto-populate)\n\n**Ví dụ:**\n```\nGET /one?filter={\"email\":\"test@example.com\"}\nGET /one?filter={\"ma\":\"USER001\"}&select=[\"id\",\"ten\",\"email\"]\n```\n\n**Lưu ý:** Nếu không tìm thấy bản ghi, sẽ trả về null.",
+        "description": "Lấy một bản ghi duy nhất theo điều kiện lọc.\n\n**T�� động populate:** Endpoint này tự động load tất cả relations (one-to-many và many-to-one).\n\n**Query Parameters:**\n- \\\"filter\\\": Bộ lọc JSON (bắt buộc)\n- \\\"select\\\": Chọn fields (tùy chọn)\n- \\\"populate\\\": Load relations (tùy chọn, mặc định auto-populate)\n\n**Ví dụ:**\n```\nGET /one?filter={\"email\":\"test@example.com\"}\nGET /one?filter={\"ma\":\"USER001\"}&select=[\"id\",\"ten\",\"email\"]\n```\n\n**Lưu ý:** Nếu không tìm thấy bản ghi, sẽ trả về null.",
         "operationId": "VocabController_getOne",
         "parameters": [
           {
@@ -7770,6 +7826,11 @@
             "nullable": true,
             "description": "Kết quả chấm AI (essay: WritingGradeResponse, speaking: SpeakingGradeResponse) hoặc { error }."
           },
+          "hintLevel": {
+            "type": "number",
+            "nullable": true,
+            "description": "Mức gợi ý cao nhất đã dùng (1 | 2), null = không dùng gợi ý."
+          },
           "questionId": {
             "type": "string"
           },
@@ -7793,6 +7854,7 @@
           }
         },
         "required": [
+          "hintLevel",
           "questionId",
           "value",
           "correct",
@@ -8205,6 +8267,11 @@
             "type": "string",
             "nullable": true
           },
+          "hintLevel": {
+            "type": "number",
+            "nullable": true,
+            "description": "Mức gợi ý cao nhất đã dùng (1 | 2), null = không dùng gợi ý."
+          },
           "questionId": {
             "type": "string"
           },
@@ -8231,6 +8298,7 @@
           "correct",
           "answer",
           "answeredAt",
+          "hintLevel",
           "questionId",
           "position",
           "prompt",
@@ -8371,6 +8439,59 @@
           "score"
         ]
       },
+      "QuestionHintRequestDto": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "description": "1: gợi ý chung; 2: chỉ ra đoạn liên quan (câu không có bài đọc: nêu đúng quy tắc cần dùng).",
+            "enum": [
+              1,
+              2
+            ],
+            "type": "number"
+          },
+          "lang": {
+            "description": "Ngôn ngữ gợi ý; mặc định: theo phiên luyện, hoặc \"vi\" với bài thi.",
+            "enum": [
+              "vi",
+              "en"
+            ],
+            "type": "string"
+          },
+          "attemptId": {
+            "type": "string",
+            "description": "Bài thi đang làm chứa câu này (:id là id câu trong đề).",
+            "format": "uuid"
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "Phiên luyện quiz chứa câu này (:id là questionId trong phiên).",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "level"
+        ]
+      },
+      "QuestionHintDto": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "enum": [
+              1,
+              2
+            ],
+            "type": "number"
+          },
+          "hint": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "level",
+          "hint"
+        ]
+      },
       "BandBySkillDto": {
         "type": "object",
         "properties": {
@@ -8433,15 +8554,15 @@
         "properties": {
           "tag": {
             "type": "string",
-            "description": "Tag trong Question.tags, vd \"main-idea\"."
+            "description": "Tag của câu hỏi (bài thi hoặc luyện quiz), vd \"main-idea\", \"conditionals\"; hoặc loại lỗi Writing\n\"writing-grammar\" | \"writing-vocabulary\" | \"writing-spelling\" | \"writing-punctuation\" |\n\"writing-coherence\" | \"writing-task\"."
           },
           "accuracy": {
             "type": "number",
-            "description": "Tỉ lệ đúng 0–1, làm tròn 2 chữ số."
+            "description": "Tỉ lệ đúng 0–1, làm tròn 2 chữ số. Với tag writing-*: tỉ lệ bài viết không mắc lỗi loại đó."
           },
           "count": {
             "type": "number",
-            "description": "Số câu thuộc tag đã làm (>= 5)."
+            "description": "Số câu (hoặc số bài viết, với tag writing-*) đã làm, >= 5."
           }
         },
         "required": [

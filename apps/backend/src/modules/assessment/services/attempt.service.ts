@@ -2,6 +2,7 @@ import { t } from "@common/i18n/t";
 import {
   ATTEMPT_GRACE_SEC,
   ATTEMPTS_PAGE_SIZE_DEFAULT,
+  OBJECTIVE_TYPES,
 } from "@modules/assessment/common/constant";
 import type {
   AttemptDto,
@@ -18,6 +19,7 @@ import type {
 } from "@modules/assessment/entities/attempt-answer.entity";
 import type { AttemptEntity } from "@modules/assessment/entities/attempt.entity";
 import type { QuestionEntity } from "@modules/assessment/entities/question.entity";
+import type { SectionEntity } from "@modules/assessment/entities/section.entity";
 import type { TestEntity } from "@modules/assessment/entities/test.entity";
 import {
   toAttemptDto,
@@ -213,6 +215,32 @@ export class AttemptService {
       result as unknown as AnswerGrading,
     );
     return result;
+  }
+
+  /**
+   * Gợi ý (H5) cho một câu khách quan của bài đang làm: kiểm tra quyền/hạn, ghi nhận mức gợi ý,
+   * trả câu hỏi kèm section (passage) để sinh gợi ý.
+   */
+  async useHint(
+    userId: string,
+    id: string,
+    questionId: string,
+    level: number,
+    now = new Date(),
+  ): Promise<{ question: QuestionEntity; section: SectionEntity | undefined }> {
+    const { attempt, test } = await this.load(userId, id);
+    this.ensureWritable(attempt, now);
+    const question = this.findQuestion(test, questionId);
+    if (!OBJECTIVE_TYPES.includes(question.type)) {
+      throw new BadRequestException(t("errors.hint.objectiveOnly"));
+    }
+    const section = test.sections.find((s) =>
+      s.questions.some((q) => q.id === question.id),
+    );
+    if (!(await this.attempts.markHint(id, question.id, level))) {
+      throw new ConflictException(t("errors.assessment.attemptSubmitted"));
+    }
+    return { question, section };
   }
 
   /**

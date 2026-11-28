@@ -82,6 +82,11 @@
     "noMistakes": "This session has no wrong answers to practise again",
     "aiQuizInvalid": "The AI could not generate valid questions; try again later",
     "answerInOrder": "Answer the questions in order (an earlier question is still unanswered)",
-    "aiBusy": "AI questions are already being generated for you; try again when it finishes"
+    "aiBusy": "AI questions are already being generated for you; try again when it finishes",
+    "timeUp": "Time is up for this question"
+  },
+  "hint": {
+    "contextRequired": "Send exactly one of attemptId or sessionId",
+    "objectiveOnly": "Hints are only available for Reading/Listening questions (mcq, fill, tfng, matching)"
   }
 }

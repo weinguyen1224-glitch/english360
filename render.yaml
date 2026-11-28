@@ -39,8 +39,9 @@ services:
       - key: SWAGGER_ENABLED
         value: "true"
       # App mobile không gửi Origin nên CORS chỉ ảnh hưởng web; production bắt buộc có giá trị.
+      # Phân cách bằng dấu phẩy; "http://localhost:*" = mọi cổng (Flutter web/Vite chạy local đổi cổng mỗi lần).
       - key: CORS_ORIGIN
-        value: https://english360-api.onrender.com
+        value: https://english360-api.onrender.com,http://localhost:*,http://127.0.0.1:*
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_REFRESH_SECRET

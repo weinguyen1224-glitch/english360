@@ -4,6 +4,8 @@ import {
   type HistoryRow,
   type TagRow,
   WEAK_TAG_IGNORED,
+  WRITING_ERROR_TYPES,
+  WRITING_TAG_PREFIX,
 } from "@modules/stats/common/build-stats";
 import { Injectable } from "@nestjs/common";
 import { DataSource } from "typeorm";
@@ -45,8 +47,9 @@ export class StatsRepository {
   }
 
   /**
-   * Độ chính xác theo tag trên các câu khách quan đã chấm: câu trong bài thi đã nộp (Question.tags)
-   * và câu trong phiên luyện quiz (H4). Câu bỏ trống/hết giờ tính sai; bỏ tag chung (WEAK_TAG_IGNORED).
+   * Độ chính xác theo tag trên các câu khách quan đã chấm: câu trong bài thi đã nộp (Question.tags),
+   * câu trong phiên luyện quiz (H4), và loại lỗi của bài Writing đã chấm (tag "writing-<loại>", mỗi bài
+   * một lượt, đúng khi không mắc lỗi loại đó). Câu bỏ trống/hết giờ tính sai; bỏ tag chung (WEAK_TAG_IGNORED).
    * Chỉ tag có >= minCount câu; sắp độ chính xác tăng dần, cùng độ chính xác thì tag nhiều câu hơn trước.
    */
   async findWeakTags(
@@ -76,6 +79,21 @@ export class StatsRepository {
               AND ps."deletedAt" IS NULL
               AND pi."deletedAt" IS NULL
               AND pi.correct IS NOT NULL
+           UNION ALL
+           -- Bài Writing đã chấm: mỗi loại lỗi một lượt, đúng khi bài không có lỗi loại đó.
+           SELECT jsonb_build_array($5::text || et.type), NOT EXISTS (
+                    SELECT 1 FROM jsonb_array_elements(aa.grading -> 'errors') e
+                     WHERE e ->> 'type' = et.type)
+             FROM attempt_answer aa
+             JOIN attempt a ON a.id = aa."attemptId"
+             JOIN test_question q ON q.id = aa."questionId"
+            CROSS JOIN unnest($6::text[]) AS et(type)
+            WHERE a."userId" = $1
+              AND a.status = 'submitted'
+              AND a."deletedAt" IS NULL
+              AND aa."deletedAt" IS NULL
+              AND q.type = 'essay'
+              AND jsonb_typeof(aa.grading -> 'errors') = 'array'
          )
          SELECT tag,
                 COUNT(*)::int AS total,
@@ -89,7 +107,14 @@ export class StatsRepository {
                    COUNT(*) DESC,
                    tag ASC
           LIMIT $3`,
-        [userId, minCount, limit, WEAK_TAG_IGNORED],
+        [
+          userId,
+          minCount,
+          limit,
+          WEAK_TAG_IGNORED,
+          WRITING_TAG_PREFIX,
+          WRITING_ERROR_TYPES,
+        ],
       );
     return rows.map((r) => ({
       tag: r.tag,

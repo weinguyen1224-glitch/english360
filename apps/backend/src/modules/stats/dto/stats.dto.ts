@@ -23,11 +23,15 @@ export class BandHistoryItemDto {
 }
 
 export class WeakTagDto {
-  /** Tag trong Question.tags, vd "main-idea". */
+  /**
+   * Tag của câu hỏi (bài thi hoặc luyện quiz), vd "main-idea", "conditionals"; hoặc loại lỗi Writing
+   * "writing-grammar" | "writing-vocabulary" | "writing-spelling" | "writing-punctuation" |
+   * "writing-coherence" | "writing-task".
+   */
   tag: string;
-  /** Tỉ lệ đúng 0–1, làm tròn 2 chữ số. */
+  /** Tỉ lệ đúng 0–1, làm tròn 2 chữ số. Với tag writing-*: tỉ lệ bài viết không mắc lỗi loại đó. */
   accuracy: number;
-  /** Số câu thuộc tag đã làm (>= 5). */
+  /** Số câu (hoặc số bài viết, với tag writing-*) đã làm, >= 5. */
   count: number;
 }
 

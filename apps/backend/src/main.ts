@@ -11,6 +11,7 @@ import { HttpExceptionsFilter } from "./config/exception/http-exception.filter";
 import { ConfigService } from "@nestjs/config";
 import helmet from "helmet";
 import { resolve } from "path";
+import { corsOriginOption } from "@common/http/cors-origin";
 import { i18nExceptionFactory } from "@common/i18n/validation-exception.factory";
 import { ResponseTransformInterceptor } from "@common/interceptors/response-transform.intercetor";
 
@@ -61,10 +62,11 @@ async function bootstrap() {
   }
   // ponytail: giả định 1 proxy (Cloudflare/nginx) phía trước; đổi số hop nếu khác.
   if (isProd) app.getHttpAdapter().getInstance().set("trust proxy", 1);
-  app.use(helmet());
-  // dev: reflect origin; prod: chỉ origin trong danh sách
+  // cross-origin: web chạy ở origin khác (localhost) vẫn tải được audio/ảnh của API.
+  app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+  // dev: reflect origin; prod: chỉ origin trong CORS_ORIGIN (hỗ trợ mẫu cổng, vd http://localhost:*)
   app.enableCors({
-    origin: isProd ? corsOrigins : true,
+    origin: isProd ? corsOriginOption(corsOrigins) : true,
     credentials: true,
   });
   app.enableShutdownHooks();

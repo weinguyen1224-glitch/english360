@@ -161,6 +161,34 @@ export class AttemptRepository extends BaseRepository<AttemptEntity> {
   }
 
   /**
+   * Ghi nhận đã dùng gợi ý mức `level` cho một câu (giữ mức cao nhất), chỉ khi bài còn in_progress.
+   * Tạo dòng câu trả lời rỗng nếu chưa có; không đụng value/correct/grading.
+   */
+  markHint(
+    attemptId: string,
+    questionId: string,
+    level: number,
+  ): Promise<boolean> {
+    return this.dataSource.transaction(async (m) => {
+      const attempt = await m
+        .createQueryBuilder(AttemptEntity, "a")
+        .setLock("pessimistic_read")
+        .where("a.id = :id", { id: attemptId })
+        .getOne();
+      if (attempt?.status !== "in_progress") return false;
+      await m.query(
+        `INSERT INTO attempt_answer (ma, "attemptId", "questionId", "hintLevel")
+         VALUES ($1, $2, $3, $4)
+         ON CONFLICT ("attemptId", "questionId") DO UPDATE
+            SET "hintLevel" = GREATEST(COALESCE(attempt_answer."hintLevel", 0), EXCLUDED."hintLevel"),
+                "updatedAt" = now()`,
+        [answerCode(attemptId, questionId), attemptId, questionId, level],
+      );
+      return true;
+    });
+  }
+
+  /**
    * Giữ bài để chấm: in_progress → grading. Bài kẹt ở grading quá 5 phút (vd server chết giữa chừng)
    * được giữ lại. Trả false nếu request khác đang chấm hoặc bài đã nộp.
    */
