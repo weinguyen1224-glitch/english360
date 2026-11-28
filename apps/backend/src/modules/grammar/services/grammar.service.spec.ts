@@ -1,61 +1,54 @@
 import { NotFoundException } from "@nestjs/common";
+import type { GrammarEntity } from "@modules/grammar/entities/grammar.entity";
+import type { GrammarRepository } from "@modules/grammar/repositories/grammar.repository";
 import { GrammarService } from "./grammar.service";
 
-describe("GrammarService (hợp đồng API, dữ liệu mẫu)", () => {
-  const service = new GrammarService();
+const row = {
+  id: "g1",
+  ma: "GRAMMAR:present-perfect",
+  slug: "present-perfect",
+  title: "Present Perfect (Hiện tại hoàn thành)",
+  group: "Thì (Tenses)",
+  position: 2,
+  formula: "S + have/has + V3",
+  usage: "Kết quả ở hiện tại",
+  examples: ["I have lived here since 2015."],
+  commonMistakes: ["Dùng với mốc quá khứ cụ thể."],
+  suggestedQuestions: ["a?", "b?", "c?"],
+} as GrammarEntity;
 
-  describe("search", () => {
-    it("không truyền q => trả toàn bộ, sắp theo group rồi title", () => {
-      const all = service.search({});
-      expect(all.length).toBeGreaterThanOrEqual(3);
-      const keys = all.map((g) => `${g.group}|${g.title}`);
-      expect(keys).toEqual([...keys].sort((a, b) => a.localeCompare(b)));
-    });
+function setup() {
+  const search = jest.fn((_q: string | null, _g: string | null) => Promise.resolve([row]));
+  const findBySlug = jest.fn((_s: string) => Promise.resolve<GrammarEntity | null>(row));
+  const service = new GrammarService({ search, findBySlug } as unknown as GrammarRepository);
+  return { service, search, findBySlug };
+}
 
-    it("chỉ trả field tóm tắt { slug, title, group }", () => {
-      for (const item of service.search({})) {
-        expect(Object.keys(item).sort()).toEqual(["group", "slug", "title"]);
-      }
-    });
-
-    it("tìm không dấu, không phân biệt hoa thường (tiếng Việt)", () => {
-      const slugs = service.search({ q: "HIEN TAI hoan thanh" }).map((g) => g.slug);
-      expect(slugs).toContain("present-perfect");
-    });
-
-    it("tìm bằng tiếng Anh, khớp một phần", () => {
-      const slugs = service.search({ q: "conditional" }).map((g) => g.slug);
-      expect(slugs).toContain("conditional-type-2");
-      expect(slugs).not.toContain("present-perfect");
-    });
-
-    it("lọc theo group", () => {
-      const groups = new Set(service.search({ group: "Câu điều kiện" }).map((g) => g.group));
-      expect([...groups]).toEqual(["Câu điều kiện"]);
-    });
-
-    it("không khớp gì => mảng rỗng", () => {
-      expect(service.search({ q: "zzzz-khong-co" })).toEqual([]);
-    });
+describe("GrammarService", () => {
+  it("search trả đúng 3 field tóm tắt", async () => {
+    const { service } = setup();
+    expect(await service.search({})).toEqual([
+      { slug: "present-perfect", title: "Present Perfect (Hiện tại hoàn thành)", group: "Thì (Tenses)" },
+    ]);
   });
 
-  describe("findBySlug", () => {
-    it("trả chi tiết đủ field, có 3 câu hỏi gợi ý", () => {
-      const detail = service.findBySlug("present-perfect");
-      expect(detail).toMatchObject({ slug: "present-perfect", group: "Thì" });
-      expect(detail.examples.length).toBeGreaterThan(0);
-      expect(detail.commonMistakes.length).toBeGreaterThan(0);
-      expect(detail.suggestedQuestions).toHaveLength(3);
-    });
+  it("bỏ khoảng trắng thừa; q/group rỗng coi như không lọc", async () => {
+    const { service, search } = setup();
+    await service.search({ q: "  hien tai  ", group: "  " });
+    expect(search).toHaveBeenCalledWith("hien tai", null);
+  });
 
-    it("slug không tồn tại => 404", () => {
-      expect(() => service.findBySlug("khong-ton-tai")).toThrow(NotFoundException);
-    });
+  it("findBySlug trả đủ chi tiết, không lộ field nội bộ", async () => {
+    const { service } = setup();
+    const d = await service.findBySlug("present-perfect");
+    expect(d).toMatchObject({ formula: "S + have/has + V3", suggestedQuestions: ["a?", "b?", "c?"] });
+    expect(d).not.toHaveProperty("id");
+    expect(d).not.toHaveProperty("position");
+  });
 
-    it("trả bản sao, sửa kết quả không ảnh hưởng dữ liệu gốc", () => {
-      const a = service.findBySlug("present-perfect");
-      a.examples.push("mutated");
-      expect(service.findBySlug("present-perfect").examples).not.toContain("mutated");
-    });
+  it("slug không tồn tại => 404", async () => {
+    const { service, findBySlug } = setup();
+    findBySlug.mockResolvedValue(null);
+    await expect(service.findBySlug("khong-co")).rejects.toBeInstanceOf(NotFoundException);
   });
 });

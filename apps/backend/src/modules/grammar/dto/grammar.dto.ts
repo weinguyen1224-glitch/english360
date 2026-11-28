@@ -8,7 +8,7 @@ export class GrammarQueryDto {
   @MaxLength(100)
   q?: string;
 
-  /** Lọc đúng tên nhóm, vd "Thì", "Câu điều kiện", "Bị động". */
+  /** Lọc đúng tên nhóm như trong kết quả, vd "Thì (Tenses)", "Câu điều kiện (Conditionals)". */
   @IsOptional()
   @IsString()
   @MaxLength(50)
