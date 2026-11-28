@@ -38,8 +38,10 @@ ENV NODE_ENV=production \
     PORT=3000
 WORKDIR /app/apps/backend
 
-# vá CVE debian (base image có thể cũ hơn security repo)
-RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+# vá CVE debian (base image có thể cũ hơn security repo).
+# APT_REFRESH đổi giá trị => layer này chạy lại, không lấy bản cũ từ cache build (CI truyền run_id).
+ARG APT_REFRESH=local
+RUN echo "apt refresh: ${APT_REFRESH}" && apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 COPY --from=prod-deps --chown=bun:bun /app/node_modules /app/node_modules
 COPY --from=prod-deps --chown=bun:bun /app/apps/backend/node_modules ./node_modules
