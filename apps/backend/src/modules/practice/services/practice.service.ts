@@ -83,7 +83,22 @@ export class PracticeService {
       },
       picked.questionIds,
     );
-    return this.get(userId, id);
+    const session = await this.findSession(userId, id);
+    this.warmExplanations(session);
+    return toSessionDto(session);
+  }
+
+  /**
+   * Sinh sẵn lời giải thích theo thứ tự câu, chạy nền, để `answer` gặp cache thay vì chờ LLM vài giây.
+   * explain() tự nuốt lỗi LLM và gộp request trùng (inFlight) nếu người dùng trả lời trước khi sinh xong.
+   * ponytail: cache trong RAM theo process; chạy nhiều instance thì chuyển sang hàng đợi job.
+   */
+  private warmExplanations(session: PracticeSessionEntity): void {
+    const lang = session.explainLang as AttemptExplainLang;
+    const items = [...session.items].sort((a, b) => a.position - b.position);
+    void (async () => {
+      for (const i of items) await this.explainer.explain(i.question, lang);
+    })().catch(() => undefined);
   }
 
   async get(userId: string, id: string): Promise<PracticeSessionDto> {
@@ -169,7 +184,9 @@ export class PracticeService {
       },
       wrong.map((i) => i.questionId),
     );
-    return this.get(userId, newId);
+    const session = await this.findSession(userId, newId);
+    this.warmExplanations(session);
+    return toSessionDto(session);
   }
 
   /** Câu `questionId` phải thuộc phiên, chưa trả lời, và là câu chưa trả lời đầu tiên (làm theo thứ tự). */

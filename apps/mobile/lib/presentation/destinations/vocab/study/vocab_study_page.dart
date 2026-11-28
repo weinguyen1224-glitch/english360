@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_template/presentation/base/theme/color/color_palette.dart';
 import 'package:flutter_template/presentation/destinations/vocab/vocab_service.dart';
 import 'package:flutter_template/presentation/destinations/vocab/widgets/flip_card.dart';
 import 'package:flutter_template/presentation/destinations/vocab/widgets/state_views.dart';
@@ -21,15 +22,15 @@ class VocabStudyPage extends StatefulWidget {
 class _Grade {
   final String label;
   final int value;
-  final MaterialColor color;
+  final Color color;
   const _Grade(this.label, this.value, this.color);
 }
 
 const _grades = [
-  _Grade('Again', 1, Colors.red),
-  _Grade('Hard', 3, Colors.orange),
-  _Grade('Good', 4, Colors.green),
-  _Grade('Easy', 5, Colors.blue),
+  _Grade('Again', 1, Warm.terracotta),
+  _Grade('Hard', 3, Warm.mustard),
+  _Grade('Good', 4, Warm.sage),
+  _Grade('Easy', 5, Warm.olive),
 ];
 
 class _VocabStudyPageState extends State<VocabStudyPage> {
@@ -280,7 +281,7 @@ class _GradeButton extends StatelessWidget {
     return FilledButton(
       style: FilledButton.styleFrom(
         backgroundColor: grade.color.withValues(alpha: 0.14),
-        foregroundColor: grade.color.shade700,
+        foregroundColor: grade.color,
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
@@ -345,8 +346,8 @@ class _CongratsState extends State<_Congrats>
                     parent: _c,
                     curve: const Interval(0, 0.35, curve: Curves.elasticOut),
                   ),
-                  child: Icon(Icons.emoji_events_rounded,
-                      size: 96, color: Colors.amber.shade600),
+                  child: const Icon(Icons.emoji_events_rounded,
+                      size: 96, color: Warm.mustard),
                 ),
                 const SizedBox(height: 16),
                 Text('Chúc mừng!',

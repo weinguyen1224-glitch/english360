@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_template/navigation/base/app_router.dart';
+import 'package:flutter_template/presentation/base/theme/color/color_palette.dart';
 import 'package:flutter_template/presentation/destinations/home/home_models.dart';
 import 'package:flutter_template/presentation/destinations/home/home_service.dart';
 
@@ -109,6 +110,8 @@ class _HomePageState extends State<HomePage> {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.all(16),
       children: [
+        _Greeting(streak: data.daily.streak),
+        const SizedBox(height: 16),
         if (data.isSampleFallback)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
@@ -141,9 +144,52 @@ class _HomePageState extends State<HomePage> {
         const SizedBox(height: 16),
         _SkillBandsCard(stats: data.stats),
         const SizedBox(height: 16),
-        Text('Lối tắt luyện tập', style: theme.textTheme.titleMedium),
-        const SizedBox(height: 10),
+        Text('Hôm nay học gì?', style: theme.textTheme.titleLarge),
+        const SizedBox(height: 12),
         _ShortcutsGrid(),
+      ],
+    );
+  }
+}
+
+class _Greeting extends StatelessWidget {
+  final int streak;
+  const _Greeting({required this.streak});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final h = DateTime.now().hour;
+    final (hello, icon) = h < 11
+        ? ('Chào buổi sáng', Icons.wb_twilight_rounded)
+        : h < 18
+            ? ('Chào buổi chiều', Icons.wb_sunny_rounded)
+            : ('Chào buổi tối', Icons.nightlight_round);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(children: [
+                Icon(icon, size: 18, color: theme.colorScheme.tertiary),
+                const SizedBox(width: 6),
+                Text(hello,
+                    style: theme.textTheme.labelLarge
+                        ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+              ]),
+              const SizedBox(height: 4),
+              Text(
+                streak > 0
+                    ? 'Mỗi ngày một chút,\nngày thứ ${streak + 1} rồi.'
+                    : 'Mỗi ngày một chút,\nbắt đầu từ hôm nay.',
+                style: theme.textTheme.headlineMedium
+                    ?.copyWith(fontWeight: FontWeight.w600, height: 1.15),
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }
@@ -159,36 +205,37 @@ class _TodayCard extends StatelessWidget {
     final colors = theme.colorScheme;
     return Card(
       elevation: 0,
-      color: colors.primaryContainer.withValues(alpha: 0.45),
+      clipBehavior: Clip.antiAlias,
+      color: colors.primaryContainer.withValues(alpha: 0.55),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(24))),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Icon(Icons.wb_sunny_outlined, color: colors.primary),
-                const SizedBox(width: 8),
-                Text('Hôm nay', style: theme.textTheme.titleMedium),
+                Text('Bài học hôm nay', style: theme.textTheme.titleLarge),
                 const Spacer(),
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: Colors.orange.withValues(alpha: 0.16),
+                    color: colors.tertiaryContainer,
                     borderRadius: BorderRadius.circular(99),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.local_fire_department,
-                          size: 16, color: Colors.deepOrange),
+                      Icon(Icons.local_fire_department,
+                          size: 16, color: colors.primary),
                       const SizedBox(width: 4),
                       Text(
                         '${daily.streak} ngày',
                         style: theme.textTheme.labelMedium?.copyWith(
                           fontWeight: FontWeight.bold,
-                          color: Colors.deepOrange,
+                          color: colors.onTertiaryContainer,
                         ),
                       ),
                     ],
@@ -255,8 +302,8 @@ class _MetricTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(12),
+        color: theme.colorScheme.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
@@ -296,7 +343,7 @@ class _SkillBandsCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Text('Band hiện tại', style: theme.textTheme.titleMedium),
+                Text('Band hiện tại', style: theme.textTheme.titleLarge),
                 const Spacer(),
                 Chip(
                   label: Text(
@@ -316,12 +363,14 @@ class _SkillBandsCard extends StatelessWidget {
               crossAxisSpacing: 8,
               childAspectRatio: 2.4,
               children: [
-                _SkillBadge('Reading', stats.reading, Icons.menu_book_outlined),
-                _SkillBadge(
-                    'Listening', stats.listening, Icons.headphones_outlined),
-                _SkillBadge('Writing', stats.writing, Icons.edit_note_outlined),
-                _SkillBadge(
-                    'Speaking', stats.speaking, Icons.mic_none_outlined),
+                _SkillBadge('Reading', stats.reading, Icons.menu_book_outlined,
+                    Warm.sage),
+                _SkillBadge('Listening', stats.listening,
+                    Icons.headphones_outlined, Warm.clay),
+                _SkillBadge('Writing', stats.writing, Icons.edit_note_outlined,
+                    Warm.terracotta),
+                _SkillBadge('Speaking', stats.speaking, Icons.mic_none_outlined,
+                    Warm.mustard),
               ],
             ),
           ],
@@ -335,8 +384,9 @@ class _SkillBadge extends StatelessWidget {
   final String label;
   final double band;
   final IconData icon;
+  final Color tint;
 
-  const _SkillBadge(this.label, this.band, this.icon);
+  const _SkillBadge(this.label, this.band, this.icon, this.tint);
 
   @override
   Widget build(BuildContext context) {
@@ -344,12 +394,12 @@ class _SkillBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(12),
+        color: tint.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
         children: [
-          Icon(icon, size: 20, color: theme.colorScheme.primary),
+          Icon(icon, size: 20, color: tint),
           const SizedBox(width: 8),
           Expanded(
             child: Text(label, style: theme.textTheme.bodyMedium),
@@ -373,99 +423,164 @@ class _ShortcutsGrid extends StatelessWidget {
         'Thi thử',
         '4 kỹ năng IELTS',
         Icons.school_outlined,
+        Warm.terracotta,
         () => context.router.navigate(const ExamListRoute()),
       ),
       (
         'Quiz',
         'Luyện trắc nghiệm',
         Icons.bolt_outlined,
+        Warm.mustard,
         () => context.router.push(PracticeSetupRoute()),
       ),
       (
         'Flashcard',
         'Ôn từ vựng SRS',
         Icons.style_outlined,
+        Warm.sage,
         () => context.router.navigate(const VocabDecksRoute()),
       ),
       (
         'Chat AI',
         'Gia sư tiếng Anh',
         Icons.chat_bubble_outline,
+        Warm.plum,
         () => context.router.navigate(ChatRoute()),
       ),
       (
         'Ngữ pháp',
         'Chủ điểm & bài tập',
         Icons.menu_book_outlined,
+        Warm.clay,
         () => context.router.push(const GrammarListRoute()),
       ),
       (
         'Bài học hôm nay',
         'Từ mới & câu hỏi',
         Icons.today_outlined,
+        Warm.olive,
         () => context.router.push(const DailyRoute()),
       ),
     ];
 
     return Column(children: [
       _grid(context, items),
-      const SizedBox(height: 10),
-      Card(
-        clipBehavior: Clip.antiAlias,
-        color: const Color(0xFF0D1B4C),
-        child: ListTile(
-          onTap: () => context.router.push(const MillionaireRoute()),
-          leading: const Icon(Icons.emoji_events, color: Color(0xFFFFC107)),
-          title: const Text('Ai là triệu phú',
-              style:
-                  TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
-          subtitle: const Text('15 câu hỏi · 3 quyền trợ giúp',
-              style: TextStyle(color: Colors.white70)),
-          trailing: const Icon(Icons.chevron_right, color: Colors.white70),
-        ),
-      ),
+      const SizedBox(height: 12),
+      _MillionaireBanner(
+          onTap: () => context.router.push(const MillionaireRoute())),
     ]);
   }
 
   Widget _grid(BuildContext context,
-      List<(String, String, IconData, VoidCallback)> items) {
-    return GridView.count(
-      crossAxisCount: 2,
+      List<(String, String, IconData, Color, VoidCallback)> items) {
+    final theme = Theme.of(context);
+    return GridView(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: 10,
-      crossAxisSpacing: 10,
-      childAspectRatio: 1.85,
-      children: items
-          .map(
-            (item) => Card(
-              clipBehavior: Clip.antiAlias,
-              child: InkWell(
-                onTap: item.$4,
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(item.$3,
-                          color: Theme.of(context).colorScheme.primary),
-                      const SizedBox(height: 6),
-                      Text(item.$1,
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleSmall
-                              ?.copyWith(fontWeight: FontWeight.w600)),
-                      Text(item.$2,
-                          style: Theme.of(context).textTheme.bodySmall,
-                          overflow: TextOverflow.ellipsis),
-                    ],
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 240,
+        mainAxisExtent: 128,
+        mainAxisSpacing: 12,
+        crossAxisSpacing: 12,
+      ),
+      children: [
+        for (final (title, sub, icon, tint, onTap) in items)
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onTap,
+              child: Stack(
+                children: [
+                  // Vòng tròn mờ góc phải: chi tiết trang trí nhẹ, giữ tinh thần minimal.
+                  Positioned(
+                    right: -22,
+                    top: -22,
+                    child: CircleAvatar(
+                        radius: 44,
+                        backgroundColor: tint.withValues(alpha: 0.10)),
                   ),
-                ),
+                  Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: tint.withValues(alpha: 0.16),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(icon, size: 22, color: tint),
+                        ),
+                        const Spacer(),
+                        Text(title,
+                            style: theme.textTheme.titleSmall
+                                ?.copyWith(fontWeight: FontWeight.w700)),
+                        Text(sub,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant),
+                            overflow: TextOverflow.ellipsis),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
-          )
-          .toList(),
+          ),
+      ],
+    );
+  }
+}
+
+class _MillionaireBanner extends StatelessWidget {
+  final VoidCallback onTap;
+  const _MillionaireBanner({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      color: Warm.ink,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(24))),
+      child: InkWell(
+        onTap: onTap,
+        child: Stack(
+          children: [
+            Positioned(
+              right: -10,
+              bottom: -24,
+              child: Icon(Icons.emoji_events_rounded,
+                  size: 110, color: Warm.mustard.withValues(alpha: 0.18)),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(18),
+              child: Row(
+                children: [
+                  const Icon(Icons.emoji_events_rounded,
+                      color: Warm.mustard, size: 32),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Ai là triệu phú',
+                            style: theme.textTheme.titleLarge
+                                ?.copyWith(color: Warm.cream)),
+                        Text('15 câu · 3 quyền trợ giúp · tới 150 triệu',
+                            style: theme.textTheme.bodySmall
+                                ?.copyWith(color: Warm.sand)),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.arrow_forward_rounded, color: Warm.mustard),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

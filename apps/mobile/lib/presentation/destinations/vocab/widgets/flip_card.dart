@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -71,6 +72,12 @@ class _FlipCardState extends State<FlipCard>
   }
 
   Future<void> _speak() async {
+    // flutter_tts không có bản Linux. ponytail: cần espeak-ng trên máy; máy không có thì im lặng.
+    if (Platform.isLinux) {
+      await Process.run('espeak-ng', ['-v', 'en-us', '-s', '140', widget.word])
+          .catchError((_) => ProcessResult(0, 1, '', ''));
+      return;
+    }
     await _tts.setLanguage('en-US');
     await _tts.setSpeechRate(0.45);
     await _tts.speak(widget.word);

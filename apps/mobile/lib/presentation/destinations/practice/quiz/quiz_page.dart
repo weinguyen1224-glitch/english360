@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_template/presentation/base/theme/color/color_palette.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_template/navigation/base/app_router.dart';
 import 'package:flutter_template/services/practice/practice_models.dart';
@@ -20,7 +21,7 @@ class QuizPage extends StatefulWidget {
   State<QuizPage> createState() => _QuizPageState();
 }
 
-const _good = Color(0xFF2E7D32);
+const _good = Warm.sage;
 
 String _norm(String s) =>
     s.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');

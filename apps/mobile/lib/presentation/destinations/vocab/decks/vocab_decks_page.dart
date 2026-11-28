@@ -141,19 +141,19 @@ class _VocabDecksPageState extends State<VocabDecksPage> {
             ),
           )
         else
-          LayoutBuilder(
-            builder: (context, c) => GridView.count(
-              crossAxisCount: c.maxWidth > 600 ? 3 : 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
+          GridView(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 260,
+              mainAxisExtent: 200,
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
-              childAspectRatio: 1.15,
-              children: [
-                for (final d in decks)
-                  _DeckTile(deck: d, onTap: () => _openStudy(d)),
-              ],
             ),
+            children: [
+              for (final d in decks)
+                _DeckTile(deck: d, onTap: () => _openStudy(d)),
+            ],
           ),
       ],
     );
@@ -259,54 +259,114 @@ class _DeckTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final (icon, tint) = _topicArt(deck.topic);
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [tint, Color.lerp(tint, Colors.black, 0.45)!],
+                  ),
+                ),
+                child: Stack(
+                  children: [
+                    Positioned(
+                      right: -14,
+                      bottom: -18,
+                      child: Icon(icon,
+                          size: 96,
+                          color: Colors.white.withValues(alpha: 0.22)),
+                    ),
+                    Center(child: Icon(icon, size: 40, color: Colors.white)),
+                    Positioned(
+                      top: 8,
+                      right: 8,
+                      child: _badge(colors),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.style_rounded, color: colors.primary),
-                  const Spacer(),
-                  if (deck.dueCount + deck.newCount > 0)
-                    Badge(
-                      label: Text(deck.dueCount > 0
-                          ? '${deck.dueCount} cần ôn'
-                          : '${deck.newCount} mới'),
-                      backgroundColor: colors.error,
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                    )
-                  else
-                    Icon(Icons.check_circle, size: 18, color: colors.primary),
-                ],
-              ),
-              const Spacer(),
-              Text(
-                deck.title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleSmall
-                    ?.copyWith(fontWeight: FontWeight.w700),
-              ),
-              if (deck.topic.isNotEmpty)
-                Text(deck.topic,
+                  Text(
+                    deck.title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall),
-              const SizedBox(height: 6),
-              Text('${deck.cardCount} thẻ',
-                  style: theme.textTheme.labelMedium
-                      ?.copyWith(color: colors.outline)),
-            ],
-          ),
+                    style: theme.textTheme.titleSmall
+                        ?.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                  Text(
+                    [
+                      if (deck.topic.isNotEmpty) deck.topic,
+                      '${deck.cardCount} thẻ'
+                    ].join(' · '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: colors.outline),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
+
+  Widget _badge(ColorScheme colors) {
+    if (deck.dueCount + deck.newCount == 0) {
+      return const Icon(Icons.check_circle, size: 20, color: Colors.white);
+    }
+    return Badge(
+      label: Text(deck.dueCount > 0
+          ? '${deck.dueCount} cần ôn'
+          : '${deck.newCount} mới'),
+      backgroundColor: colors.error,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+    );
+  }
+}
+
+// ponytail: minh hoạ bằng icon + gradient theo chủ đề, không cần asset/mạng.
+// Muốn ảnh thật: thêm cột imageUrl cho vocab_deck rồi dùng Image.network.
+const _topicArts = <String, (IconData, Color)>{
+  'urban': (Icons.location_city_rounded, Color(0xFFB07D62)),
+  'culture': (Icons.museum_rounded, Color(0xFFC8553D)),
+  'education': (Icons.school_rounded, Color(0xFF8A5A6B)),
+  'environment': (Icons.eco_rounded, Color(0xFF7A8B6F)),
+  'health': (Icons.favorite_rounded, Color(0xFFC96B5A)),
+  'media': (Icons.newspaper_rounded, Color(0xFF9C6B4E)),
+  'science': (Icons.science_rounded, Color(0xFF5F7A6E)),
+  'society': (Icons.groups_rounded, Color(0xFFD39A35)),
+  'technology': (Icons.memory_rounded, Color(0xFF6B5D52)),
+  'work': (Icons.work_rounded, Color(0xFF8C8A4E)),
+};
+
+const _fallbackArts = [
+  (Icons.auto_stories_rounded, Color(0xFFB07D62)),
+  (Icons.lightbulb_rounded, Color(0xFFD39A35)),
+  (Icons.travel_explore_rounded, Color(0xFF7A8B6F)),
+  (Icons.psychology_rounded, Color(0xFF9C6B4E)),
+];
+
+(IconData, Color) _topicArt(String topic) {
+  final key = topic.trim().toLowerCase();
+  return _topicArts[key] ??
+      _fallbackArts[
+          key.codeUnits.fold(0, (a, b) => a + b) % _fallbackArts.length];
 }
 
 class _GenerateDeckDialog extends StatefulWidget {

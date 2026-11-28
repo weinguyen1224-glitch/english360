@@ -7,12 +7,15 @@ final material3LightTheme = buildTheme(lightColorScheme);
 
 final material3DarkTheme = buildTheme(darkColorScheme);
 
-const _radius = BorderRadius.all(Radius.circular(16));
+const _radius = BorderRadius.all(Radius.circular(20));
 
 ThemeData buildTheme(ColorScheme cs) {
   final base = ThemeData(useMaterial3: true, colorScheme: cs);
+  // Tiêu đề serif Fraunces (chất "sổ tay"), nội dung Be Vietnam Pro (dấu tiếng Việt chuẩn).
+  // ponytail: google_fonts tải font lần đầu qua mạng rồi cache; offline thì rơi về font hệ thống.
+  // Muốn chắc chắn offline: copy .ttf vào assets/google_fonts/.
   final textTheme = FlavorConfig.values.useGoogleFonts
-      ? GoogleFonts.openSansTextTheme(base.textTheme)
+      ? _warmText(base.textTheme)
       : base.textTheme;
   final buttonShape = WidgetStatePropertyAll(
     RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -25,13 +28,14 @@ ThemeData buildTheme(ColorScheme cs) {
   return base.copyWith(
     textTheme: textTheme,
     scaffoldBackgroundColor: cs.surface,
+    splashFactory: InkSparkle.splashFactory,
     appBarTheme: AppBarTheme(
       backgroundColor: cs.surface,
       surfaceTintColor: Colors.transparent,
       scrolledUnderElevation: 0,
       centerTitle: false,
-      titleTextStyle: textTheme.titleLarge
-          ?.copyWith(fontWeight: FontWeight.w700, color: cs.onSurface),
+      titleTextStyle: textTheme.headlineSmall
+          ?.copyWith(fontWeight: FontWeight.w600, color: cs.onSurface),
     ),
     cardTheme: CardThemeData(
       elevation: 0,
@@ -41,6 +45,16 @@ ThemeData buildTheme(ColorScheme cs) {
         borderRadius: _radius,
         side: BorderSide(color: cs.outlineVariant),
       ),
+    ),
+    listTileTheme: ListTileThemeData(
+      shape: const RoundedRectangleBorder(borderRadius: _radius),
+      iconColor: cs.primary,
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      color: cs.primary,
+      linearTrackColor: cs.surfaceContainerHighest,
+      linearMinHeight: 6,
+      borderRadius: BorderRadius.circular(99),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: ButtonStyle(
@@ -72,8 +86,9 @@ ThemeData buildTheme(ColorScheme cs) {
       side: BorderSide(color: cs.outlineVariant),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: cs.surfaceContainer,
+      backgroundColor: cs.surfaceContainerLow,
       indicatorColor: cs.primaryContainer,
+      surfaceTintColor: Colors.transparent,
       height: 68,
       labelTextStyle: WidgetStatePropertyAll(
         textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
@@ -86,7 +101,32 @@ ThemeData buildTheme(ColorScheme cs) {
       ),
     ),
     dividerTheme: DividerThemeData(color: cs.outlineVariant, space: 1),
-    snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: cs.onSurface,
+      contentTextStyle: textTheme.bodyMedium?.copyWith(color: cs.surface),
+      shape: const RoundedRectangleBorder(borderRadius: _radius),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: cs.surfaceContainerLow,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(28))),
+    ),
     popupMenuTheme: PopupMenuThemeData(color: cs.surfaceContainer),
+  );
+}
+
+TextTheme _warmText(TextTheme base) {
+  final body = GoogleFonts.beVietnamProTextTheme(base);
+  final display = GoogleFonts.frauncesTextTheme(base);
+  TextStyle? serif(TextStyle? s) => s?.copyWith(letterSpacing: -0.3);
+  return body.copyWith(
+    displayLarge: serif(display.displayLarge),
+    displayMedium: serif(display.displayMedium),
+    displaySmall: serif(display.displaySmall),
+    headlineLarge: serif(display.headlineLarge),
+    headlineMedium: serif(display.headlineMedium),
+    headlineSmall: serif(display.headlineSmall),
+    titleLarge: serif(display.titleLarge),
   );
 }

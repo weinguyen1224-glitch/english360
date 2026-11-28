@@ -5,13 +5,13 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_template/services/millionaire/millionaire_service.dart';
 
-const _bgTop = Color(0xFF0B1240);
-const _bgBottom = Color(0xFF1B2A7A);
-const _tile = Color(0xFF14206B);
-const _gold = Color(0xFFFFC107);
-const _orange = Color(0xFFFF8F00);
-const _green = Color(0xFF2E7D32);
-const _red = Color(0xFFC62828);
+const _bgTop = Color(0xFF1A1411);
+const _bgBottom = Color(0xFF3A2A22);
+const _tile = Color(0xFF2E231D);
+const _gold = Color(0xFFE0A43B);
+const _orange = Color(0xFFC8553D);
+const _green = Color(0xFF6F8A5E);
+const _red = Color(0xFFB23A2A);
 const _letters = ['A', 'B', 'C', 'D'];
 
 enum _Stage { intro, loading, playing, ended }
@@ -464,9 +464,7 @@ class _MillionairePageState extends State<MillionairePage> {
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: _gold.withValues(alpha: .7), width: 2),
               boxShadow: [
-                BoxShadow(
-                    color: Colors.blueAccent.withValues(alpha: .25),
-                    blurRadius: 16),
+                BoxShadow(color: _gold.withValues(alpha: .25), blurRadius: 16),
               ],
             ),
             child: Text(q.prompt,

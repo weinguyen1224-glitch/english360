@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_template/presentation/base/theme/color/color_palette.dart';
 import 'package:flutter_template/navigation/base/app_router.dart';
 import 'package:flutter_template/services/exam/exam_models.dart';
 import 'package:flutter_template/services/exam/exam_service.dart';
@@ -9,19 +10,19 @@ const _skillMeta = {
   'reading': (
     label: 'Reading',
     icon: Icons.menu_book_rounded,
-    color: Colors.indigo
+    color: Warm.sage
   ),
   'listening': (
     label: 'Listening',
     icon: Icons.headphones_rounded,
-    color: Colors.teal
+    color: Warm.clay
   ),
   'writing': (
     label: 'Writing',
     icon: Icons.edit_note_rounded,
-    color: Colors.deepOrange
+    color: Warm.terracotta
   ),
-  'speaking': (label: 'Speaking', icon: Icons.mic_rounded, color: Colors.pink),
+  'speaking': (label: 'Speaking', icon: Icons.mic_rounded, color: Warm.mustard),
 };
 
 @RoutePage()

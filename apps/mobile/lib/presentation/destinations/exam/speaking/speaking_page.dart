@@ -265,7 +265,7 @@ class _SpeakingPageState extends State<SpeakingPage> {
         await context.router.replace(SpeakingResultRoute(attemptId: id));
         return;
       }
-      await _attempts.uploadSpeaking(
+      final res = await _attempts.uploadSpeaking(
         attemptId: attemptId,
         questionId: _q.id,
         wavPath: path,
@@ -278,6 +278,12 @@ class _SpeakingPageState extends State<SpeakingPage> {
       if (_isLast) {
         await _finish();
       } else {
+        final band = res['overall'];
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(band is num
+              ? 'Câu ${_qIndex + 1}: band ${formatBand(band.toDouble())}. Sang câu ${_qIndex + 2}.'
+              : 'Đã lưu câu ${_qIndex + 1}. Sang câu ${_qIndex + 2}.'),
+        ));
         setState(() {
           _qIndex++;
           _phase = _Phase.idle;
@@ -285,8 +291,8 @@ class _SpeakingPageState extends State<SpeakingPage> {
           _sec = 0;
         });
       }
-    } on GradingFailure catch (e) {
-      if (mounted) setState(() => _error = e.message);
+    } catch (e) {
+      _showError(e);
     } finally {
       if (mounted) setState(() => _grading = false);
     }
@@ -301,8 +307,8 @@ class _SpeakingPageState extends State<SpeakingPage> {
         context: context,
         builder: (c) => AlertDialog(
           title: const Text('Nộp bài?'),
-          content: Text(
-              'Còn $missing câu chưa ghi âm, các câu này sẽ tính 0 điểm.'),
+          content:
+              Text('Còn $missing câu chưa ghi âm, các câu này sẽ tính 0 điểm.'),
           actions: [
             TextButton(
                 onPressed: () => Navigator.pop(c, false),
@@ -323,11 +329,23 @@ class _SpeakingPageState extends State<SpeakingPage> {
       await _attempts.submit(attemptId, _lang);
       if (!mounted) return;
       await context.router.replace(SpeakingResultRoute(attemptId: attemptId));
-    } on GradingFailure catch (e) {
-      if (mounted) setState(() => _error = e.message);
+    } catch (e) {
+      _showError(e);
     } finally {
       if (mounted) setState(() => _grading = false);
     }
+  }
+
+  /// Lỗi chấm trước đây chỉ là dòng chữ đỏ nhỏ, lỗi khác GradingFailure bị nuốt hẳn.
+  void _showError(Object e) {
+    if (!mounted) return;
+    final msg = e is GradingFailure ? e.message : 'Lỗi hiển thị kết quả: $e';
+    debugPrint('Speaking submit error: $e');
+    setState(() => _error = msg);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(msg),
+      backgroundColor: Theme.of(context).colorScheme.error,
+    ));
   }
 
   String _clock(int s) =>
@@ -391,8 +409,8 @@ class _SpeakingPageState extends State<SpeakingPage> {
                   child: Wrap(spacing: 8, runSpacing: 4, children: [
                     if (multi)
                       Chip(
-                          label: Text(
-                              'Câu ${_qIndex + 1}/${_questions.length}')),
+                          label:
+                              Text('Câu ${_qIndex + 1}/${_questions.length}')),
                     if (_q.part != null) Chip(label: Text('Part ${_q.part}')),
                     Chip(
                       avatar: const Icon(Icons.mic_none, size: 18),
