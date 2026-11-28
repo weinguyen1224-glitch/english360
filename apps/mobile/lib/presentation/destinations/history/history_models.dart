@@ -1,3 +1,5 @@
+import 'package:flutter_template/presentation/destinations/home/stats_parsing.dart';
+
 class BandHistoryPoint {
   final String date;
   final double band;
@@ -13,7 +15,7 @@ class BandHistoryPoint {
     return BandHistoryPoint(
       date: (json['date'] ?? '').toString(),
       band: (json['band'] as num?)?.toDouble() ?? 0.0,
-      skill: (json['skill'] ?? 'overall').toString(),
+      skill: skillName((json['skill'] ?? 'overall').toString()),
     );
   }
 }
@@ -107,17 +109,15 @@ class HistoryProgressData {
     required List<dynamic> attemptsList,
     bool isSampleFallback = false,
   }) {
-    final skills = statsJson['skills'] is Map<String, dynamic>
-        ? statsJson['skills'] as Map<String, dynamic>
-        : statsJson;
-    final historyRaw = statsJson['bandHistory'];
+    final b = parseSkillBands(statsJson);
+    final historyRaw = statsJson['history'] ?? statsJson['bandHistory'];
     final weakRaw = statsJson['weakTags'];
 
     return HistoryProgressData(
-      reading: (skills['reading'] as num?)?.toDouble() ?? 0.0,
-      listening: (skills['listening'] as num?)?.toDouble() ?? 0.0,
-      writing: (skills['writing'] as num?)?.toDouble() ?? 0.0,
-      speaking: (skills['speaking'] as num?)?.toDouble() ?? 0.0,
+      reading: b['reading']!,
+      listening: b['listening']!,
+      writing: b['writing']!,
+      speaking: b['speaking']!,
       bandHistory: historyRaw is List
           ? historyRaw
               .whereType<Map<String, dynamic>>()
