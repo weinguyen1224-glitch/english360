@@ -14,7 +14,7 @@ COPY apps/mobile/package.json apps/mobile/
 
 # ---- dev deps + build
 # Cần Node THẬT: `nest build` chạy dưới node-fallback của bun KHÔNG rewrite alias @common/* trong dist.
-FROM node:22-bookworm-slim AS build
+FROM node:25-bookworm-slim AS build
 COPY --from=base /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
 COPY package.json bun.lock ./
